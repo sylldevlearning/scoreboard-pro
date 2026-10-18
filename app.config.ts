@@ -5,7 +5,16 @@ export default ({ config }: ConfigContext) => ({
   plugins: [
     "expo-router",
     "expo-screen-orientation",
-    "expo-audio",
+    [
+      "expo-audio",
+      {
+        // The app only plays the buzzer, in the foreground: no microphone and
+        // no background playback (which would add a foreground service).
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        enableBackgroundPlayback: false,
+      },
+    ],
     "expo-navigation-bar",
     "expo-font",
     [
