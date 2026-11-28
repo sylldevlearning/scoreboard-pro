@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -39,6 +40,8 @@ type VolleyballSave = {
 };
 
 export default function VolleyballScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
   const [startScore, setStartScore] = useState(0);

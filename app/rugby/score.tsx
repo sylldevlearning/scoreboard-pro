@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -29,6 +30,8 @@ const RUGBY_CARDS: CardTypeConfig[] = [
 type RugbySave = { scoreA: number; scoreB: number; teamA: string; teamB: string };
 
 export default function RugbyScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
   const [teamA, setTeamA] = useState("Équipe A");

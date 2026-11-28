@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -6,7 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   Modal,
-  Pressable,
+  Pressable,
 } from "react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -35,6 +36,8 @@ type TennisSave = {
 };
 
 export default function TennisScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [scoreA, setScoreA] = useState<TennisScore>(0);
   const [scoreB, setScoreB] = useState<TennisScore>(0);
   const [teamA, setTeamA] = useState("Joueur A");

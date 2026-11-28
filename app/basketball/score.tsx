@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -20,6 +21,8 @@ import { applyScoreDelta } from "@/utils/scoring/common";
 type BasketballSave = { scoreA: number; scoreB: number; teamA: string; teamB: string };
 
 export default function BasketScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
   const [teamA, setTeamA] = useState("Équipe A");

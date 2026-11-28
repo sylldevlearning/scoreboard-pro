@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -37,6 +38,8 @@ type HockeySave = {
 };
 
 export default function HockeyScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
   const [teamA, setTeamA] = useState("Équipe A");

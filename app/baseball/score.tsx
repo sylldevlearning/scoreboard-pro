@@ -1,11 +1,12 @@
 import { useEffect, useState, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  ScrollView,
+  ScrollView,
 } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
@@ -19,6 +20,8 @@ import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
 export default function BaseballScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [innings, setInnings] = useState(6);
   const [inningsInput, setInningsInput] = useState("6");
   const [teamA, setTeamA] = useState("Équipe A");

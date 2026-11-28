@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
   Text,
@@ -6,7 +7,7 @@ import {
   TouchableOpacity,
   Modal,
   TextInput,
-  Pressable,
+  Pressable,
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
@@ -26,6 +27,8 @@ type CricketSave = {
 };
 
 export default function CricketScore() {
+  // Keep the screen on for the whole match; released when leaving the screen.
+  useKeepAwake();
   const [teamA, setTeamA] = useState("Équipe A");
   const [teamB, setTeamB] = useState("Équipe B");
   const [startingBattingTeam, setStartingBattingTeam] = useState<"A" | "B">("A");
