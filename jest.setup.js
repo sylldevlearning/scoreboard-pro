@@ -37,6 +37,11 @@ jest.mock("react-native-google-mobile-ads", () => ({
   },
 }));
 
+// jest-expo's AppState mock returns undefined from addEventListener; the real
+// one returns a subscription with remove().
+const { AppState } = require("react-native");
+AppState.addEventListener = jest.fn(() => ({ remove: jest.fn() }));
+
 // Silence act() warnings from async timers in hooks tests
 global.console.error = jest.fn((msg) => {
   if (typeof msg === "string" && msg.includes("act(")) return;

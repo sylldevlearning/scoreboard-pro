@@ -1,3 +1,4 @@
+import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { renderHook, act, waitFor } from "@testing-library/react-native";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
@@ -127,6 +128,37 @@ describe("usePersistedScore", () => {
     act(() => { result.current.save({ scoreA: 1, scoreB: 0 }); });
     act(() => { jest.advanceTimersByTime(400); });
     expect(AsyncStorage.setItem).toHaveBeenCalledWith(MOCK_KEY, JSON.stringify({ scoreA: 1, scoreB: 0 }));
+    jest.useRealTimers();
+  });
+
+  it("flushes a pending debounced save when the app goes to the background", async () => {
+    jest.useFakeTimers();
+    let onAppState: ((state: string) => void) | undefined;
+    const remove = jest.fn();
+    // AppState.addEventListener is a jest.fn (see jest.setup.js).
+    (AppState.addEventListener as jest.Mock).mockImplementationOnce((_type: string, handler: (state: string) => void) => {
+      onAppState = handler;
+      return { remove };
+    });
+    const { result, unmount } = renderHook(() => usePersistedScore<ScoreData>(MOCK_KEY));
+    await act(async () => {});
+    act(() => { result.current.save({ scoreA: 7, scoreB: 1 }); });
+    expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+
+    act(() => { onAppState?.("background"); });
+    expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
+    expect(AsyncStorage.setItem).toHaveBeenCalledWith(MOCK_KEY, JSON.stringify({ scoreA: 7, scoreB: 1 }));
+
+    // The debounce timer was cancelled: no second write later.
+    act(() => { jest.advanceTimersByTime(400); });
+    expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
+
+    // Coming back to the foreground writes nothing.
+    act(() => { onAppState?.("active"); });
+    expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
+
+    unmount();
+    expect(remove).toHaveBeenCalled();
     jest.useRealTimers();
   });
 

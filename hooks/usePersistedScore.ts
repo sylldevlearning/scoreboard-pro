@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 type UsePersistedScore<T> = {
@@ -52,16 +53,27 @@ export function usePersistedScore<T>(key: string): UsePersistedScore<T> {
     return () => { cancelled = true; };
   }, [key, markDecided]);
 
-  // On unmount, write the pending debounced save instead of dropping it.
-  useEffect(() => {
-    return () => {
-      clearTimeout(saveTimeoutRef.current);
-      if (pendingRef.current !== null) {
-        AsyncStorage.setItem(key, JSON.stringify(pendingRef.current)).catch(() => {});
-        pendingRef.current = null;
-      }
-    };
+  // Writes the pending debounced save right away instead of dropping it.
+  const flush = useCallback(() => {
+    clearTimeout(saveTimeoutRef.current);
+    const pending = pendingRef.current;
+    if (pending === null) return;
+    pendingRef.current = null;
+    AsyncStorage.setItem(key, JSON.stringify(pending)).catch(() => {});
   }, [key]);
+
+  // Android may kill the process while the app is in the background or the
+  // screen is locked, without unmounting anything: flush as soon as the app
+  // leaves the foreground, and on unmount.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") flush();
+    });
+    return () => {
+      sub.remove();
+      flush();
+    };
+  }, [flush]);
 
   const save = useCallback(
     (data: T) => {
