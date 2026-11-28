@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -77,6 +78,9 @@ export default function BaseballScore() {
     : 60;
   const nameCell = [styles.cell, { width: nameW }];
   const cell = [styles.cell, { width: cellW }];
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(scoresA.some((s) => s > 0) || scoresB.some((s) => s > 0));
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>

@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -143,6 +144,9 @@ export default function CricketScore() {
       <Text style={styles.btn}>📦 Fin de manche</Text>
     </TouchableOpacity>
   );
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(runsA > 0 || runsB > 0 || wicketsA > 0 || wicketsB > 0 || oversA > 0 || oversB > 0 || currentInning === 2);
 
   return (
     <View style={[styles.container, isLandscape && styles.containerLandscape, { paddingTop: isPortrait ? 60 : HEADER_H }]}>

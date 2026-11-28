@@ -14,7 +14,7 @@ jest.mock("expo-audio", () => ({
 
 // Mock expo-router
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ push: jest.fn(), back: jest.fn(), replace: jest.fn() }),
+  useRouter: () => ({ push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) }),
   useLocalSearchParams: () => ({}),
   Link: ({ children }) => children,
 }));

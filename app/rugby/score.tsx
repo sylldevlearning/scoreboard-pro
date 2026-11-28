@@ -10,6 +10,7 @@ import {
 import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
@@ -87,6 +88,9 @@ export default function RugbyScore() {
     if (team === "A") setScoreA((s) => applyScoreDelta(s, delta));
     else setScoreB((s) => applyScoreDelta(s, delta));
   }, []);
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning);
 
   return (
     <View style={styles.container}>

@@ -10,6 +10,7 @@ import {
 import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
@@ -176,6 +177,9 @@ export default function HockeyScore() {
       </View>
     </View>
   );
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isRunning || timeLeft > 0);
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : HEADER_H }]}>

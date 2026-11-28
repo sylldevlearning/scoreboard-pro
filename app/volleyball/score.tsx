@@ -13,6 +13,7 @@ import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useCardManager } from "@/hooks/useCardManager";
 import type { CardTypeConfig } from "@/hooks/useCardManager";
@@ -186,6 +187,9 @@ export default function VolleyballScore() {
       handleScoreChange(team === "A" ? "B" : "A", 1);
     }
   }, [addCard, handleScoreChange]);
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(scoreA !== startScore || scoreB !== startScore || setsA > 0 || setsB > 0);
 
   return (
     <View style={styles.container}>

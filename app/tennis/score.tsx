@@ -12,6 +12,7 @@ import {
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
+import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -131,6 +132,9 @@ export default function TennisScore() {
       </Text>
     </View>
   );
+
+  // Android back button: confirm before leaving a match in progress.
+  useConfirmLeave(scoreA !== 0 || scoreB !== 0 || gamesA > 0 || gamesB > 0 || setsA > 0 || setsB > 0);
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>
