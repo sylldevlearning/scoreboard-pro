@@ -4,6 +4,8 @@ import { View, StyleSheet } from "react-native";
 type Props = {
   side: "A" | "B";
   isLandscape: boolean;
+  /** Panels swapped (phone turned 180°, see useFlippedLayout): team A sits on the right. */
+  flipped?: boolean;
   /** Team name. */
   title: ReactNode;
   /** Small status lines under the name (players count, cards…). */
@@ -23,7 +25,7 @@ type Props = {
  * Landscape: name on top, then score and buttons side by side — buttons on the
  * outer edge of the screen, score towards the centre like a real scoreboard.
  */
-export default function TeamPanel({ side, isLandscape, title, info, scoreAside, score, meta, actions }: Props) {
+export default function TeamPanel({ side, isLandscape, flipped = false, title, info, scoreAside, score, meta, actions }: Props) {
   if (!isLandscape) {
     return (
       <View style={styles.portrait}>
@@ -43,7 +45,8 @@ export default function TeamPanel({ side, isLandscape, title, info, scoreAside, 
         {title}
         {info}
       </View>
-      <View style={[styles.body, side === "A" && styles.bodyReversed]}>
+      {/* Buttons on the outer edge: the left panel shows them on its left. */}
+      <View style={[styles.body, (side === "A") !== flipped && styles.bodyReversed]}>
         <View style={styles.scoreCol}>
           {scoreAside}
           {score}

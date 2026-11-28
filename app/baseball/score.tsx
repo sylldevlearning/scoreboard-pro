@@ -11,6 +11,7 @@ import {
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -31,6 +32,9 @@ export default function BaseballScore() {
   const [scoresB, setScoresB] = useState<number[]>(emptyInnings(6));
   const [showModal, setShowModal] = useState(false);
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the two table rows to keep
+  // each team on the same physical edge of the phone.
+  const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<BaseballSave>("baseball");
 
   useEffect(() => {
@@ -132,10 +136,10 @@ export default function BaseballScore() {
             <Text style={cell}>Total</Text>
           </View>
 
-          {[
-            { team: teamA, scores: scoresA, id: "A" },
-            { team: teamB, scores: scoresB, id: "B" },
-          ].map(({ team, scores, id }) => (
+          {(isFlipped
+            ? [{ team: teamB, scores: scoresB, id: "B" }, { team: teamA, scores: scoresA, id: "A" }]
+            : [{ team: teamA, scores: scoresA, id: "A" }, { team: teamB, scores: scoresB, id: "B" }]
+          ).map(({ team, scores, id }) => (
             <View key={id} style={styles.row}>
               <Text style={nameCell} numberOfLines={1}>{team}</Text>
               {scores.map((score, i) => (

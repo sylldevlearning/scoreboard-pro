@@ -12,6 +12,7 @@ import {
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -50,6 +51,8 @@ export default function CricketScore() {
 
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<CricketSave>("cricket");
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -218,10 +221,11 @@ export default function CricketScore() {
 
       {!isLandscape && inningInfo}
 
-      <View style={isLandscape ? styles.teamsRowLandscape : styles.teamsColumn}>
+      <View style={isLandscape ? [styles.teamsRowLandscape, isFlipped && flippedRow] : styles.teamsColumn}>
         <TeamPanel
           side="A"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1}>{teamA}</Text>}
           score={
             isLandscape ? (
@@ -268,6 +272,7 @@ export default function CricketScore() {
         <TeamPanel
           side="B"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1}>{teamB}</Text>}
           score={
             isLandscape ? (

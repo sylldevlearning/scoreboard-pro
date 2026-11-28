@@ -11,6 +11,7 @@ import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
@@ -44,6 +45,8 @@ export default function RugbyScore() {
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<RugbySave>("rugby");
 
   const playBuzz = useCallback(async () => {
@@ -142,12 +145,13 @@ export default function RugbyScore() {
       </View>
 
       {/* Teams */}
-      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape]}>
+      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape, isFlipped && flippedRow]}>
         {([["A", teamA, scoreA], ["B", teamB, scoreB]] as const).map(([team, name, score]) => (
           <TeamPanel
             key={team}
             side={team}
             isLandscape={isLandscape}
+            flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1}>{name}</Text>}
             info={
               <>

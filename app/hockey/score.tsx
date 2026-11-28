@@ -11,6 +11,7 @@ import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
@@ -51,6 +52,8 @@ export default function HockeyScore() {
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
   const {
     save,
     resume: resumeSave,
@@ -228,11 +231,12 @@ export default function HockeyScore() {
       </View>
 
       {!isLandscape && clock}
-      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape]}>
+      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape, isFlipped && flippedRow]}>
         <TeamPanel
           key="A"
           side="A"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1}>{teamA}</Text>}
           info={
             <>
@@ -259,6 +263,7 @@ export default function HockeyScore() {
           key="B"
           side="B"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1}>{teamB}</Text>}
           info={
             <>

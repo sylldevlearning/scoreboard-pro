@@ -13,6 +13,7 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
@@ -57,6 +58,8 @@ export default function TennisScore() {
   const [snapshotStack, setSnapshotStack] = useState<SnapshotEntry[]>([]);
 
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<TennisSave>("tennis");
 
   useEffect(() => {
@@ -191,10 +194,11 @@ export default function TennisScore() {
         </TouchableOpacity>
       </View>
 
-      <View style={[styles.scoresWrapper, isLandscape && styles.scoresWrapperLandscape]}>
+      <View style={[styles.scoresWrapper, isLandscape && styles.scoresWrapperLandscape, isFlipped && flippedRow]}>
         <TeamPanel
           side="A"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1}>{teamA}</Text>}
           score={
             <TouchableOpacity onPress={() => handlePoint("A")} style={!isLandscape && styles.scoreContainer}>
@@ -212,6 +216,7 @@ export default function TennisScore() {
         <TeamPanel
           side="B"
           isLandscape={isLandscape}
+          flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1}>{teamB}</Text>}
           score={
             <TouchableOpacity onPress={() => handlePoint("B")} style={!isLandscape && styles.scoreContainer}>

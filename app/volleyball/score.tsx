@@ -14,6 +14,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
+import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useCardManager } from "@/hooks/useCardManager";
 import type { CardTypeConfig } from "@/hooks/useCardManager";
@@ -74,6 +75,8 @@ export default function VolleyballScore() {
 
   const { cards, addCard, resetCards } = useCardManager();
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -273,7 +276,7 @@ export default function VolleyballScore() {
       )}
 
       {/* Teams */}
-      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape]}>
+      <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape, isFlipped && flippedRow]}>
         {([
           ["A", teamA, scoreA, setsA, timeoutsA],
           ["B", teamB, scoreB, setsB, timeoutsB],
@@ -282,6 +285,7 @@ export default function VolleyballScore() {
             key={team}
             side={team}
             isLandscape={isLandscape}
+            flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1}>{name}</Text>}
             info={<CardTracker team={team} cards={cards} cardTypes={VOLLEYBALL_CARDS} />}
             scoreAside={
