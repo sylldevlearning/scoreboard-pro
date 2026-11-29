@@ -16,6 +16,7 @@ import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
+import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTeam } from "@/utils/scoring/cricket";
@@ -153,6 +154,8 @@ export default function CricketScore() {
 
   return (
     <View style={[styles.container, isLandscape && styles.containerLandscape, { paddingTop: isPortrait ? 60 : HEADER_H }]}>
+      {/* Full screen: status and navigation bars hidden while on this screen. */}
+      <ImmersiveMode />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}

@@ -19,6 +19,7 @@ import HockeyPenaltyButtons from "@/components/HockeyPenaltyButtons";
 import HockeyPenaltyList from "@/components/HockeyPenaltyList";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
+import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
@@ -186,6 +187,8 @@ export default function HockeyScore() {
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : HEADER_H }]}>
+      {/* Full screen: status and navigation bars hidden while on this screen. */}
+      <ImmersiveMode />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Slot, usePathname } from "expo-router";
-import * as NavigationBar from "expo-navigation-bar";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { View, StyleSheet, Platform, useWindowDimensions } from "react-native";
 import { ContentSizeContext } from "@/hooks/useScoreLayout";
@@ -78,8 +77,6 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    NavigationBar.setVisibilityAsync("hidden");
-
     const applyOrientation = async () => {
       if (pathname === "/") {
         await ScreenOrientation.lockAsync(

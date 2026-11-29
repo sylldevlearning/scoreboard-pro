@@ -17,6 +17,7 @@ import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
+import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import {
@@ -141,6 +142,8 @@ export default function TennisScore() {
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>
+      {/* Full screen: status and navigation bars hidden while on this screen. */}
+      <ImmersiveMode />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>

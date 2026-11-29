@@ -15,6 +15,7 @@ import { useFlippedLayout } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
+import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
@@ -88,6 +89,8 @@ export default function BaseballScore() {
 
   return (
     <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>
+      {/* Full screen: status and navigation bars hidden while on this screen. */}
+      <ImmersiveMode />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
