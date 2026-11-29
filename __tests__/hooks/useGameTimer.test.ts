@@ -165,4 +165,34 @@ describe("useGameTimer", () => {
     expect(result.current.timeLeft).toBe(0);
     expect(result.current.isRunning).toBe(false);
   });
+
+  it("start() returns false when already running (double-tap guard)", () => {
+    const { result } = renderHook(() => useGameTimer());
+    let first = false, second = true;
+    act(() => {
+      first = result.current.start(0.5);
+      second = result.current.start(0.5); // same tick, before any re-render
+    });
+    expect(first).toBe(true);
+    expect(second).toBe(false);
+    expect(result.current.timeLeft).toBe(30);
+  });
+
+  it("a 30 s timeout follows the wall clock and can be restored running", () => {
+    const onEnd = jest.fn();
+    const first = renderHook(() => useGameTimer(onEnd));
+    act(() => { first.result.current.start(0.5); });
+    act(() => { jest.setSystemTime(Date.now() + 12000); });
+    act(() => { jest.advanceTimersByTime(TIMER_TICK_MS); });
+    expect(first.result.current.timeLeft).toBe(18);
+    const snapshot = first.result.current.getSnapshot();
+    first.unmount();
+
+    const { result } = renderHook(() => useGameTimer(onEnd));
+    act(() => { result.current.restore(snapshot); result.current.resume(); });
+    expect(result.current.isRunning).toBe(true);
+    act(() => { jest.advanceTimersByTime(18000); });
+    expect(result.current.timeLeft).toBe(0);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
 });

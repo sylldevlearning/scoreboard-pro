@@ -8,7 +8,8 @@ type UseGameTimer = {
   /** Seconds left, rounded up (shows 0:01 until the very end). */
   timeLeft: number;
   isRunning: boolean;
-  start: (durationMinutes: number) => void;
+  /** Returns false (and does nothing) when the clock is already running. */
+  start: (durationMinutes: number) => boolean;
   stop: () => void;
   resume: () => void;
   reset: () => void;
@@ -100,10 +101,11 @@ export function useGameTimer(onEnd?: () => void): UseGameTimer {
 
   const start = useCallback(
     (durationMinutes: number) => {
-      if (startedAtRef.current !== null) return;
+      if (startedAtRef.current !== null) return false;
       durationMsRef.current = durationMinutes * 60_000;
       accumulatedMsRef.current = 0;
       run();
+      return true;
     },
     [run]
   );

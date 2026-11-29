@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -17,6 +17,7 @@ import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useCardManager } from "@/hooks/useCardManager";
+import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
 import CardTracker from "@/components/CardTracker";
 import CardActionButtons from "@/components/CardActionButtons";
@@ -41,7 +42,10 @@ type VolleyballSave = {
   setsHistory: string[];
   nbSetsToWin?: number; tieBreakEnabled?: boolean; startScore?: number;
   cards?: Card[];
+  timeout?: TimerSnapshot;
 };
+
+const TIMEOUT_MINUTES = 0.5;
 
 export default function VolleyballScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
@@ -56,8 +60,6 @@ export default function VolleyballScore() {
   const [matchWinner, setMatchWinner] = useState<string | null>(null);
   const [timeoutsA, setTimeoutsA] = useState(2);
   const [timeoutsB, setTimeoutsB] = useState(2);
-  const [isTimeout, setIsTimeout] = useState(false);
-  const [timer, setTimer] = useState(30);
   const [setsA, setSetsA] = useState(0);
   const [setsB, setSetsB] = useState(0);
   const [setsHistory, setSetsHistory] = useState<string[]>([]);
@@ -66,14 +68,23 @@ export default function VolleyballScore() {
   const [tieBreakEnabled, setTieBreakEnabled] = useState(true);
 
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<VolleyballSave>("volleyball");
-  const timerInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
-  useEffect(() => {
-    return () => {
-      if (timerInterval.current) clearInterval(timerInterval.current);
-    };
-  }, []);
+  const playBuzz = useCallback(async () => {
+    try {
+      await buzzer.seekTo(0);
+      buzzer.play();
+    } catch (e) {
+      if (__DEV__) console.warn("Buzzer error:", e);
+    }
+  }, [buzzer]);
+
+  // 30 s timeout: same wall-clock countdown as the match clock; buzzer at the end.
+  const {
+    timeLeft: timeoutLeft, isRunning: isTimeout, start: startTimeoutClock,
+    resume: resumeTimeoutClock, reset: resetTimeoutClock,
+    getSnapshot: getTimeoutSnapshot, restore: restoreTimeoutClock,
+  } = useGameTimer(playBuzz);
 
   const { cards, addCard, resetCards, restoreCards } = useCardManager();
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
@@ -82,8 +93,15 @@ export default function VolleyballScore() {
 
   useEffect(() => {
     if (!isLoaded) return;
-    save({ scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore, cards });
-  }, [scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore, cards, isLoaded, save]);
+    save({
+      scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory,
+      nbSetsToWin, tieBreakEnabled, startScore, cards, timeout: getTimeoutSnapshot(),
+    });
+  }, [
+    scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory,
+    nbSetsToWin, tieBreakEnabled, startScore, cards, timeoutLeft, isTimeout,
+    isLoaded, save, getTimeoutSnapshot,
+  ]);
 
   const isMatchOver = isMatchWon(setsA, setsB, nbSetsToWin);
 
@@ -100,48 +118,25 @@ export default function VolleyballScore() {
     if (data.tieBreakEnabled !== undefined) setTieBreakEnabled(data.tieBreakEnabled);
     if (data.startScore !== undefined) setStartScore(data.startScore);
     if (data.cards) restoreCards(data.cards);
-  }, [resumeSave, restoreCards]);
-
-  const playBuzz = useCallback(async () => {
-    try {
-      await buzzer.seekTo(0);
-      buzzer.play();
-    } catch (e) {
-      if (__DEV__) console.warn("Buzzer error:", e);
+    // A timeout in progress goes on with the time it had left.
+    if (data.timeout) {
+      restoreTimeoutClock(data.timeout);
+      resumeTimeoutClock();
     }
-  }, [buzzer]);
+  }, [resumeSave, restoreCards, restoreTimeoutClock, resumeTimeoutClock]);
 
   const startTimeout = useCallback((team: "A" | "B") => {
-    // The ref check also catches a double tap faster than the re-render.
-    if (isTimeout || timerInterval.current) return;
     if ((team === "A" && timeoutsA === 0) || (team === "B" && timeoutsB === 0)) return;
-
+    // start() checks synchronously, so a double tap faster than the re-render
+    // can't use two timeouts.
+    if (!startTimeoutClock(TIMEOUT_MINUTES)) return;
     playBuzz();
-    setIsTimeout(true);
-    setTimer(30);
-
-    timerInterval.current = setInterval(() => {
-      setTimer((prev) => {
-        if (prev <= 0) return 0;
-        if (prev === 1) {
-          clearInterval(timerInterval.current!);
-          timerInterval.current = null;
-          setIsTimeout(false);
-          playBuzz();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
     if (team === "A") setTimeoutsA((t) => t - 1);
     else setTimeoutsB((t) => t - 1);
-  }, [playBuzz, isTimeout, timeoutsA, timeoutsB]);
+  }, [playBuzz, startTimeoutClock, timeoutsA, timeoutsB]);
 
   const resetScores = useCallback(() => {
-    if (timerInterval.current) clearInterval(timerInterval.current);
-    timerInterval.current = null;
-    setIsTimeout(false);
+    resetTimeoutClock();
     setScoreA(startScore);
     setScoreB(startScore);
     setTimeoutsA(2);
@@ -152,7 +147,7 @@ export default function VolleyballScore() {
     setSetsB(0);
     setSetsHistory([]);
     resetCards();
-  }, [startScore, resetCards]);
+  }, [startScore, resetCards, resetTimeoutClock]);
 
   const handleScoreChange = useCallback((team: "A" | "B", delta: number) => {
     if (isMatchOver) return;
@@ -276,7 +271,7 @@ export default function VolleyballScore() {
       {/* Timeout banner */}
       {isTimeout && (
         <View style={styles.timeoutBanner}>
-          <Text style={styles.timeoutText}>⏳ Temps mort : {timer}s</Text>
+          <Text style={styles.timeoutText}>⏳ Temps mort : {timeoutLeft}s</Text>
         </View>
       )}
 

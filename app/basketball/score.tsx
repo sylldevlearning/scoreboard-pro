@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -25,7 +25,10 @@ type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
   // Optional: older saves only have the scores.
   timer?: TimerSnapshot;
+  timeout?: TimerSnapshot; timeoutsA?: number; timeoutsB?: number;
 };
+
+const TIMEOUT_MINUTES = 0.5;
 
 export default function BasketScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
@@ -40,16 +43,7 @@ export default function BasketScore() {
   const [timeoutsA, setTimeoutsA] = useState(2);
   const [timeoutsB, setTimeoutsB] = useState(2);
   const [isTraining, setIsTraining] = useState(true);
-  const [isTimeout, setIsTimeout] = useState(false);
-  const [timeoutTimer, setTimeoutTimer] = useState(30);
-  const timeoutIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
-
-  useEffect(() => {
-    return () => {
-      if (timeoutIntervalRef.current) clearInterval(timeoutIntervalRef.current);
-    };
-  }, []);
 
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
@@ -70,12 +64,25 @@ export default function BasketScore() {
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
+  // 30 s timeout: same wall-clock countdown as the match clock; buzzer at the end.
+  const {
+    timeLeft: timeoutLeft, isRunning: isTimeout, start: startTimeoutClock,
+    resume: resumeTimeoutClock, reset: resetTimeoutClock,
+    getSnapshot: getTimeoutSnapshot, restore: restoreTimeoutClock,
+  } = useGameTimer(playBuzz);
+
   useEffect(() => {
     if (!isLoaded) return;
     // timeLeft changes every second while the clock runs: the saved clock is
     // at most ~1 s behind, and the save is flushed when the app is backgrounded.
-    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot() });
-  }, [scoreA, scoreB, teamA, teamB, timeLeft, isQuarterRunning, isLoaded, save, getTimerSnapshot]);
+    save({
+      scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(),
+      timeout: getTimeoutSnapshot(), timeoutsA, timeoutsB,
+    });
+  }, [
+    scoreA, scoreB, teamA, teamB, timeLeft, isQuarterRunning, timeoutLeft, isTimeout,
+    timeoutsA, timeoutsB, isLoaded, save, getTimerSnapshot, getTimeoutSnapshot,
+  ]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
@@ -84,45 +91,33 @@ export default function BasketScore() {
     setTeamA(data.teamA); setTeamB(data.teamB);
     // Clock restored paused: ▶ goes on from there.
     if (data.timer) restoreTimer(data.timer);
-  }, [resumeSave, restoreTimer]);
+    if (data.timeoutsA !== undefined) setTimeoutsA(data.timeoutsA);
+    if (data.timeoutsB !== undefined) setTimeoutsB(data.timeoutsB);
+    // A timeout in progress goes on with the time it had left.
+    if (data.timeout) {
+      restoreTimeoutClock(data.timeout);
+      resumeTimeoutClock();
+    }
+  }, [resumeSave, restoreTimer, restoreTimeoutClock, resumeTimeoutClock]);
 
   const startTimeout = useCallback((team: "A" | "B") => {
-    // The ref check also catches a double tap faster than the re-render.
-    if (isTimeout || timeoutIntervalRef.current) return;
     if ((team === "A" && timeoutsA === 0) || (team === "B" && timeoutsB === 0)) return;
-
+    // start() checks synchronously, so a double tap faster than the re-render
+    // can't use two timeouts.
+    if (!startTimeoutClock(TIMEOUT_MINUTES)) return;
     playBuzz();
-    setIsTimeout(true);
-    setTimeoutTimer(30);
-
-    timeoutIntervalRef.current = setInterval(() => {
-      setTimeoutTimer((prev) => {
-        if (prev <= 0) return 0;
-        if (prev === 1) {
-          clearInterval(timeoutIntervalRef.current!);
-          timeoutIntervalRef.current = null;
-          setIsTimeout(false);
-          playBuzz();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
     if (team === "A") setTimeoutsA((t) => t - 1);
     else setTimeoutsB((t) => t - 1);
-  }, [playBuzz, isTimeout, timeoutsA, timeoutsB]);
+  }, [playBuzz, startTimeoutClock, timeoutsA, timeoutsB]);
 
   const resetScores = useCallback(() => {
-    if (timeoutIntervalRef.current) clearInterval(timeoutIntervalRef.current);
-    timeoutIntervalRef.current = null;
-    setIsTimeout(false);
+    resetTimeoutClock();
     setScoreA(0);
     setScoreB(0);
     setTimeoutsA(timeoutsPerTeam);
     setTimeoutsB(timeoutsPerTeam);
     resetTimer();
-  }, [timeoutsPerTeam, resetTimer]);
+  }, [timeoutsPerTeam, resetTimer, resetTimeoutClock]);
 
   const handleScore = useCallback((team: "A" | "B", delta: number) => {
     if (team === "A") setScoreA((s) => applyScoreDelta(s, delta));
@@ -195,7 +190,7 @@ export default function BasketScore() {
       {/* Timeout banner */}
       {isTimeout && (
         <View style={styles.timeoutBanner}>
-          <Text style={styles.timeoutText}>⏳ Temps mort : {timeoutTimer}s</Text>
+          <Text style={styles.timeoutText}>⏳ Temps mort : {timeoutLeft}s</Text>
         </View>
       )}
 
