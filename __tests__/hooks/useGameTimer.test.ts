@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react-native";
-import { useGameTimer } from "@/hooks/useGameTimer";
+import { useGameTimer, TIMER_TICK_MS } from "@/hooks/useGameTimer";
 
 describe("useGameTimer", () => {
   beforeEach(() => jest.useFakeTimers());
@@ -105,5 +105,38 @@ describe("useGameTimer", () => {
     // clearInterval called by stop() inside reset or cleanup
     expect(clearSpy).toHaveBeenCalled();
     clearSpy.mockRestore();
+  });
+
+  // The JS timers can stall (background, locked screen): the time left must
+  // come from the clock, not from the number of ticks.
+  it("follows the wall clock when ticks are delayed (background)", () => {
+    const { result } = renderHook(() => useGameTimer());
+    act(() => { result.current.start(1); }); // 60s
+    // 30 s pass without any timer firing, then a single tick.
+    act(() => { jest.setSystemTime(Date.now() + 30000); });
+    act(() => { jest.advanceTimersByTime(TIMER_TICK_MS); });
+    expect(result.current.timeLeft).toBe(30);
+  });
+
+  it("pause keeps the elapsed time across several pause / resume", () => {
+    const { result } = renderHook(() => useGameTimer());
+    act(() => { result.current.start(1); });
+    act(() => { jest.advanceTimersByTime(10500); });
+    act(() => { result.current.stop(); });
+    act(() => { jest.setSystemTime(Date.now() + 60000); }); // paused: ignored
+    act(() => { result.current.resume(); });
+    act(() => { jest.advanceTimersByTime(9500); });
+    expect(result.current.timeLeft).toBe(40);
+  });
+
+  it("ends (onEnd once) when the clock jumped past the end", () => {
+    const onEnd = jest.fn();
+    const { result } = renderHook(() => useGameTimer(onEnd));
+    act(() => { result.current.start(1); });
+    act(() => { jest.setSystemTime(Date.now() + 5 * 60000); });
+    act(() => { jest.advanceTimersByTime(TIMER_TICK_MS * 4); });
+    expect(result.current.timeLeft).toBe(0);
+    expect(result.current.isRunning).toBe(false);
+    expect(onEnd).toHaveBeenCalledTimes(1);
   });
 });

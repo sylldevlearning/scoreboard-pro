@@ -107,6 +107,27 @@ describe("useCardManager", () => {
     expect(result.current.cards[0].remainingSeconds).toBe(7); // frozen
   });
 
+  it("penalties follow the wall clock when ticks are delayed (background)", () => {
+    const { result } = renderHook(() => useCardManager(true));
+    act(() => { result.current.addCard("A", "yellow", 120); });
+    act(() => { jest.setSystemTime(Date.now() + 45000); });
+    act(() => { jest.advanceTimersByTime(250); });
+    expect(result.current.cards[0].remainingSeconds).toBe(75);
+  });
+
+  it("keeps the fraction of a second across a pause", () => {
+    const { result, rerender } = renderHook(
+      ({ running }: { running: boolean }) => useCardManager(running),
+      { initialProps: { running: true } }
+    );
+    act(() => { result.current.addCard("A", "yellow", 10); });
+    act(() => { jest.advanceTimersByTime(500); });
+    rerender({ running: false });
+    rerender({ running: true });
+    act(() => { jest.advanceTimersByTime(500); });
+    expect(result.current.cards[0].remainingSeconds).toBe(9);
+  });
+
   // ──────────────────────────────────────────────
   // getActivePenalties
   // ──────────────────────────────────────────────

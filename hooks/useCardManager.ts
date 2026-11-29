@@ -1,4 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { AppState } from "react-native";
+
+const PENALTY_TICK_MS = 250;
 
 export type Card = {
   id: string;
@@ -31,10 +34,22 @@ type UseCardManager = {
 export function useCardManager(isMatchRunning: boolean = true): UseCardManager {
   const [cards, setCards] = useState<Card[]>([]);
 
-  // Tick penalty timers only when match is running
+  // Fraction of a second not yet taken off the penalties (kept across pauses).
+  const carryMsRef = useRef(0);
+
+  // Penalty timers run only while the match clock runs. Like the match clock
+  // they follow the wall clock: every tick takes off the whole seconds really
+  // elapsed since the previous one, so background / screen lock don't slow them.
   useEffect(() => {
     if (!isMatchRunning) return;
-    const interval = setInterval(() => {
+    let last = Date.now();
+    const advance = () => {
+      const now = Date.now();
+      carryMsRef.current += now - last;
+      last = now;
+      const seconds = Math.floor(carryMsRef.current / 1000);
+      if (seconds === 0) return;
+      carryMsRef.current -= seconds * 1000;
       setCards((prev) => {
         const hasActive = prev.some(
           (c) => !c.expired && c.remainingSeconds !== undefined && c.remainingSeconds > 0
@@ -43,12 +58,20 @@ export function useCardManager(isMatchRunning: boolean = true): UseCardManager {
         return prev.map((card) => {
           if (card.expired || card.remainingSeconds === undefined || card.remainingSeconds <= 0)
             return card;
-          const next = card.remainingSeconds - 1;
+          const next = card.remainingSeconds - seconds;
           return { ...card, remainingSeconds: Math.max(0, next), expired: next <= 0 };
         });
       });
-    }, 1000);
-    return () => clearInterval(interval);
+    };
+    const interval = setInterval(advance, PENALTY_TICK_MS);
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") advance();
+    });
+    return () => {
+      advance();
+      clearInterval(interval);
+      sub.remove();
+    };
   }, [isMatchRunning]);
 
   const addCard = useCallback(
@@ -75,7 +98,10 @@ export function useCardManager(isMatchRunning: boolean = true): UseCardManager {
     []
   );
 
-  const resetCards = useCallback(() => setCards([]), []);
+  const resetCards = useCallback(() => {
+    carryMsRef.current = 0;
+    setCards([]);
+  }, []);
 
   const getCardCount = useCallback(
     (team: "A" | "B", cardType: string) =>
