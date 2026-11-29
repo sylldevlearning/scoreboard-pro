@@ -4,7 +4,8 @@
       "Bash(Remove-Item \"c:\\\\Users\\\\Salou\\\\OneDrive\\\\Bureau\\\\freelance\\\\projetPerso2025\\\\multi-scoreboard\\\\i18n.js\")",
       "Bash(git add *)",
       "Bash(git restore *)",
-      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(p.dependencies['@react-native-async-storage/async-storage']\\)\")"
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(p.dependencies['@react-native-async-storage/async-storage']\\)\")",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('expo-av:', p.dependencies['expo-av']\\); console.log\\('expo-audio:', p.dependencies['expo-audio']\\);\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\Salou\\OneDrive\\Bureau\\freelance\\projetPerso2025\\multi-scoreboard",
