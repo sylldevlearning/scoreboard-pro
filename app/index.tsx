@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, type Href } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
+import { usePrivacyOptions } from "@/hooks/usePrivacyOptions";
 
 const sports = [
   {
@@ -53,6 +54,7 @@ const sports = [
 
 export default function HomeScreen() {
   const router = useRouter();
+  const privacy = usePrivacyOptions();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -78,6 +80,17 @@ export default function HomeScreen() {
             </LinearGradient>
           </TouchableOpacity>
         ))}
+
+        {/* GDPR: lets users change their ads consent (shown only where required). */}
+        {privacy.isRequired && (
+          <TouchableOpacity
+            style={styles.privacyBtn}
+            onPress={privacy.show}
+            accessibilityRole="button"
+          >
+            <Text style={styles.privacyText}>⚙️ Paramètres de confidentialité</Text>
+          </TouchableOpacity>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -131,6 +144,18 @@ const styles = StyleSheet.create({
     padding: 12,
   },
 
+  privacyBtn: {
+    alignSelf: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    minHeight: 44,
+    justifyContent: "center",
+  },
+  privacyText: {
+    color: "#888",
+    fontSize: 14,
+    textDecorationLine: "underline",
+  },
   label: {
     color: "#fff",
     fontSize: 22,
