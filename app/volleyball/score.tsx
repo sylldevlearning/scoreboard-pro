@@ -17,7 +17,7 @@ import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
 import { useCardManager } from "@/hooks/useCardManager";
-import type { CardTypeConfig } from "@/hooks/useCardManager";
+import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
 import CardTracker from "@/components/CardTracker";
 import CardActionButtons from "@/components/CardActionButtons";
 import ResumeModal from "@/components/ResumeModal";
@@ -40,6 +40,7 @@ type VolleyballSave = {
   teamA: string; teamB: string;
   setsHistory: string[];
   nbSetsToWin?: number; tieBreakEnabled?: boolean; startScore?: number;
+  cards?: Card[];
 };
 
 export default function VolleyballScore() {
@@ -74,15 +75,15 @@ export default function VolleyballScore() {
     };
   }, []);
 
-  const { cards, addCard, resetCards } = useCardManager();
+  const { cards, addCard, resetCards, restoreCards } = useCardManager();
   const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
 
   useEffect(() => {
     if (!isLoaded) return;
-    save({ scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore });
-  }, [scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore, isLoaded, save]);
+    save({ scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore, cards });
+  }, [scoreA, scoreB, setsA, setsB, timeoutsA, timeoutsB, teamA, teamB, setsHistory, nbSetsToWin, tieBreakEnabled, startScore, cards, isLoaded, save]);
 
   const isMatchOver = isMatchWon(setsA, setsB, nbSetsToWin);
 
@@ -98,7 +99,8 @@ export default function VolleyballScore() {
     if (data.nbSetsToWin !== undefined) setNbSetsToWin(data.nbSetsToWin);
     if (data.tieBreakEnabled !== undefined) setTieBreakEnabled(data.tieBreakEnabled);
     if (data.startScore !== undefined) setStartScore(data.startScore);
-  }, [resumeSave]);
+    if (data.cards) restoreCards(data.cards);
+  }, [resumeSave, restoreCards]);
 
   const playBuzz = useCallback(async () => {
     try {

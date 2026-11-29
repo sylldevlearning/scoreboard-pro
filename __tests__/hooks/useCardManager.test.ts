@@ -128,6 +128,21 @@ describe("useCardManager", () => {
     expect(result.current.cards[0].remainingSeconds).toBe(9);
   });
 
+  it("restoreCards() puts saved penalties back; they go on from what was left", () => {
+    const first = renderHook(() => useCardManager(true));
+    act(() => { first.result.current.addCard("A", "yellow", 600); });
+    act(() => { jest.advanceTimersByTime(100000); });
+    const saved = JSON.parse(JSON.stringify(first.result.current.cards));
+    first.unmount();
+
+    const { result } = renderHook(() => useCardManager(true));
+    act(() => { result.current.restoreCards(saved); });
+    expect(result.current.cards[0].remainingSeconds).toBe(500);
+    act(() => { jest.advanceTimersByTime(3000); });
+    expect(result.current.cards[0].remainingSeconds).toBe(497);
+    expect(result.current.getActivePenalties("A")).toHaveLength(1);
+  });
+
   // ──────────────────────────────────────────────
   // getActivePenalties
   // ──────────────────────────────────────────────

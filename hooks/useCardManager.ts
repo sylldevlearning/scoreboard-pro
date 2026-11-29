@@ -26,6 +26,8 @@ type UseCardManager = {
   addCard: (team: "A" | "B", cardType: string, penaltySeconds?: number) => void;
   removeCard: (id: string) => void;
   resetCards: () => void;
+  /** Puts back saved cards; their penalty timers go on from what was left. */
+  restoreCards: (cards: Card[]) => void;
   getCardCount: (team: "A" | "B", cardType: string) => number;
   getActivePenalties: (team: "A" | "B") => Card[];
   getPlayersOnField: (team: "A" | "B", maxPlayers: number) => number;
@@ -103,6 +105,11 @@ export function useCardManager(isMatchRunning: boolean = true): UseCardManager {
     setCards([]);
   }, []);
 
+  const restoreCards = useCallback((saved: Card[]) => {
+    carryMsRef.current = 0;
+    setCards(Array.isArray(saved) ? saved : []);
+  }, []);
+
   const getCardCount = useCallback(
     (team: "A" | "B", cardType: string) =>
       cards.filter((c) => c.team === team && c.cardType === cardType).length,
@@ -131,6 +138,7 @@ export function useCardManager(isMatchRunning: boolean = true): UseCardManager {
     addCard,
     removeCard,
     resetCards,
+    restoreCards,
     getCardCount,
     getActivePenalties,
     getPlayersOnField,

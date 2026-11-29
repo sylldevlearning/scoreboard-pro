@@ -1,6 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { AppState } from "react-native";
 
+/** What is saved to restore the clock after the app was killed. */
+export type TimerSnapshot = { durationMs: number; elapsedMs: number };
+
 type UseGameTimer = {
   /** Seconds left, rounded up (shows 0:01 until the very end). */
   timeLeft: number;
@@ -9,6 +12,10 @@ type UseGameTimer = {
   stop: () => void;
   resume: () => void;
   reset: () => void;
+  /** Current duration and elapsed time (read when saving). */
+  getSnapshot: () => TimerSnapshot;
+  /** Puts the clock back where a snapshot left it, paused. */
+  restore: (snapshot: TimerSnapshot) => void;
 };
 
 /** How often the display is refreshed; the time itself comes from the clock. */
@@ -113,5 +120,24 @@ export function useGameTimer(onEnd?: () => void): UseGameTimer {
     setTimeLeft(0);
   }, [stop]);
 
-  return { timeLeft, isRunning, start, stop, resume, reset };
+  const getSnapshot = useCallback(
+    (): TimerSnapshot => ({ durationMs: durationMsRef.current, elapsedMs: elapsedMs() }),
+    []
+  );
+
+  // Restored paused: the players restart the clock themselves (▶).
+  const restore = useCallback(
+    ({ durationMs, elapsedMs: elapsed }: TimerSnapshot) => {
+      if (!(durationMs > 0)) return;
+      clearTick();
+      startedAtRef.current = null;
+      durationMsRef.current = durationMs;
+      accumulatedMsRef.current = Math.min(Math.max(0, elapsed), durationMs);
+      setIsRunning(false);
+      setTimeLeft(secondsLeft());
+    },
+    []
+  );
+
+  return { timeLeft, isRunning, start, stop, resume, reset, getSnapshot, restore };
 }

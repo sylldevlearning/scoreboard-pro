@@ -13,8 +13,8 @@ import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
-import { useGameTimer } from "@/hooks/useGameTimer";
-import { useCardManager } from "@/hooks/useCardManager";
+import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
+import { useCardManager, type Card } from "@/hooks/useCardManager";
 import HockeyPenaltyButtons from "@/components/HockeyPenaltyButtons";
 import HockeyPenaltyList from "@/components/HockeyPenaltyList";
 import ResumeModal from "@/components/ResumeModal";
@@ -38,6 +38,8 @@ type HockeySave = {
   teamB: string;
   currentPeriod?: Period;
   periodDuration?: number;
+  timer?: TimerSnapshot;
+  penalties?: Card[];
 };
 
 export default function HockeyScore() {
@@ -79,14 +81,21 @@ export default function HockeyScore() {
     stop,
     resume,
     reset: resetTimer,
+    getSnapshot: getTimerSnapshot,
+    restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
-  const { cards, addCard, resetCards } = useCardManager(isRunning);
+  const { cards, addCard, resetCards, restoreCards } = useCardManager(isRunning);
 
   useEffect(() => {
     if (!isLoaded) return;
-    save({ scoreA, scoreB, teamA, teamB, currentPeriod, periodDuration });
-  }, [scoreA, scoreB, teamA, teamB, currentPeriod, periodDuration, isLoaded, save]);
+    // timeLeft and the penalty timers change every second while the clock
+    // runs: the save is at most ~1 s behind, and flushed when backgrounded.
+    save({
+      scoreA, scoreB, teamA, teamB, currentPeriod, periodDuration,
+      timer: getTimerSnapshot(), penalties: cards,
+    });
+  }, [scoreA, scoreB, teamA, teamB, currentPeriod, periodDuration, timeLeft, isRunning, cards, isLoaded, save, getTimerSnapshot]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
@@ -97,7 +106,10 @@ export default function HockeyScore() {
     setTeamB(data.teamB);
     if (data.currentPeriod !== undefined) setCurrentPeriod(data.currentPeriod);
     if (data.periodDuration !== undefined) setPeriodDuration(data.periodDuration);
-  }, [resumeSave]);
+    // Clock restored paused (▶ Reprendre); the penalties go on with it.
+    if (data.timer) restoreTimer(data.timer);
+    if (data.penalties) restoreCards(data.penalties);
+  }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
     setScoreA(0);

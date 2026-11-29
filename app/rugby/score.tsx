@@ -13,9 +13,9 @@ import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
-import { useGameTimer } from "@/hooks/useGameTimer";
+import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
-import type { CardTypeConfig } from "@/hooks/useCardManager";
+import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
 import CardTracker from "@/components/CardTracker";
 import CardActionButtons from "@/components/CardActionButtons";
 import ResumeModal from "@/components/ResumeModal";
@@ -30,7 +30,11 @@ const RUGBY_CARDS: CardTypeConfig[] = [
   { type: "red", label: "Carton rouge (expulsion)", emoji: "🟥", color: "#e74c3c" },
 ];
 
-type RugbySave = { scoreA: number; scoreB: number; teamA: string; teamB: string };
+type RugbySave = {
+  scoreA: number; scoreB: number; teamA: string; teamB: string;
+  // Optional: older saves only have the scores.
+  timer?: TimerSnapshot; cards?: Card[];
+};
 
 export default function RugbyScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
@@ -59,22 +63,29 @@ export default function RugbyScore() {
     }
   }, [buzzer]);
 
-  const { timeLeft, isRunning: isHalfRunning, start: startHalfTimer, reset: resetTimer } =
-    useGameTimer(playBuzz);
+  const {
+    timeLeft, isRunning: isHalfRunning, start: startHalfTimer, resume: resumeTimer,
+    reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
+  } = useGameTimer(playBuzz);
 
-  const { cards, addCard, resetCards, getPlayersOnField } = useCardManager(isHalfRunning);
+  const { cards, addCard, resetCards, restoreCards, getPlayersOnField } = useCardManager(isHalfRunning);
 
   useEffect(() => {
     if (!isLoaded) return;
-    save({ scoreA, scoreB, teamA, teamB });
-  }, [scoreA, scoreB, teamA, teamB, isLoaded, save]);
+    // timeLeft and the sin-bin timers change every second while the clock
+    // runs: the save is at most ~1 s behind, and flushed when backgrounded.
+    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(), cards });
+  }, [scoreA, scoreB, teamA, teamB, timeLeft, isHalfRunning, cards, isLoaded, save, getTimerSnapshot]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
     if (!data) return;
     setScoreA(data.scoreA); setScoreB(data.scoreB);
     setTeamA(data.teamA); setTeamB(data.teamB);
-  }, [resumeSave]);
+    // Clock restored paused (▶ goes on from there); the sin-bin timers go on with it.
+    if (data.timer) restoreTimer(data.timer);
+    if (data.cards) restoreCards(data.cards);
+  }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
     setScoreA(0);
@@ -94,7 +105,7 @@ export default function RugbyScore() {
   }, []);
 
   // Android back button: confirm before leaving a match in progress.
-  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning);
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0);
 
   return (
     <View style={styles.container}>
@@ -129,11 +140,12 @@ export default function RugbyScore() {
       <View style={[styles.header, { paddingTop: isPortrait ? 30 : 6 }]}>
         <View style={styles.timerArea}>
           {isTraining && !isHalfRunning && (
-            <TouchableOpacity onPress={() => startHalfTimer(halfDuration)}>
+            // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
+            <TouchableOpacity onPress={() => (timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration))}>
               <Text style={styles.timerStart}>▶️</Text>
             </TouchableOpacity>
           )}
-          {isHalfRunning && (
+          {(isHalfRunning || timeLeft > 0) && (
             <Text style={styles.timerDisplay}>
               ⏱️ {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, "0")}
             </Text>

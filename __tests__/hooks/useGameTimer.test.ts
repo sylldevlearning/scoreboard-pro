@@ -139,4 +139,30 @@ describe("useGameTimer", () => {
     expect(result.current.isRunning).toBe(false);
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
+
+  it("getSnapshot() / restore(): the clock comes back paused where it was", () => {
+    const first = renderHook(() => useGameTimer());
+    act(() => { first.result.current.start(20); });
+    act(() => { jest.advanceTimersByTime(65000); });
+    const snapshot = first.result.current.getSnapshot();
+    expect(snapshot).toEqual({ durationMs: 1200000, elapsedMs: 65000 });
+    first.unmount();
+
+    // App killed, relaunched later: the time spent away is not counted.
+    act(() => { jest.setSystemTime(Date.now() + 10 * 60000); });
+    const { result } = renderHook(() => useGameTimer());
+    act(() => { result.current.restore(snapshot); });
+    expect(result.current.isRunning).toBe(false);
+    expect(result.current.timeLeft).toBe(1135);
+    act(() => { result.current.resume(); });
+    act(() => { jest.advanceTimersByTime(5000); });
+    expect(result.current.timeLeft).toBe(1130);
+  });
+
+  it("restore() ignores an empty snapshot (clock never started)", () => {
+    const { result } = renderHook(() => useGameTimer());
+    act(() => { result.current.restore({ durationMs: 0, elapsedMs: 0 }); });
+    expect(result.current.timeLeft).toBe(0);
+    expect(result.current.isRunning).toBe(false);
+  });
 });

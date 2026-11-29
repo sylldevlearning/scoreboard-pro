@@ -13,7 +13,7 @@ import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
-import { useGameTimer } from "@/hooks/useGameTimer";
+import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
 import ImmersiveMode from "@/components/ImmersiveMode";
@@ -21,7 +21,11 @@ import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 
-type BasketballSave = { scoreA: number; scoreB: number; teamA: string; teamB: string };
+type BasketballSave = {
+  scoreA: number; scoreB: number; teamA: string; teamB: string;
+  // Optional: older saves only have the scores.
+  timer?: TimerSnapshot;
+};
 
 export default function BasketScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
@@ -61,20 +65,26 @@ export default function BasketScore() {
     }
   }, [buzzer]);
 
-  const { timeLeft, isRunning: isQuarterRunning, start: startQuarterTimer, reset: resetTimer } =
-    useGameTimer(playBuzz);
+  const {
+    timeLeft, isRunning: isQuarterRunning, start: startQuarterTimer, resume: resumeTimer,
+    reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
+  } = useGameTimer(playBuzz);
 
   useEffect(() => {
     if (!isLoaded) return;
-    save({ scoreA, scoreB, teamA, teamB });
-  }, [scoreA, scoreB, teamA, teamB, isLoaded, save]);
+    // timeLeft changes every second while the clock runs: the saved clock is
+    // at most ~1 s behind, and the save is flushed when the app is backgrounded.
+    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot() });
+  }, [scoreA, scoreB, teamA, teamB, timeLeft, isQuarterRunning, isLoaded, save, getTimerSnapshot]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
     if (!data) return;
     setScoreA(data.scoreA); setScoreB(data.scoreB);
     setTeamA(data.teamA); setTeamB(data.teamB);
-  }, [resumeSave]);
+    // Clock restored paused: ▶ goes on from there.
+    if (data.timer) restoreTimer(data.timer);
+  }, [resumeSave, restoreTimer]);
 
   const startTimeout = useCallback((team: "A" | "B") => {
     // The ref check also catches a double tap faster than the re-render.
@@ -120,7 +130,7 @@ export default function BasketScore() {
   }, []);
 
   // Android back button: confirm before leaving a match in progress.
-  useConfirmLeave(scoreA > 0 || scoreB > 0 || isQuarterRunning);
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isQuarterRunning || timeLeft > 0);
 
   return (
     <View style={styles.container}>
@@ -162,13 +172,14 @@ export default function BasketScore() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: isPortrait ? 30 : 6 }]}>
         <View style={styles.timerArea}>
-          {isQuarterRunning && (
+          {(isQuarterRunning || timeLeft > 0) && (
             <Text style={styles.timerDisplay}>
               ⏱️ {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, "0")}
             </Text>
           )}
           {isTraining && !isQuarterRunning && (
-            <TouchableOpacity onPress={() => startQuarterTimer(quarterDuration)}>
+            // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
+            <TouchableOpacity onPress={() => (timeLeft > 0 ? resumeTimer() : startQuarterTimer(quarterDuration))}>
               <Text style={styles.timerStart}>▶️</Text>
             </TouchableOpacity>
           )}
