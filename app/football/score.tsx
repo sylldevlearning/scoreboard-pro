@@ -31,6 +31,7 @@ import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
+import { useEndWarning } from "@/hooks/useEndWarning";
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -75,6 +76,8 @@ export default function FootballScore() {
   } = useGameTimer(playBuzz);
 
   // Added time: counted apart from the match clock, which it never changes.
+  // One short vibration 10 s before the end of the period (clock running only).
+  useEndWarning(timeLeft, isHalfRunning);
   const stoppage = useStoppageTime("football");
 
   // The clock is shown (and gets the biggest digits) unless the match clock is off.

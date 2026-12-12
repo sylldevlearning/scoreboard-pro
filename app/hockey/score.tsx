@@ -40,6 +40,7 @@ import {
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
+import { useEndWarning } from "@/hooks/useEndWarning";
 
 type HockeySave = {
   scoreA: number;
@@ -101,6 +102,8 @@ export default function HockeyScore() {
   } = useGameTimer(playBuzz);
 
   // Added time: counted apart from the match clock, which it never changes.
+  // One short vibration 10 s before the end of the period (clock running only).
+  useEndWarning(timeLeft, isRunning);
   const stoppage = useStoppageTime("hockey");
 
   const { cards, addCard, resetCards, restoreCards } = useCardManager(isRunning);

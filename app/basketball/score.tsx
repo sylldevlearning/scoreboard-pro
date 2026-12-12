@@ -25,6 +25,7 @@ import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
+import { useEndWarning } from "@/hooks/useEndWarning";
 
 type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
@@ -69,6 +70,8 @@ export default function BasketScore() {
   } = useGameTimer(playBuzz);
 
   // Added time: counted apart from the match clock, which it never changes.
+  // One short vibration 10 s before the end of the period (clock running only).
+  useEndWarning(timeLeft, isQuarterRunning);
   const stoppage = useStoppageTime("basketball");
 
   // 30 s timeout: same wall-clock countdown as the match clock; buzzer at the end.
