@@ -165,5 +165,11 @@
     "lightness": "Parlaklık",
     "hex": "Renk kodu",
     "tooClose": "Diğer renge çok yakın: yazı okunamaz."
+  },
+  "stoppage": {
+    "label": "Uzatma süresi",
+    "start": "Uzatma süresini başlat",
+    "stop": "Uzatma süresini durdur",
+    "reset": "Uzatma süresini sıfırla"
   }
 }

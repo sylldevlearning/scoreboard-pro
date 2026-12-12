@@ -5,6 +5,8 @@ import {
   HEADER_H,
   HEADER_SIDE_W,
   SCORE_TO_CLOCK,
+  STOPPAGE_H,
+  STOPPAGE_W,
   computeScoreLayout,
   formatClock,
 } from "@/hooks/useScoreLayout";
@@ -50,7 +52,8 @@ describe("computeScoreLayout", () => {
       });
 
       it.each(layouts.map((l, i) => [i, l] as const))("the clock fits the width (%i)", (_i, l) => {
-        const room = isLandscape ? width - 2 * HEADER_SIDE_W - (EXTRA[_i] ? SIDE.width : 0) : width;
+        // landscape: added-time counter beside the clock; portrait: under it
+        const room = isLandscape ? width - 2 * HEADER_SIDE_W - (EXTRA[_i] ? SIDE.width : 0) - STOPPAGE_W : width;
         expect(clockWidth(l.clockFont)).toBeLessThanOrEqual(room);
       });
 
@@ -58,7 +61,7 @@ describe("computeScoreLayout", () => {
         const top = isLandscape ? Math.max(HEADER_H, l.clockH) : HEADER_H + l.clockH;
         const share = isLandscape ? CLOCK_SHARE_LANDSCAPE : CLOCK_SHARE_PORTRAIT;
         // digits share + their line spacing + header (portrait) + the extra rows / side column
-        const extra = isLandscape ? (EXTRA[i] ? SIDE.height : 0) : EXTRA[i];
+        const extra = isLandscape ? (EXTRA[i] ? SIDE.height : 0) : EXTRA[i] + STOPPAGE_H;
         expect(top).toBeLessThanOrEqual(Math.max(height * share * 1.21, extra) + (isLandscape ? 0 : HEADER_H) + (isLandscape ? 0 : extra));
         expect(top).toBeLessThanOrEqual(height * 0.5);
       });

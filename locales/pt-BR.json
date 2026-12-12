@@ -165,5 +165,11 @@
     "lightness": "Luminosidade",
     "hex": "Código da cor",
     "tooClose": "Muito parecida com a outra cor: o texto ficaria ilegível."
+  },
+  "stoppage": {
+    "label": "Acréscimos",
+    "start": "Iniciar os acréscimos",
+    "stop": "Parar os acréscimos",
+    "reset": "Zerar os acréscimos"
   }
 }

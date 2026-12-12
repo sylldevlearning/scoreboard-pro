@@ -165,5 +165,11 @@
     "lightness": "Luminosidad",
     "hex": "Código de color",
     "tooClose": "Demasiado parecido al otro color: el texto sería ilegible."
+  },
+  "stoppage": {
+    "label": "Tiempo añadido",
+    "start": "Iniciar el tiempo añadido",
+    "stop": "Detener el tiempo añadido",
+    "reset": "Poner a cero el tiempo añadido"
   }
 }

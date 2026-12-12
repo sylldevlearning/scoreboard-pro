@@ -14,6 +14,10 @@ export const HEADER_SIDE_W = 112;
  * about 0.6 em, the colon 0.3 em, the button ~0.6 em; rounded up for safety.
  */
 export const CLOCK_EM = 3.8;
+/** The added-time counter beside the clock ("+X:XX" pill), in dp. */
+export const STOPPAGE_W = 80;
+/** Portrait: the counter sits under the digits instead, in a row this tall. */
+export const STOPPAGE_H = 48;
 /** The clock band is a bit taller than its digits. */
 const CLOCK_LINE = 1.2;
 /** Share of the screen height given to the clock digits. */
@@ -31,6 +35,8 @@ const LANDSCAPE_CHROME_H = 150;
 const PORTRAIT_PANEL_CHROME_H = 80;
 
 const MIN_FONT = 36;
+/** The clock may go a bit smaller on tiny landscape screens (clock + hockey column + added time). */
+const MIN_CLOCK_FONT = 28;
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
@@ -81,15 +87,15 @@ export function computeScoreLayout(
   let clockH = 0;
   if (hasClock) {
     const sideW = isLandscape ? clockSide?.width ?? 0 : 0;
-    const extraH = isLandscape ? (clockSide ? 0 : clockExtraH) : clockExtraH;
+    const extraH = isLandscape ? (clockSide ? 0 : clockExtraH) : clockExtraH + STOPPAGE_H;
     const maxByWidth = isLandscape
-      ? (width - 2 * HEADER_SIDE_W - sideW) / CLOCK_EM
+      ? (width - 2 * HEADER_SIDE_W - sideW - STOPPAGE_W) / CLOCK_EM
       : (width * 0.92) / CLOCK_EM;
     // The digits get a share of the height; the extra rows come on top of it,
     // but the whole block never takes more than CLOCK_MAX_SHARE of the screen.
     const share = isLandscape ? CLOCK_SHARE_LANDSCAPE : CLOCK_SHARE_PORTRAIT;
     const maxByHeight = Math.min(share * height, CLOCK_MAX_SHARE * height - extraH) / CLOCK_LINE;
-    clockFont = clamp(Math.min(maxByWidth, maxByHeight), MIN_FONT, 200);
+    clockFont = clamp(Math.min(maxByWidth, maxByHeight), MIN_CLOCK_FONT, 200);
     clockH = clockFont * CLOCK_LINE + extraH;
     // A side column taller than the digits sets the band height.
     if (isLandscape && clockSide) clockH = Math.max(clockH, clockSide.height);

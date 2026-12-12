@@ -23,6 +23,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import StoppageTime from "@/components/StoppageTime";
+import { useStoppageTime } from "@/hooks/useStoppageTime";
 
 type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
@@ -65,6 +67,9 @@ export default function BasketScore() {
     timeLeft, isRunning: isQuarterRunning, start: startQuarterTimer, resume: resumeTimer, stop: pauseTimer,
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
+
+  // Added time: counted apart from the match clock, which it never changes.
+  const stoppage = useStoppageTime("basketball");
 
   // 30 s timeout: same wall-clock countdown as the match clock; buzzer at the end.
   const {
@@ -119,13 +124,14 @@ export default function BasketScore() {
   }, [playBuzz, startTimeoutClock, timeoutsA, timeoutsB]);
 
   const resetScores = useCallback(() => {
+    stoppage.reset();
     resetTimeoutClock();
     setScoreA(0);
     setScoreB(0);
     setTimeoutsA(timeoutsPerTeam);
     setTimeoutsB(timeoutsPerTeam);
     resetTimer();
-  }, [timeoutsPerTeam, resetTimer, resetTimeoutClock]);
+  }, [timeoutsPerTeam, resetTimer, resetTimeoutClock, stoppage.reset]);
 
   const handleScore = useCallback((team: "A" | "B", delta: number) => {
     if (team === "A") setScoreA((s) => applyScoreDelta(s, delta));
@@ -139,6 +145,16 @@ export default function BasketScore() {
     <GameClock
       seconds={isQuarterRunning || timeLeft > 0 ? timeLeft : quarterDuration * 60}
       fontSize={clockFont}
+      extraBelow={!isLandscape}
+      extra={
+        <StoppageTime
+          seconds={stoppage.seconds}
+          running={stoppage.running}
+          onToggle={stoppage.toggle}
+          onReset={stoppage.reset}
+          clockFont={clockFont}
+        />
+      }
       running={isQuarterRunning}
       paused={!isQuarterRunning && timeLeft > 0}
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
@@ -148,7 +164,7 @@ export default function BasketScore() {
 
   return (
     <ScoreScreen>
-      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
+      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />

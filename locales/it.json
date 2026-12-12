@@ -165,5 +165,11 @@
     "lightness": "Luminosità",
     "hex": "Codice colore",
     "tooClose": "Troppo simile all'altro colore: il testo sarebbe illeggibile."
+  },
+  "stoppage": {
+    "label": "Recupero",
+    "start": "Avvia il recupero",
+    "stop": "Ferma il recupero",
+    "reset": "Azzera il recupero"
   }
 }

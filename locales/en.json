@@ -165,5 +165,11 @@
     "lightness": "Lightness",
     "hex": "Colour code",
     "tooClose": "Too close to the other colour: the text would be unreadable."
+  },
+  "stoppage": {
+    "label": "Added time",
+    "start": "Start counting added time",
+    "stop": "Stop counting added time",
+    "reset": "Reset added time"
   }
 }

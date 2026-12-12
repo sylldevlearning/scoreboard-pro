@@ -165,5 +165,11 @@
     "lightness": "Helligkeit",
     "hex": "Farbcode",
     "tooClose": "Zu ähnlich wie die andere Farbe: Der Text wäre unlesbar."
+  },
+  "stoppage": {
+    "label": "Nachspielzeit",
+    "start": "Nachspielzeit starten",
+    "stop": "Nachspielzeit anhalten",
+    "reset": "Nachspielzeit zurücksetzen"
   }
 }

@@ -29,6 +29,8 @@ import { applyScoreDelta } from "@/utils/scoring/common";
 import { shouldAddAutoRed } from "@/utils/scoring/football";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import StoppageTime from "@/components/StoppageTime";
+import { useStoppageTime } from "@/hooks/useStoppageTime";
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -72,6 +74,9 @@ export default function FootballScore() {
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
+  // Added time: counted apart from the match clock, which it never changes.
+  const stoppage = useStoppageTime("football");
+
   // The clock is shown (and gets the biggest digits) unless the match clock is off.
   const hasClock = isTraining || isHalfRunning || timeLeft > 0;
   const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
@@ -98,11 +103,12 @@ export default function FootballScore() {
   }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
+    stoppage.reset();
     setScoreA(0);
     setScoreB(0);
     resetTimer();
     resetCards();
-  }, [resetTimer, resetCards]);
+  }, [resetTimer, resetCards, stoppage.reset]);
 
   const handleAddCard = useCallback((team: "A" | "B", cardType: string) => {
     const yellowsBefore = getCardCount(team, "yellow");
@@ -124,6 +130,16 @@ export default function FootballScore() {
     <GameClock
       seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
       fontSize={clockFont}
+      extraBelow={!isLandscape}
+      extra={
+        <StoppageTime
+          seconds={stoppage.seconds}
+          running={stoppage.running}
+          onToggle={stoppage.toggle}
+          onReset={stoppage.reset}
+          clockFont={clockFont}
+        />
+      }
       running={isHalfRunning}
       paused={!isHalfRunning && timeLeft > 0}
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
@@ -133,7 +149,7 @@ export default function FootballScore() {
 
   return (
     <ScoreScreen>
-      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
+      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />

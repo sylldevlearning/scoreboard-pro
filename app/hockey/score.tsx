@@ -38,6 +38,8 @@ import {
   type Period,
 } from "@/utils/scoring/hockey";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import StoppageTime from "@/components/StoppageTime";
+import { useStoppageTime } from "@/hooks/useStoppageTime";
 
 type HockeySave = {
   scoreA: number;
@@ -98,6 +100,9 @@ export default function HockeyScore() {
     restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
+  // Added time: counted apart from the match clock, which it never changes.
+  const stoppage = useStoppageTime("hockey");
+
   const { cards, addCard, resetCards, restoreCards } = useCardManager(isRunning);
 
   useEffect(() => {
@@ -125,12 +130,13 @@ export default function HockeyScore() {
   }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
+    stoppage.reset();
     setScoreA(0);
     setScoreB(0);
     setCurrentPeriod(1);
     resetTimer();
     resetCards();
-  }, [resetTimer, resetCards]);
+  }, [resetTimer, resetCards, stoppage.reset]);
 
   const handleAddPenalty = useCallback(
     (team: "A" | "B", type: string, seconds: number | undefined) => {
@@ -164,6 +170,16 @@ export default function HockeyScore() {
     <GameClock
       seconds={isRunning || timeLeft > 0 ? timeLeft : periodDuration * 60}
       fontSize={clockFont}
+      extraBelow={!isLandscape}
+      extra={
+        <StoppageTime
+          seconds={stoppage.seconds}
+          running={stoppage.running}
+          onToggle={stoppage.toggle}
+          onReset={stoppage.reset}
+          clockFont={clockFont}
+        />
+      }
       running={isRunning}
       paused={!isRunning && timeLeft > 0}
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts the period.
@@ -197,7 +213,7 @@ export default function HockeyScore() {
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
-        onDiscard={clearSave}
+        onDiscard={() => { clearSave(); stoppage.reset(); }}
       />
 
       <SettingsModal

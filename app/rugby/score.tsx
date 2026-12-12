@@ -27,6 +27,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import StoppageTime from "@/components/StoppageTime";
+import { useStoppageTime } from "@/hooks/useStoppageTime";
 
 const rugbyCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
@@ -71,6 +73,9 @@ export default function RugbyScore() {
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
+  // Added time: counted apart from the match clock, which it never changes.
+  const stoppage = useStoppageTime("rugby");
+
   // The clock is shown (and gets the biggest digits) unless the match clock is off.
   const hasClock = isTraining || isHalfRunning || timeLeft > 0;
   const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
@@ -97,11 +102,12 @@ export default function RugbyScore() {
   }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
+    stoppage.reset();
     setScoreA(0);
     setScoreB(0);
     resetTimer();
     resetCards();
-  }, [resetTimer, resetCards]);
+  }, [resetTimer, resetCards, stoppage.reset]);
 
   const handleAddCard = useCallback((team: "A" | "B", cardType: string) => {
     const cfg = RUGBY_CARDS.find((c) => c.type === cardType);
@@ -120,6 +126,16 @@ export default function RugbyScore() {
     <GameClock
       seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
       fontSize={clockFont}
+      extraBelow={!isLandscape}
+      extra={
+        <StoppageTime
+          seconds={stoppage.seconds}
+          running={stoppage.running}
+          onToggle={stoppage.toggle}
+          onReset={stoppage.reset}
+          clockFont={clockFont}
+        />
+      }
       running={isHalfRunning}
       paused={!isHalfRunning && timeLeft > 0}
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
@@ -129,7 +145,7 @@ export default function RugbyScore() {
 
   return (
     <ScoreScreen>
-      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
+      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />

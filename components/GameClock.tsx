@@ -21,6 +21,9 @@ type Props = {
   controls?: ReactNode;
   /** Label and controls in a column beside the digits instead of above / under (landscape). */
   horizontal?: boolean;
+  /** Small item beside the digits (the added-time counter); under them when extraBelow. */
+  extra?: ReactNode;
+  extraBelow?: boolean;
 };
 
 /** Paused clock: fades in and out, once per second. */
@@ -32,7 +35,7 @@ export const PAUSE_BLINK_MS = 500;
  * jiggle every second; shrinks to fit rather than overflow.
  */
 export default function GameClock({
-  seconds, fontSize, running = false, paused = false, onToggle, label, controls, horizontal = false,
+  seconds, fontSize, running = false, paused = false, onToggle, label, controls, horizontal = false, extra, extraBelow = false,
 }: Props) {
   const styles = useThemedStyles(makeStyles);
   const opacity = useRef(new Animated.Value(1)).current;
@@ -88,7 +91,9 @@ export default function GameClock({
         >
           {formatClock(seconds)}
         </Animated.Text>
+        {extraBelow ? null : extra}
       </View>
+      {extraBelow ? extra : null}
       {horizontal ? side : controls}
     </View>
   );

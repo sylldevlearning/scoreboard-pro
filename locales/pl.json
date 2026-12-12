@@ -165,5 +165,11 @@
     "lightness": "Jasność",
     "hex": "Kod koloru",
     "tooClose": "Zbyt podobny do drugiego koloru: tekst byłby nieczytelny."
+  },
+  "stoppage": {
+    "label": "Doliczony czas",
+    "start": "Uruchom doliczony czas",
+    "stop": "Zatrzymaj doliczony czas",
+    "reset": "Wyzeruj doliczony czas"
   }
 }
