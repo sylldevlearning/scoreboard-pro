@@ -209,7 +209,7 @@ export default function HockeyScore() {
   useConfirmLeave(scoreA > 0 || scoreB > 0 || isRunning || timeLeft > 0);
 
   return (
-    <ScoreScreen sport="hockey" style={styles.container}>
+    <ScoreScreen style={styles.container}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -247,7 +247,7 @@ export default function HockeyScore() {
       </SettingsModal>
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="hockey-sticks" size={26} color={c.text} />}
+        icon={<MaterialCommunityIcons name="hockey-sticks" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -271,7 +271,7 @@ export default function HockeyScore() {
           }
           scoreAside={
             <TouchableOpacity onPress={() => handleScore("A", -1)}>
-              <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
+              <MaterialCommunityIcons name="eraser" size={32} color={c.scoreText} />
             </TouchableOpacity>
           }
           score={
@@ -298,7 +298,7 @@ export default function HockeyScore() {
           }
           scoreAside={
             <TouchableOpacity onPress={() => handleScore("B", -1)}>
-              <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
+              <MaterialCommunityIcons name="eraser" size={32} color={c.scoreText} />
             </TouchableOpacity>
           }
           score={
@@ -325,11 +325,11 @@ const makeStyles = (c: Theme) =>
     gap: 10,
   },
   teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 16, paddingBottom: 8 },
-  teamName: { fontSize: 22, fontWeight: "bold", color: c.text },
-  playersOnIce: { fontSize: 13, color: c.muted },
-  score: { color: c.text, fontWeight: "bold" },
+  teamName: { fontSize: 22, fontWeight: "bold", color: c.scoreText },
+  playersOnIce: { fontSize: 13, color: c.scoreMuted },
+  score: { color: c.scoreText, fontWeight: "bold" },
   periodLabel: {
-    color: c.muted,
+    color: c.scoreMuted,
     fontSize: 14,
     fontWeight: "600",
     letterSpacing: 1,

@@ -69,8 +69,7 @@
     "autoTieBreak": "Automatic tie-break",
     "enableTieBreak": "Enable tie-break",
     "innings": "Number of innings",
-    "battingFirst": "Team batting first",
-    "sportBackgrounds": "Sport backgrounds"
+    "battingFirst": "Team batting first"
   },
   "cards": {
     "add": "Add a card",
@@ -152,7 +151,9 @@
     "orange": "Orange",
     "purple": "Purple",
     "pink": "Pink",
-    "cyan": "Cyan"
+    "cyan": "Cyan",
+    "grey": "Grey",
+    "brown": "Brown"
   },
   "onboarding": {
     "skip": "Skip",
@@ -169,5 +170,13 @@
     "readyTitle": "You're ready",
     "readyText": "Your match is saved automatically. Have a good game!",
     "replay": "Replay the tutorial"
+  },
+  "scoreColors": {
+    "background": "Background colour",
+    "text": "Text colour",
+    "auto": "Auto",
+    "custom": "Custom",
+    "preview": "Preview",
+    "lowContrast": "Low contrast: the score may be hard to read."
   }
 }

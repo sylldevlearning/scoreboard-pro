@@ -66,6 +66,6 @@ const makeStyles = (c: Theme) =>
   container: { alignItems: "center", gap: 2, marginVertical: 2 },
   badgeRow: { flexDirection: "row", gap: 4 },
   badge: { fontSize: 15 },
-  timer: { fontSize: 15, color: c.text, fontWeight: "bold" },
+  timer: { fontSize: 15, color: c.scoreText, fontWeight: "bold" },
   timerUrgent: { color: "#ff4444" },
 });

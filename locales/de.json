@@ -69,8 +69,7 @@
     "autoTieBreak": "Automatischer Tiebreak",
     "enableTieBreak": "Tiebreak aktivieren",
     "innings": "Anzahl der Innings",
-    "battingFirst": "Team, das zuerst schlägt",
-    "sportBackgrounds": "Sport-Hintergründe"
+    "battingFirst": "Team, das zuerst schlägt"
   },
   "cards": {
     "add": "Karte hinzufügen",
@@ -152,7 +151,9 @@
     "orange": "Orange",
     "purple": "Lila",
     "pink": "Rosa",
-    "cyan": "Cyan"
+    "cyan": "Cyan",
+    "grey": "Grau",
+    "brown": "Braun"
   },
   "onboarding": {
     "skip": "Überspringen",
@@ -169,5 +170,13 @@
     "readyTitle": "Alles bereit",
     "readyText": "Dein Spiel wird automatisch gespeichert. Viel Spaß!",
     "replay": "Tutorial erneut ansehen"
+  },
+  "scoreColors": {
+    "background": "Hintergrundfarbe",
+    "text": "Textfarbe",
+    "auto": "Auto",
+    "custom": "Eigene",
+    "preview": "Vorschau",
+    "lowContrast": "Geringer Kontrast: Der Spielstand ist evtl. schwer lesbar."
   }
 }

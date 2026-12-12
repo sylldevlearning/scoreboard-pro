@@ -69,8 +69,7 @@
     "autoTieBreak": "Automatyczny tie-break",
     "enableTieBreak": "Włącz tie-break",
     "innings": "Liczba zmian",
-    "battingFirst": "Drużyna odbijająca pierwsza",
-    "sportBackgrounds": "Tła sportowe"
+    "battingFirst": "Drużyna odbijająca pierwsza"
   },
   "cards": {
     "add": "Dodaj kartkę",
@@ -152,7 +151,9 @@
     "orange": "Pomarańczowy",
     "purple": "Fioletowy",
     "pink": "Różowy",
-    "cyan": "Cyjan"
+    "cyan": "Cyjan",
+    "grey": "Szary",
+    "brown": "Brązowy"
   },
   "onboarding": {
     "skip": "Pomiń",
@@ -169,5 +170,13 @@
     "readyTitle": "Gotowe",
     "readyText": "Mecz zapisuje się automatycznie. Udanej gry!",
     "replay": "Obejrzyj samouczek ponownie"
+  },
+  "scoreColors": {
+    "background": "Kolor tła",
+    "text": "Kolor tekstu",
+    "auto": "Auto",
+    "custom": "Własny",
+    "preview": "Podgląd",
+    "lowContrast": "Niski kontrast: wynik może być trudny do odczytania."
   }
 }

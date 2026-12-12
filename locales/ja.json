@@ -69,8 +69,7 @@
     "autoTieBreak": "自動タイブレーク",
     "enableTieBreak": "タイブレークを有効にする",
     "innings": "イニング数",
-    "battingFirst": "先攻のチーム",
-    "sportBackgrounds": "スポーツ別の背景"
+    "battingFirst": "先攻のチーム"
   },
   "cards": {
     "add": "カードを追加",
@@ -152,7 +151,9 @@
     "orange": "オレンジ",
     "purple": "紫",
     "pink": "ピンク",
-    "cyan": "シアン"
+    "cyan": "シアン",
+    "grey": "グレー",
+    "brown": "茶"
   },
   "onboarding": {
     "skip": "スキップ",
@@ -169,5 +170,13 @@
     "readyTitle": "準備完了",
     "readyText": "試合は自動で保存されます。いい試合を！",
     "replay": "チュートリアルをもう一度見る"
+  },
+  "scoreColors": {
+    "background": "背景色",
+    "text": "文字色",
+    "auto": "自動",
+    "custom": "カスタム",
+    "preview": "プレビュー",
+    "lowContrast": "コントラストが低く、スコアが読みにくい可能性があります。"
   }
 }

@@ -69,8 +69,7 @@
     "autoTieBreak": "Tie-break automático",
     "enableTieBreak": "Ativar o tie-break",
     "innings": "Número de entradas",
-    "battingFirst": "Time que rebate primeiro",
-    "sportBackgrounds": "Fundos por esporte"
+    "battingFirst": "Time que rebate primeiro"
   },
   "cards": {
     "add": "Adicionar um cartão",
@@ -152,7 +151,9 @@
     "orange": "Laranja",
     "purple": "Roxo",
     "pink": "Rosa",
-    "cyan": "Ciano"
+    "cyan": "Ciano",
+    "grey": "Cinza",
+    "brown": "Marrom"
   },
   "onboarding": {
     "skip": "Pular",
@@ -169,5 +170,13 @@
     "readyTitle": "Tudo pronto",
     "readyText": "Sua partida é salva automaticamente. Bom jogo!",
     "replay": "Ver o tutorial de novo"
+  },
+  "scoreColors": {
+    "background": "Cor de fundo",
+    "text": "Cor do texto",
+    "auto": "Auto",
+    "custom": "Personalizada",
+    "preview": "Prévia",
+    "lowContrast": "Contraste baixo: o placar pode ficar difícil de ler."
   }
 }

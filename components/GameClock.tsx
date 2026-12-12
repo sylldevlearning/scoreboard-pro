@@ -69,5 +69,5 @@ const makeStyles = (c: Theme) =>
   row: { flexDirection: "row", alignItems: "center", justifyContent: "center", maxWidth: "100%" },
   start: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", marginRight: 8 },
   startText: { color: "#2ecc71", fontWeight: "bold" },
-  digits: { color: c.text, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
+  digits: { color: c.scoreText, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
 });

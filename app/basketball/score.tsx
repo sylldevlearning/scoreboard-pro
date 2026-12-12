@@ -148,7 +148,7 @@ export default function BasketScore() {
   ) : null;
 
   return (
-    <ScoreScreen sport="basketball">
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -185,7 +185,7 @@ export default function BasketScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="basketball-hoop-outline" size={26} color={c.text} />}
+        icon={<MaterialCommunityIcons name="basketball-hoop-outline" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -210,7 +210,7 @@ export default function BasketScore() {
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={28} color={c.text} />
+                <MaterialCommunityIcons name="eraser" size={28} color={c.scoreText} />
               </TouchableOpacity>
             }
             score={
@@ -241,7 +241,7 @@ const makeStyles = (c: Theme) =>
     paddingVertical: 4,
     alignItems: "center",
   },
-  timeoutText: { color: c.text, fontSize: 18, fontWeight: "bold" },
+  timeoutText: { color: c.scoreText, fontSize: 18, fontWeight: "bold" },
   // Portrait: teams stacked top / bottom. Landscape: side by side.
   teamsRow: {
     flex: 1,
@@ -253,8 +253,8 @@ const makeStyles = (c: Theme) =>
     paddingBottom: 10,
   },
   teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: c.text, marginBottom: 10 },
-  score: { color: c.text, fontWeight: "bold" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.scoreText, marginBottom: 10 },
+  score: { color: c.scoreText, fontWeight: "bold" },
   row: { flexDirection: "row", gap: 10 },
   grid: { flexWrap: "wrap", justifyContent: "center", maxWidth: 160 },
   btn: { fontSize: 18, color: c.text, backgroundColor: c.control, paddingVertical: 13, paddingHorizontal: 10, borderRadius: 8 },

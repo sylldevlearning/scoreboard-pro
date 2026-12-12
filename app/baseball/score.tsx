@@ -96,7 +96,7 @@ export default function BaseballScore() {
   useConfirmLeave(scoresA.some((s) => s > 0) || scoresB.some((s) => s > 0));
 
   return (
-    <ScoreScreen sport="baseball">
+    <ScoreScreen>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -129,7 +129,7 @@ export default function BaseballScore() {
       </SettingsModal>
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="baseball-bat" size={26} color={c.text} />}
+        icon={<MaterialCommunityIcons name="baseball-bat" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -189,7 +189,7 @@ const makeStyles = (c: Theme) =>
   },
   cell: {
     width: 60,
-    color: c.text,
+    color: c.scoreText,
     textAlign: "center",
     padding: 8,
     fontWeight: "bold",
@@ -202,7 +202,7 @@ const makeStyles = (c: Theme) =>
   },
   score: {
     fontSize: 28,
-    color: c.text,
+    color: c.scoreText,
   },
   control: {
     color: "#9aad61",

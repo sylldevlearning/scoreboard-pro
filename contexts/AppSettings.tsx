@@ -1,13 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { resolveTheme, type Theme, type ThemeMode } from "@/theme";
+import { resolveTheme, withScoreColors, type Theme, type ThemeMode } from "@/theme";
+import { normalizeHexColor } from "@/theme/scoreColors";
 
 /** App-wide preferences, saved on the phone. */
 export type AppSettings = {
   themeMode: ThemeMode;
-  /** Sport-coloured gradient behind the score screens. */
-  sportBackgrounds: boolean;
+  /** Score screens background colour (#rrggbb), all sports; null = the theme's. */
+  scoreBackground: string | null;
+  /** Score screens text colour (#rrggbb): scores, clock, labels; null = the theme's. */
+  scoreText: string | null;
   /** Score screens: follow the phone ("auto") or stay in one orientation (padlock button). */
   orientationLock: OrientationLockMode;
   /** The first-launch tutorial was seen (or skipped). */
@@ -18,7 +21,8 @@ export type OrientationLockMode = "auto" | "landscape" | "portrait";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: "dark",
-  sportBackgrounds: true,
+  scoreBackground: null,
+  scoreText: null,
   orientationLock: "auto",
   onboardingDone: false,
 };
@@ -44,6 +48,8 @@ export function parseSettings(raw: string | null): AppSettings {
     for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof AppSettings)[]) {
       if (typeof saved?.[key] === typeof DEFAULT_SETTINGS[key]) (out as Record<string, unknown>)[key] = saved[key];
     }
+    out.scoreBackground = normalizeHexColor(saved?.scoreBackground);
+    out.scoreText = normalizeHexColor(saved?.scoreText);
     if (!["auto", "dark", "light", "outdoor"].includes(out.themeMode)) out.themeMode = DEFAULT_SETTINGS.themeMode;
     if (!["auto", "landscape", "portrait"].includes(out.orientationLock)) out.orientationLock = DEFAULT_SETTINGS.orientationLock;
     return out;
@@ -74,7 +80,10 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const theme = useMemo(() => resolveTheme(settings.themeMode, scheme), [settings.themeMode, scheme]);
+  const theme = useMemo(
+    () => withScoreColors(resolveTheme(settings.themeMode, scheme), settings.scoreBackground, settings.scoreText),
+    [settings.themeMode, scheme, settings.scoreBackground, settings.scoreText],
+  );
   const value = useMemo(() => ({ settings, theme, update, loaded }), [settings, theme, update, loaded]);
 
   return <AppSettingsContext.Provider value={value}>{children}</AppSettingsContext.Provider>;

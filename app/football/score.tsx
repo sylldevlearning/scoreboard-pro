@@ -133,7 +133,7 @@ export default function FootballScore() {
   ) : null;
 
   return (
-    <ScoreScreen sport="football">
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -155,7 +155,7 @@ export default function FootballScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<Ionicons name="football" size={26} color={c.text} />}
+        icon={<Ionicons name="football" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -174,7 +174,7 @@ export default function FootballScore() {
             info={<CardTracker team={team} cards={cards} cardTypes={FOOTBALL_CARDS} />}
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
+                <MaterialCommunityIcons name="eraser" size={32} color={c.scoreText} />
               </TouchableOpacity>
             }
             score={
@@ -203,8 +203,8 @@ const makeStyles = (c: Theme) =>
     paddingBottom: 10,
   },
   teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
-  score: { color: c.text, fontWeight: "bold" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.scoreText },
+  score: { color: c.scoreText, fontWeight: "bold" },
   inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
   input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
   switchBtn: { padding: 10, backgroundColor: c.control, borderRadius: 6, marginBottom: 10 },

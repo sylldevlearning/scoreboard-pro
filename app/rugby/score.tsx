@@ -129,7 +129,7 @@ export default function RugbyScore() {
   ) : null;
 
   return (
-    <ScoreScreen sport="rugby">
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -158,7 +158,7 @@ export default function RugbyScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="rugby" size={26} color={c.text} />}
+        icon={<MaterialCommunityIcons name="rugby" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -182,7 +182,7 @@ export default function RugbyScore() {
             }
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={28} color={c.text} />
+                <MaterialCommunityIcons name="eraser" size={28} color={c.scoreText} />
               </TouchableOpacity>
             }
             score={<Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>}
@@ -217,12 +217,12 @@ const makeStyles = (c: Theme) =>
     paddingBottom: 10,
   },
   teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
-  score: { color: c.text, fontWeight: "bold" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.scoreText },
+  score: { color: c.scoreText, fontWeight: "bold" },
   row: { flexDirection: "row", gap: 20 },
   grid: { flexWrap: "wrap", justifyContent: "center", gap: 10, maxWidth: 140 },
   btn: { fontSize: 20, color: c.text, backgroundColor: c.control, paddingVertical: 12, paddingHorizontal: 10, borderRadius: 8 },
-  playerCount: { fontSize: 13, color: c.muted, fontWeight: "600" },
+  playerCount: { fontSize: 13, color: c.scoreMuted, fontWeight: "600" },
   inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
   input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
   switchBtn: { padding: 10, backgroundColor: c.control, borderRadius: 6, marginBottom: 10 },

@@ -1,7 +1,7 @@
-import { Modal, Pressable, Text, StyleSheet } from "react-native";
+import { Modal, Pressable, Text, ScrollView, StyleSheet } from "react-native";
 import { useAppSettings } from "@/contexts/AppSettings";
 import ThemeSelector from "@/components/ThemeSelector";
-import BackgroundToggle from "@/components/BackgroundToggle";
+import ScoreColorPicker from "@/components/ScoreColorPicker";
 import { useThemedStyles, type Theme } from "@/theme";
 import { t } from "@/i18n";
 
@@ -19,12 +19,15 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
     <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.overlay} onPress={onClose}>
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
-          <Text style={styles.title}>{t("home.appSettings")}</Text>
-          <ThemeSelector />
-          <BackgroundToggle />
-          <Pressable style={styles.replay} onPress={replayTutorial} accessibilityRole="button">
-            <Text style={styles.replayText}>🎓 {t("onboarding.replay")}</Text>
-          </Pressable>
+          {/* Scrolls when it doesn't fit (small phone, landscape). */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            <Text style={styles.title}>{t("home.appSettings")}</Text>
+            <ThemeSelector />
+            <ScoreColorPicker />
+            <Pressable style={styles.replay} onPress={replayTutorial} accessibilityRole="button">
+              <Text style={styles.replayText}>🎓 {t("onboarding.replay")}</Text>
+            </Pressable>
+          </ScrollView>
           <Pressable style={styles.close} onPress={onClose} accessibilityRole="button">
             <Text style={styles.closeText}>{t("common.close")}</Text>
           </Pressable>
@@ -37,7 +40,9 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
     overlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "center", alignItems: "center" },
-    box: { backgroundColor: c.surface, padding: 20, borderRadius: 12, width: "88%", maxWidth: 480, gap: 8 },
+    box: { backgroundColor: c.surface, padding: 20, borderRadius: 12, width: "88%", maxWidth: 480, maxHeight: "92%", gap: 8 },
+    scroll: { flexGrow: 0 },
+    scrollContent: { gap: 8 },
     title: { fontSize: 22, color: c.text, textAlign: "center", marginBottom: 4 },
     close: { alignSelf: "center", minHeight: 44, minWidth: 120, justifyContent: "center", alignItems: "center", backgroundColor: c.control, borderRadius: 8, marginTop: 8 },
     closeText: { color: c.text, fontSize: 16 },

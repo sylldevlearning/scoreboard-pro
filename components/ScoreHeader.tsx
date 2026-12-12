@@ -46,5 +46,5 @@ const makeStyles = (c: Theme) =>
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   buttons: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   menu: { flexDirection: "row", alignItems: "center", gap: 4, minWidth: 44, minHeight: 44, justifyContent: "center" },
-  menuText: { fontSize: 24, color: c.text },
+  menuText: { fontSize: 24, color: c.scoreText },
 });

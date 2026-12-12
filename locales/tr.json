@@ -69,8 +69,7 @@
     "autoTieBreak": "Otomatik tie-break",
     "enableTieBreak": "Tie-break'i etkinleştir",
     "innings": "İnning sayısı",
-    "battingFirst": "İlk vuruş yapan takım",
-    "sportBackgrounds": "Spora özel arka planlar"
+    "battingFirst": "İlk vuruş yapan takım"
   },
   "cards": {
     "add": "Kart ekle",
@@ -152,7 +151,9 @@
     "orange": "Turuncu",
     "purple": "Mor",
     "pink": "Pembe",
-    "cyan": "Camgöbeği"
+    "cyan": "Camgöbeği",
+    "grey": "Gri",
+    "brown": "Kahverengi"
   },
   "onboarding": {
     "skip": "Geç",
@@ -169,5 +170,13 @@
     "readyTitle": "Hazırsın",
     "readyText": "Maçın otomatik olarak kaydedilir. İyi maçlar!",
     "replay": "Eğitimi tekrar izle"
+  },
+  "scoreColors": {
+    "background": "Arka plan rengi",
+    "text": "Yazı rengi",
+    "auto": "Otomatik",
+    "custom": "Özel",
+    "preview": "Önizleme",
+    "lowContrast": "Düşük kontrast: skor zor okunabilir."
   }
 }

@@ -69,8 +69,7 @@
     "autoTieBreak": "Tie-break auto",
     "enableTieBreak": "Activer le tie-break",
     "innings": "Nombre de manches",
-    "battingFirst": "Équipe qui bat en premier",
-    "sportBackgrounds": "Fonds par sport"
+    "battingFirst": "Équipe qui bat en premier"
   },
   "cards": {
     "add": "Ajouter un carton",
@@ -152,7 +151,9 @@
     "orange": "Orange",
     "purple": "Violet",
     "pink": "Rose",
-    "cyan": "Cyan"
+    "cyan": "Cyan",
+    "grey": "Gris",
+    "brown": "Marron"
   },
   "onboarding": {
     "skip": "Passer",
@@ -169,5 +170,13 @@
     "readyTitle": "Tu es prêt",
     "readyText": "Ton match est sauvegardé automatiquement. Bon match !",
     "replay": "Revoir le tutoriel"
+  },
+  "scoreColors": {
+    "background": "Couleur de fond",
+    "text": "Couleur du texte",
+    "auto": "Auto",
+    "custom": "Personnalisée",
+    "preview": "Aperçu",
+    "lowContrast": "Contraste faible : le score risque d'être difficile à lire."
   }
 }

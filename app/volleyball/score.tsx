@@ -201,7 +201,7 @@ export default function VolleyballScore() {
   useConfirmLeave(scoreA !== startScore || scoreB !== startScore || setsA > 0 || setsB > 0);
 
   return (
-    <ScoreScreen sport="volleyball">
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -266,7 +266,7 @@ export default function VolleyballScore() {
       </Modal>
 
       <ScoreHeader
-        icon={<FontAwesome5 name="volleyball-ball" size={24} color={c.text} />}
+        icon={<FontAwesome5 name="volleyball-ball" size={24} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -293,7 +293,7 @@ export default function VolleyballScore() {
             info={<CardTracker team={team} cards={cards} cardTypes={VOLLEYBALL_CARDS} />}
             scoreAside={
               <TouchableOpacity onPress={() => handleScoreChange(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
+                <MaterialCommunityIcons name="eraser" size={32} color={c.scoreText} />
               </TouchableOpacity>
             }
             score={
@@ -336,7 +336,7 @@ const makeStyles = (c: Theme) =>
     paddingVertical: 4,
     alignItems: "center",
   },
-  timeoutText: { color: c.text, fontSize: 18, fontWeight: "bold" },
+  timeoutText: { color: c.scoreText, fontSize: 18, fontWeight: "bold" },
   // Portrait: teams stacked top / bottom. Landscape: side by side.
   teamsRow: {
     flex: 1,
@@ -348,12 +348,12 @@ const makeStyles = (c: Theme) =>
     paddingBottom: 10,
   },
   teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.scoreText },
   scoreContainer: { flexGrow: 1, justifyContent: "center" },
-  score: { color: c.text, fontWeight: "bold" },
-  undo: { fontSize: 28, color: c.text },
+  score: { color: c.scoreText, fontWeight: "bold" },
+  undo: { fontSize: 28, color: c.scoreText },
   disabled: { opacity: 0.4 },
-  sets: { fontSize: 20, color: c.text, marginBottom: 10 },
+  sets: { fontSize: 20, color: c.scoreText, marginBottom: 10 },
   setsLandscape: { marginBottom: 0 },
   inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
   input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },

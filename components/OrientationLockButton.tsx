@@ -30,7 +30,7 @@ export default function OrientationLockButton({ size = 26 }: { size?: number }) 
       <MaterialCommunityIcons
         name={locked ? "lock" : "lock-open-variant-outline"}
         size={size}
-        color={locked ? (theme.name === "dark" ? "#ffd54f" : theme.text) : theme.muted}
+        color={locked ? theme.scoreText : theme.scoreMuted}
       />
     </TouchableOpacity>
   );

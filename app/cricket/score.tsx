@@ -161,7 +161,7 @@ export default function CricketScore() {
   useConfirmLeave(runsA > 0 || runsB > 0 || wicketsA > 0 || wicketsB > 0 || oversA > 0 || oversB > 0 || currentInning === 2);
 
   return (
-    <ScoreScreen sport="cricket" style={[styles.container, isLandscape && styles.containerLandscape]}>
+    <ScoreScreen style={[styles.container, isLandscape && styles.containerLandscape]}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -169,7 +169,7 @@ export default function CricketScore() {
       />
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="cricket" size={26} color={c.text} />}
+        icon={<MaterialCommunityIcons name="cricket" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -249,21 +249,21 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleRun("A", 4)}><Text style={styles.btn}>+4</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleRun("A", 6)}><Text style={styles.btn}>+6</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleWicket("A")}>
-                  <MaterialCommunityIcons name="cricket" size={28} color={c.text} />
+                  <MaterialCommunityIcons name="cricket" size={28} color={c.scoreText} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleOver("A")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
@@ -297,21 +297,21 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleRun("B", 4)}><Text style={styles.btn}>+4</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleRun("B", 6)}><Text style={styles.btn}>+6</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleWicket("B")}>
-                  <MaterialCommunityIcons name="cricket" size={28} color={c.text} />
+                  <MaterialCommunityIcons name="cricket" size={28} color={c.scoreText} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleOver("B")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.scoreMuted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
@@ -337,9 +337,9 @@ const makeStyles = (c: Theme) =>
   teamsColumn: { flex: 1, alignSelf: "stretch", justifyContent: "space-around", gap: 10 },
   teamsRowLandscape: { flex: 1, alignSelf: "stretch", flexDirection: "row", gap: 16, paddingBottom: 8 },
   centerCol: { justifyContent: "center", alignItems: "center", gap: 16, maxWidth: "28%" },
-  teamName: { color: c.text, fontSize: 24, fontWeight: "bold" },
-  score: { color: c.text, fontSize: 28 },
-  oversLabel: { color: c.muted, fontSize: 16 },
+  teamName: { color: c.scoreText, fontSize: 24, fontWeight: "bold" },
+  score: { color: c.scoreText, fontSize: 28 },
+  oversLabel: { color: c.scoreMuted, fontSize: 16 },
   controls: {
     flexDirection: "row",
     gap: 10,
@@ -356,7 +356,7 @@ const makeStyles = (c: Theme) =>
     borderRadius: 6,
     fontSize: 16,
   },
-  info: { color: c.muted, fontSize: 18, marginBottom: 10 },
+  info: { color: c.scoreMuted, fontSize: 18, marginBottom: 10 },
   infoLandscape: { marginBottom: 0, textAlign: "center" },
   corrections: {
     flexDirection: "row",
@@ -372,7 +372,7 @@ const makeStyles = (c: Theme) =>
     paddingVertical: 5,
     borderRadius: 12,
   },
-  corrLabel: { color: c.muted, fontSize: 12, fontWeight: "600" },
+  corrLabel: { color: c.scoreMuted, fontSize: 12, fontWeight: "600" },
   inputTitle: { fontSize: 12, color: c.text, marginBottom: 6, textAlign: "center" },
   input: {
     backgroundColor: c.input,

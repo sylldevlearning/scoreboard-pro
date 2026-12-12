@@ -148,7 +148,7 @@ export default function TennisScore() {
   useConfirmLeave(scoreA !== 0 || scoreB !== 0 || gamesA > 0 || gamesB > 0 || setsA > 0 || setsB > 0);
 
   return (
-    <ScoreScreen sport="tennis" style={styles.container}>
+    <ScoreScreen style={styles.container}>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
@@ -196,7 +196,7 @@ export default function TennisScore() {
       </Modal>
 
       <ScoreHeader
-        icon={<MaterialIcons name="sports-tennis" size={26} color={c.text} />}
+        icon={<MaterialIcons name="sports-tennis" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -215,7 +215,7 @@ export default function TennisScore() {
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("A")}>
-              <MaterialCommunityIcons name="eraser" size={22} color={c.muted} />
+              <MaterialCommunityIcons name="eraser" size={22} color={c.scoreMuted} />
             </TouchableOpacity>
           }
         />
@@ -234,7 +234,7 @@ export default function TennisScore() {
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesB })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("B")}>
-              <MaterialCommunityIcons name="eraser" size={22} color={c.muted} />
+              <MaterialCommunityIcons name="eraser" size={22} color={c.scoreMuted} />
             </TouchableOpacity>
           }
         />
@@ -257,11 +257,11 @@ const makeStyles = (c: Theme) =>
     flex: 1,
   },
   scoresWrapperLandscape: { flexDirection: "row", alignItems: "stretch", gap: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: c.text, marginBottom: 10 },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.scoreText, marginBottom: 10 },
   teamNameLandscape: { marginBottom: 0 },
   scoreContainer: { justifyContent: "center", alignItems: "center" },
-  score: { color: c.text, fontWeight: "bold" },
-  sets: { fontSize: 20, color: c.text, marginTop: 10 },
+  score: { color: c.scoreText, fontWeight: "bold" },
+  sets: { fontSize: 20, color: c.scoreText, marginTop: 10 },
   setsLandscape: { marginTop: 0 },
   eraseBtn: {
     marginTop: 12,
@@ -277,7 +277,7 @@ const makeStyles = (c: Theme) =>
   input: { color: c.text, backgroundColor: c.input, padding: 10, borderRadius: 6, marginBottom: 10 },
   historyBox: { paddingBottom: 10, paddingHorizontal: 20 },
   historyBoxLandscape: { alignSelf: "center", paddingBottom: 0, paddingHorizontal: 0 },
-  historyRow: { color: c.text, fontSize: 16, marginVertical: 2, fontFamily: "monospace" },
+  historyRow: { color: c.scoreText, fontSize: 16, marginVertical: 2, fontFamily: "monospace" },
   winOverlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "center", alignItems: "center" },
   winBox: { backgroundColor: c.surface, padding: 30, borderRadius: 16, width: "80%", alignItems: "center" },
   winTitle: { fontSize: 26, color: c.text, fontWeight: "bold", marginBottom: 10, textAlign: "center" },

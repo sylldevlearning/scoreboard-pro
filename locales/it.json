@@ -69,8 +69,7 @@
     "autoTieBreak": "Tie-break automatico",
     "enableTieBreak": "Attiva il tie-break",
     "innings": "Numero di inning",
-    "battingFirst": "Squadra che batte per prima",
-    "sportBackgrounds": "Sfondi per sport"
+    "battingFirst": "Squadra che batte per prima"
   },
   "cards": {
     "add": "Aggiungi un cartellino",
@@ -152,7 +151,9 @@
     "orange": "Arancione",
     "purple": "Viola",
     "pink": "Rosa",
-    "cyan": "Ciano"
+    "cyan": "Ciano",
+    "grey": "Grigio",
+    "brown": "Marrone"
   },
   "onboarding": {
     "skip": "Salta",
@@ -169,5 +170,13 @@
     "readyTitle": "Sei pronto",
     "readyText": "La partita viene salvata automaticamente. Buona partita!",
     "replay": "Rivedi il tutorial"
+  },
+  "scoreColors": {
+    "background": "Colore di sfondo",
+    "text": "Colore del testo",
+    "auto": "Auto",
+    "custom": "Personalizzato",
+    "preview": "Anteprima",
+    "lowContrast": "Contrasto basso: il punteggio potrebbe essere difficile da leggere."
   }
 }

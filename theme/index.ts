@@ -33,9 +33,30 @@ export type Theme = {
   borderWidth: number;
   /** Status bar icons: light on a dark theme. */
   statusBar: "light" | "dark";
+  /** Score screens: background, and text drawn on it (scores, clock, labels). */
+  scoreBackground: string;
+  scoreText: string;
+  /** Secondary text on the score background. */
+  scoreMuted: string;
 };
 
-export const THEMES: Record<ThemeName, Theme> = {
+type BaseTheme = Omit<Theme, "scoreBackground" | "scoreText" | "scoreMuted">;
+
+/**
+ * Adds the score screen colours to a theme: the user's choice (see
+ * ScoreColorPicker) or, when null, the theme's own background and text.
+ */
+export function withScoreColors(base: BaseTheme, background: string | null = null, text: string | null = null): Theme {
+  return {
+    ...base,
+    scoreBackground: background ?? base.background,
+    scoreText: text ?? base.text,
+    // A custom text colour, slightly faded; outdoor never fades (no grey).
+    scoreMuted: text ? (base.bold ? text : `${text}b3`) : base.muted,
+  };
+}
+
+const BASE_THEMES: Record<ThemeName, BaseTheme> = {
   dark: {
     name: "dark",
     background: "#000",
@@ -88,6 +109,12 @@ export const THEMES: Record<ThemeName, Theme> = {
   },
 };
 
+export const THEMES: Record<ThemeName, Theme> = {
+  dark: withScoreColors(BASE_THEMES.dark),
+  light: withScoreColors(BASE_THEMES.light),
+  outdoor: withScoreColors(BASE_THEMES.outdoor),
+};
+
 /** The theme to use for a mode; "auto" follows the phone's dark / light setting. */
 export function resolveTheme(mode: ThemeMode, scheme: string | null | undefined): Theme {
   if (mode === "auto") return scheme === "light" ? THEMES.light : THEMES.dark;
@@ -111,7 +138,7 @@ export function applyThemeAccents<T extends NamedStyles>(styles: T, theme: Theme
   const out: NamedStyles = {};
   for (const [key, style] of Object.entries(styles)) {
     const s = { ...(style as Record<string, unknown>) };
-    if (s.color === theme.text || s.color === theme.muted) s.fontWeight = "900";
+    if ([theme.text, theme.muted, theme.scoreText, theme.scoreMuted].includes(s.color as string)) s.fontWeight = "900";
     const bg = s.backgroundColor;
     if ((bg === theme.surface || bg === theme.control || bg === theme.input) && s.borderWidth === undefined) {
       s.borderWidth = theme.borderWidth;
