@@ -141,7 +141,6 @@
     "outdoor": "Plein soleil"
   },
   "colors": {
-    "title": "Couleurs des équipes",
     "red": "Rouge",
     "blue": "Bleu",
     "green": "Vert",
@@ -166,7 +165,7 @@
     "scoreTitle": "Touche pour marquer",
     "scoreText": "Touche le score d'une équipe pour ajouter un point. La gomme en retire un.",
     "customTitle": "Personnalise",
-    "customText": "Dans le menu ☰ : couleurs des équipes, thème (sombre, clair, plein soleil) et noms des équipes.",
+    "customText": "Dans le menu ☰ : thème (sombre, clair, plein soleil), couleurs du score et noms des équipes.",
     "readyTitle": "Tu es prêt",
     "readyText": "Ton match est sauvegardé automatiquement. Bon match !",
     "replay": "Revoir le tutoriel"

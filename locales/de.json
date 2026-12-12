@@ -141,7 +141,6 @@
     "outdoor": "Sonne"
   },
   "colors": {
-    "title": "Teamfarben",
     "red": "Rot",
     "blue": "Blau",
     "green": "Grün",
@@ -166,7 +165,7 @@
     "scoreTitle": "Tippen zum Punkten",
     "scoreText": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Der Radierer nimmt ihn zurück.",
     "customTitle": "Mach sie zu deiner",
-    "customText": "Im Menü ☰: Teamfarben, Design (dunkel, hell, Sonne) und Teamnamen.",
+    "customText": "Im Menü ☰: Design (dunkel, hell, Sonne), Farben der Anzeige und Teamnamen.",
     "readyTitle": "Alles bereit",
     "readyText": "Dein Spiel wird automatisch gespeichert. Viel Spaß!",
     "replay": "Tutorial erneut ansehen"

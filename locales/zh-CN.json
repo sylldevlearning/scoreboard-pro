@@ -141,7 +141,6 @@
     "outdoor": "户外"
   },
   "colors": {
-    "title": "队伍颜色",
     "red": "红色",
     "blue": "蓝色",
     "green": "绿色",
@@ -166,7 +165,7 @@
     "scoreTitle": "点击得分",
     "scoreText": "点击队伍的比分即可加一分，橡皮擦可撤回一分。",
     "customTitle": "个性化",
-    "customText": "在 ☰ 菜单中：队伍颜色、主题（深色、浅色、户外）和队名。",
+    "customText": "在 ☰ 菜单中：主题（深色、浅色、户外）、比分颜色和队名。",
     "readyTitle": "准备就绪",
     "readyText": "比赛会自动保存。比赛愉快！",
     "replay": "重新观看教程"

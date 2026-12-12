@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { View, StyleSheet } from "react-native";
-import { useTheme } from "@/theme";
-import { teamPanelStyle, type TeamColorKey } from "@/theme/teamColors";
 
 type Props = {
   side: "A" | "B";
@@ -19,8 +17,6 @@ type Props = {
   meta?: ReactNode;
   /** Scoring / card buttons. */
   actions?: ReactNode;
-  /** Team colour (tint + border of the panel). */
-  color?: TeamColorKey;
 };
 
 /**
@@ -31,14 +27,12 @@ type Props = {
  * Portrait: the panels are stacked top / bottom, each one full width, score
  * on the left and buttons on the right.
  */
-export default function TeamPanel({ side, isLandscape, flipped = false, title, info, scoreAside, score, meta, actions, color }: Props) {
-  const theme = useTheme();
-  const colored = color ? teamPanelStyle(color, theme) : null;
+export default function TeamPanel({ side, isLandscape, flipped = false, title, info, scoreAside, score, meta, actions }: Props) {
   // Buttons on the outer edge in landscape: the left panel shows them on its left.
   const reversed = isLandscape && (side === "A") !== flipped;
 
   return (
-    <View style={[styles.panel, colored]} testID={`team-panel-${side}`}>
+    <View style={styles.panel} testID={`team-panel-${side}`}>
       <View style={styles.head}>
         {title}
         {info}

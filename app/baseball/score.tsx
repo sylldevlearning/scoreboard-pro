@@ -21,15 +21,11 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
-import TeamColorPicker from "@/components/TeamColorPicker";
-import { useTeamColors } from "@/hooks/useTeamColors";
-import { TEAM_COLORS, onTeamColor } from "@/theme/teamColors";
 
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
 export default function BaseballScore() {
   const styles = useThemedStyles(makeStyles);
-  const { colors: teamColors } = useTeamColors("baseball");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -105,7 +101,6 @@ export default function BaseballScore() {
 
       {/* MODAL */}
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={reset}>
-        <TeamColorPicker sport="baseball" teamA={teamA} teamB={teamB} />
         <TextInput
           placeholder={t("common.teamAName")}
           value={teamA}
@@ -149,16 +144,7 @@ export default function BaseballScore() {
             : [{ team: teamA, scores: scoresA, id: "A" }, { team: teamB, scores: scoresB, id: "B" }]
           ).map(({ team, scores, id }) => (
             <View key={id} style={styles.row}>
-              <Text
-                style={[nameCell, styles.teamCell, {
-                  backgroundColor: TEAM_COLORS[teamColors[id as "A" | "B"]],
-                  color: onTeamColor(teamColors[id as "A" | "B"]),
-                }]}
-                numberOfLines={1}
-                testID={`team-cell-${id}`}
-              >
-                {team}
-              </Text>
+              <Text style={nameCell} numberOfLines={1}>{team}</Text>
               {scores.map((score, i) => (
                 <View key={i} style={[styles.scoreCell, { width: cellW }]}>
                   <TouchableOpacity onPress={() => handleScoreChange(id as "A" | "B", i, -1)}>
@@ -182,7 +168,6 @@ export default function BaseballScore() {
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
   table: { flexGrow: 0, marginTop: 16 },
-  teamCell: { borderRadius: 6, overflow: "hidden", fontWeight: "bold" },
   row: {
     flexDirection: "row",
     alignItems: "center",

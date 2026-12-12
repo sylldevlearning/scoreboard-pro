@@ -141,7 +141,6 @@
     "outdoor": "Sole"
   },
   "colors": {
-    "title": "Colori delle squadre",
     "red": "Rosso",
     "blue": "Blu",
     "green": "Verde",
@@ -166,7 +165,7 @@
     "scoreTitle": "Tocca per segnare",
     "scoreText": "Tocca il punteggio di una squadra per aggiungere un punto. La gomma lo toglie.",
     "customTitle": "Personalizza",
-    "customText": "Nel menu ☰: colori delle squadre, tema (scuro, chiaro, pieno sole) e nomi delle squadre.",
+    "customText": "Nel menu ☰: tema (scuro, chiaro, pieno sole), colori del punteggio e nomi delle squadre.",
     "readyTitle": "Sei pronto",
     "readyText": "La partita viene salvata automaticamente. Buona partita!",
     "replay": "Rivedi il tutorial"

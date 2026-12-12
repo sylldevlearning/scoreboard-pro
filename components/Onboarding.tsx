@@ -13,7 +13,6 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useThemedStyles, type Theme } from "@/theme";
-import { TEAM_COLORS } from "@/theme/teamColors";
 import { t, type TranslationKey } from "@/i18n";
 
 type Props = {
@@ -62,8 +61,8 @@ const PAGES: Page[] = [
     art: (s) => (
       <View style={s.custom}>
         <View style={s.circles}>
-          {(["red", "blue", "green", "yellow", "purple"] as const).map((k) => (
-            <View key={k} style={[s.circle, { backgroundColor: TEAM_COLORS[k] }]} />
+          {["#e53935", "#1e63d6", "#2e9d46", "#ffd600", "#8e24aa"].map((k) => (
+            <View key={k} style={[s.circle, { backgroundColor: k }]} />
           ))}
         </View>
         <Text style={s.themes}>🌙  ☀️  🔆</Text>

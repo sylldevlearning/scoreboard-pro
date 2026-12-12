@@ -141,7 +141,6 @@
     "outdoor": "Güneş"
   },
   "colors": {
-    "title": "Takım renkleri",
     "red": "Kırmızı",
     "blue": "Mavi",
     "green": "Yeşil",
@@ -166,7 +165,7 @@
     "scoreTitle": "Sayı için dokun",
     "scoreText": "Bir sayı eklemek için takımın skoruna dokun. Silgi bir sayı geri alır.",
     "customTitle": "Kişiselleştir",
-    "customText": "☰ menüsünde: takım renkleri, tema (koyu, açık, güneş) ve takım adları.",
+    "customText": "☰ menüsünde: tema (koyu, açık, güneş), skor renkleri ve takım adları.",
     "readyTitle": "Hazırsın",
     "readyText": "Maçın otomatik olarak kaydedilir. İyi maçlar!",
     "replay": "Eğitimi tekrar izle"

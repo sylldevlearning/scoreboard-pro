@@ -27,8 +27,6 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
-import TeamColorPicker from "@/components/TeamColorPicker";
-import { useTeamColors } from "@/hooks/useTeamColors";
 
 const rugbyCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
@@ -43,7 +41,6 @@ type RugbySave = {
 
 export default function RugbyScore() {
   const styles = useThemedStyles(makeStyles);
-  const { colors: teamColors } = useTeamColors("rugby");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -133,7 +130,6 @@ export default function RugbyScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
-        <TeamColorPicker sport="rugby" teamA={teamA} teamB={teamB} />
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>
@@ -170,7 +166,6 @@ export default function RugbyScore() {
           <TeamPanel
             key={team}
             side={team}
-            color={teamColors[team]}
             isLandscape={isLandscape}
             flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}

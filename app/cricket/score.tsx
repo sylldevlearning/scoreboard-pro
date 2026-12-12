@@ -23,8 +23,6 @@ import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTe
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
-import TeamColorPicker from "@/components/TeamColorPicker";
-import { useTeamColors } from "@/hooks/useTeamColors";
 
 type CricketSave = {
   teamA: string; teamB: string;
@@ -35,7 +33,6 @@ type CricketSave = {
 
 export default function CricketScore() {
   const styles = useThemedStyles(makeStyles);
-  const { colors: teamColors } = useTeamColors("cricket");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -175,7 +172,6 @@ export default function CricketScore() {
 
       {/* MODAL paramètres */}
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
-        <TeamColorPicker sport="cricket" teamA={teamA} teamB={teamB} />
         <TextInput
           placeholder={t("common.teamAName")}
           value={teamA}
@@ -230,7 +226,6 @@ export default function CricketScore() {
       <View style={isLandscape ? [styles.teamsRowLandscape, isFlipped && flippedRow] : styles.teamsColumn}>
         <TeamPanel
           side="A"
-          color={teamColors.A}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
@@ -278,7 +273,6 @@ export default function CricketScore() {
         )}
         <TeamPanel
           side="B"
-          color={teamColors.B}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}

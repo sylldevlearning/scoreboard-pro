@@ -141,7 +141,6 @@
     "outdoor": "Słońce"
   },
   "colors": {
-    "title": "Kolory drużyn",
     "red": "Czerwony",
     "blue": "Niebieski",
     "green": "Zielony",
@@ -166,7 +165,7 @@
     "scoreTitle": "Dotknij, aby zdobyć punkt",
     "scoreText": "Dotknij wyniku drużyny, aby dodać punkt. Gumka go cofa.",
     "customTitle": "Dostosuj",
-    "customText": "W menu ☰: kolory drużyn, motyw (ciemny, jasny, słońce) i nazwy drużyn.",
+    "customText": "W menu ☰: motyw (ciemny, jasny, słońce), kolory wyniku i nazwy drużyn.",
     "readyTitle": "Gotowe",
     "readyText": "Mecz zapisuje się automatycznie. Udanej gry!",
     "replay": "Obejrzyj samouczek ponownie"

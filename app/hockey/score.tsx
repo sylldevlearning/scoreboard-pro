@@ -38,8 +38,6 @@ import {
   type Period,
 } from "@/utils/scoring/hockey";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
-import TeamColorPicker from "@/components/TeamColorPicker";
-import { useTeamColors } from "@/hooks/useTeamColors";
 
 type HockeySave = {
   scoreA: number;
@@ -54,7 +52,6 @@ type HockeySave = {
 
 export default function HockeyScore() {
   const styles = useThemedStyles(makeStyles);
-  const { colors: teamColors } = useTeamColors("hockey");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -221,7 +218,6 @@ export default function HockeyScore() {
         onClose={() => setShowModal(false)}
         onReset={resetScores}
       >
-        <TeamColorPicker sport="hockey" teamA={teamA} teamB={teamB} />
         <TextInput
           placeholder={t("common.teamAName")}
           value={teamA}
@@ -257,7 +253,6 @@ export default function HockeyScore() {
         <TeamPanel
           key="A"
           side="A"
-          color={teamColors.A}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
@@ -284,7 +279,6 @@ export default function HockeyScore() {
         <TeamPanel
           key="B"
           side="B"
-          color={teamColors.B}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}

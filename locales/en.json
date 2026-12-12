@@ -141,7 +141,6 @@
     "outdoor": "Sun"
   },
   "colors": {
-    "title": "Team colours",
     "red": "Red",
     "blue": "Blue",
     "green": "Green",
@@ -166,7 +165,7 @@
     "scoreTitle": "Tap to score",
     "scoreText": "Tap a team's score to add a point. The eraser takes one back.",
     "customTitle": "Make it yours",
-    "customText": "In the ☰ menu: team colours, theme (dark, light, full sun) and team names.",
+    "customText": "In the ☰ menu: theme (dark, light, full sun), score colours and team names.",
     "readyTitle": "You're ready",
     "readyText": "Your match is saved automatically. Have a good game!",
     "replay": "Replay the tutorial"
