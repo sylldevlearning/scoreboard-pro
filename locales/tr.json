@@ -1,0 +1,134 @@
+{
+  "common": {
+    "teamA": "Takım A",
+    "teamB": "Takım B",
+    "playerA": "Oyuncu A",
+    "playerB": "Oyuncu B",
+    "teamAName": "Takım A adı",
+    "teamBName": "Takım B adı",
+    "playerAName": "Oyuncu A adı",
+    "playerBName": "Oyuncu B adı",
+    "close": "Kapat",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "newGame": "Yeni maç",
+    "settings": "Ayarlar",
+    "home": "Ana sayfa",
+    "reset": "Skoru sıfırla",
+    "done": "Tamam",
+    "menu": "Menü",
+    "undo": "Bir puan sil"
+  },
+  "sports": {
+    "volleyball": "Voleybol",
+    "hockey": "Buz hokeyi",
+    "tennis": "Tenis",
+    "rugby": "Ragbi",
+    "football": "Futbol",
+    "basketball": "Basketbol",
+    "cricket": "Kriket",
+    "baseball": "Beyzbol"
+  },
+  "home": {
+    "title": "🏆 Skorbord",
+    "privacySettings": "⚙️ Gizlilik ayarları"
+  },
+  "resume": {
+    "title": "Kayıtlı maç",
+    "question": "Önceki maça devam edilsin mi?"
+  },
+  "leave": {
+    "title": "Maçtan çıkılsın mı?",
+    "message": "Maç devam ediyor. Gerçekten çıkmak istiyor musunuz?",
+    "confirm": "Çık"
+  },
+  "error": {
+    "title": "Bir hata oluştu",
+    "backHome": "Ana sayfaya dön",
+    "notFound": "Bu sayfa mevcut değil."
+  },
+  "clock": {
+    "start": "Süreyi başlat",
+    "timeoutBanner": "⏳ Mola: %{seconds} sn",
+    "timeoutButton": "M (%{count})",
+    "timeoutLabel": "Mola"
+  },
+  "settings": {
+    "matchMode": "Maç modu: %{value}",
+    "halfDuration": "Devre süresi (dk)",
+    "quarterDuration": "Periyot süresi (dk)",
+    "periodDuration": "Periyot süresi (dk)",
+    "timeoutsPerTeam": "Takım başına mola",
+    "playersPerTeam": "Takım başına oyuncu",
+    "startScore": "Başlangıç skoru",
+    "setsToWin": "Kazanmak için set",
+    "gamesToWin": "Seti kazanmak için oyun",
+    "autoTieBreak": "Otomatik tie-break",
+    "enableTieBreak": "Tie-break'i etkinleştir",
+    "innings": "İnning sayısı",
+    "battingFirst": "İlk vuruş yapan takım"
+  },
+  "cards": {
+    "add": "Kart ekle",
+    "title": "Kart — %{team}",
+    "confirmExpulsion": "🟥 İhraç onaylansın mı?",
+    "yellow": "Sarı kart",
+    "red": "Kırmızı kart (ihraç)",
+    "yellowSinBin": "Sarı kart (10 dk)",
+    "volleyWarning": "Uyarı",
+    "volleyPenalty": "Ceza (rakibe +1)",
+    "volleyExpulsion": "İhraç"
+  },
+  "hockey": {
+    "penalty": "🚨 Ceza",
+    "penaltyTitle": "Ceza — %{team}",
+    "minor": "Küçük ceza",
+    "major": "Büyük ceza",
+    "misconduct": "Kötü davranış cezası",
+    "matchPenalty": "Maç cezası",
+    "durationMatch": "Maç",
+    "minutes": "%{count} dk",
+    "confirmMatch": "⛔ Maç cezası onaylansın mı?",
+    "ejected": "⛔ İhraç edildi",
+    "players": "🏒 Oyuncu: %{count}",
+    "powerPlay": "⬆ Sayısal üstünlük",
+    "shortHanded": "⬇ Eksik oyuncu",
+    "period": "%{n}. periyot",
+    "overtime": "Uzatma",
+    "start": "▶ Başlat",
+    "resume": "▶ Devam et",
+    "pause": "⏸ Duraklat",
+    "nextPeriod": "%{n}. periyot ▶",
+    "nextOvertime": "Uzatma ▶"
+  },
+  "volleyball": {
+    "sets": "Set: %{count}",
+    "setWon": "Seti kazanan %{team}: %{score}",
+    "matchWon": "%{team} kazandı %{score}"
+  },
+  "tennis": {
+    "games": "Oyun: %{count}",
+    "matchOver": "🏆 Maç bitti",
+    "winner": "%{name} kazandı!"
+  },
+  "cricket": {
+    "inning": "İnning %{n} — Vuruşta: %{team}",
+    "endInning": "📦 İnning sonu",
+    "draw": "🤝 Berabere",
+    "winner": "🏆 Kazanan: %{team}",
+    "overs": "Over: %{count}",
+    "over": "Over",
+    "wicket": "Wicket",
+    "fixRun": "run",
+    "fixWicket": "wkt",
+    "fixOver": "over"
+  },
+  "baseball": {
+    "total": "Toplam"
+  },
+  "orientation": {
+    "rotate": "Yönü değiştir"
+  }
+}

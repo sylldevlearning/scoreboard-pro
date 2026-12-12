@@ -20,6 +20,7 @@ import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
+import { t } from "@/i18n";
 
 type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
@@ -35,8 +36,8 @@ export default function BasketScore() {
   useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [quarterDuration, setQuarterDuration] = useState(10);
   const [timeoutsPerTeam, setTimeoutsPerTeam] = useState(2);
@@ -134,19 +135,19 @@ export default function BasketScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
-        <TextInput placeholder="Nom équipe A" value={teamA} onChangeText={setTeamA} style={styles.input} />
-        <TextInput placeholder="Nom équipe B" value={teamB} onChangeText={setTeamB} style={styles.input} />
-        <Text style={styles.inputTitle}>Durée quart-temps (min)</Text>
+        <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
+        <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
+        <Text style={styles.inputTitle}>{t("settings.quarterDuration")}</Text>
         <TextInput
-          placeholder="Durée quart-temps (min)"
+          placeholder={t("settings.quarterDuration")}
           value={quarterDuration.toString()}
           onChangeText={(t) => { const v = parseInt(t, 10); if (!isNaN(v) && v > 0) setQuarterDuration(v); }}
           style={styles.input}
           keyboardType="numeric"
         />
-        <Text style={styles.inputTitle}>Nb temps morts / équipe</Text>
+        <Text style={styles.inputTitle}>{t("settings.timeoutsPerTeam")}</Text>
         <TextInput
-          placeholder="Nb temps morts / équipe"
+          placeholder={t("settings.timeoutsPerTeam")}
           value={timeoutsPerTeam.toString()}
           onChangeText={(t) => {
             const val = parseInt(t, 10);
@@ -160,7 +161,7 @@ export default function BasketScore() {
           keyboardType="numeric"
         />
         <TouchableOpacity style={styles.switchBtn} onPress={() => setIsTraining((v) => !v)}>
-          <Text style={styles.switchText}>Mode match : {isTraining ? "✅" : "❌"}</Text>
+          <Text style={styles.switchText}>{t("settings.matchMode", { value: isTraining ? "✅" : "❌" })}</Text>
         </TouchableOpacity>
       </SettingsModal>
 
@@ -190,7 +191,7 @@ export default function BasketScore() {
       {/* Timeout banner */}
       {isTimeout && (
         <View style={styles.timeoutBanner}>
-          <Text style={styles.timeoutText}>⏳ Temps mort : {timeoutLeft}s</Text>
+          <Text style={styles.timeoutText}>{t("clock.timeoutBanner", { seconds: timeoutLeft })}</Text>
         </View>
       )}
 
@@ -219,7 +220,7 @@ export default function BasketScore() {
                 <TouchableOpacity onPress={() => handleScore(team, 1)}><Text style={styles.btn}>+1</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleScore(team, 2)}><Text style={styles.btn}>+2</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleScore(team, 3)}><Text style={styles.btn}>+3</Text></TouchableOpacity>
-                <TouchableOpacity disabled={isTimeout} style={isTimeout && styles.disabled} onPress={() => startTimeout(team)}><Text style={styles.btn}>T ({timeouts})</Text></TouchableOpacity>
+                <TouchableOpacity disabled={isTimeout} style={isTimeout && styles.disabled} onPress={() => startTimeout(team)}><Text style={styles.btn}>{t("clock.timeoutButton", { count: timeouts })}</Text></TouchableOpacity>
               </View>
             }
           />

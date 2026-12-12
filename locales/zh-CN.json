@@ -1,0 +1,134 @@
+{
+  "common": {
+    "teamA": "A队",
+    "teamB": "B队",
+    "playerA": "选手A",
+    "playerB": "选手B",
+    "teamAName": "A队名称",
+    "teamBName": "B队名称",
+    "playerAName": "选手A姓名",
+    "playerBName": "选手B姓名",
+    "close": "关闭",
+    "cancel": "取消",
+    "confirm": "确认",
+    "yes": "是",
+    "no": "否",
+    "newGame": "新比赛",
+    "settings": "设置",
+    "home": "首页",
+    "reset": "比分清零",
+    "done": "完成",
+    "menu": "菜单",
+    "undo": "减一分"
+  },
+  "sports": {
+    "volleyball": "排球",
+    "hockey": "冰球",
+    "tennis": "网球",
+    "rugby": "橄榄球",
+    "football": "足球",
+    "basketball": "篮球",
+    "cricket": "板球",
+    "baseball": "棒球"
+  },
+  "home": {
+    "title": "🏆 记分牌",
+    "privacySettings": "⚙️ 隐私设置"
+  },
+  "resume": {
+    "title": "已保存的比赛",
+    "question": "继续上一场比赛？"
+  },
+  "leave": {
+    "title": "退出比赛？",
+    "message": "比赛正在进行中。确定要退出吗？",
+    "confirm": "退出"
+  },
+  "error": {
+    "title": "出现错误",
+    "backHome": "返回首页",
+    "notFound": "此页面不存在。"
+  },
+  "clock": {
+    "start": "开始计时",
+    "timeoutBanner": "⏳ 暂停：%{seconds}秒",
+    "timeoutButton": "暂停 (%{count})",
+    "timeoutLabel": "暂停"
+  },
+  "settings": {
+    "matchMode": "比赛模式：%{value}",
+    "halfDuration": "半场时长（分钟）",
+    "quarterDuration": "每节时长（分钟）",
+    "periodDuration": "每局时长（分钟）",
+    "timeoutsPerTeam": "每队暂停次数",
+    "playersPerTeam": "每队人数",
+    "startScore": "起始分数",
+    "setsToWin": "获胜所需局数",
+    "gamesToWin": "赢得一盘所需局数",
+    "autoTieBreak": "自动抢七",
+    "enableTieBreak": "启用抢七",
+    "innings": "局数",
+    "battingFirst": "先击球的队伍"
+  },
+  "cards": {
+    "add": "添加罚牌",
+    "title": "罚牌 — %{team}",
+    "confirmExpulsion": "🟥 确认罚下？",
+    "yellow": "黄牌",
+    "red": "红牌（罚下）",
+    "yellowSinBin": "黄牌（10分钟）",
+    "volleyWarning": "警告",
+    "volleyPenalty": "判罚（对方+1）",
+    "volleyExpulsion": "驱逐出场"
+  },
+  "hockey": {
+    "penalty": "🚨 判罚",
+    "penaltyTitle": "判罚 — %{team}",
+    "minor": "小罚",
+    "major": "大罚",
+    "misconduct": "违纪判罚",
+    "matchPenalty": "比赛判罚",
+    "durationMatch": "全场",
+    "minutes": "%{count}分钟",
+    "confirmMatch": "⛔ 确认比赛判罚？",
+    "ejected": "⛔ 已罚出场",
+    "players": "🏒 场上人数：%{count}",
+    "powerPlay": "⬆ 以多打少",
+    "shortHanded": "⬇ 以少打多",
+    "period": "第%{n}局",
+    "overtime": "加时赛",
+    "start": "▶ 开始",
+    "resume": "▶ 继续",
+    "pause": "⏸ 暂停",
+    "nextPeriod": "第%{n}局 ▶",
+    "nextOvertime": "加时赛 ▶"
+  },
+  "volleyball": {
+    "sets": "局数：%{count}",
+    "setWon": "%{team}赢得本局：%{score}",
+    "matchWon": "%{team}获胜 %{score}"
+  },
+  "tennis": {
+    "games": "局：%{count}",
+    "matchOver": "🏆 比赛结束",
+    "winner": "%{name}获胜！"
+  },
+  "cricket": {
+    "inning": "第%{n}局 — 击球方：%{team}",
+    "endInning": "📦 本局结束",
+    "draw": "🤝 平局",
+    "winner": "🏆 获胜方：%{team}",
+    "overs": "回合：%{count}",
+    "over": "回合",
+    "wicket": "出局",
+    "fixRun": "跑分",
+    "fixWicket": "出局",
+    "fixOver": "回合"
+  },
+  "baseball": {
+    "total": "总计"
+  },
+  "orientation": {
+    "rotate": "切换方向"
+  }
+}

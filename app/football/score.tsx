@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -26,10 +26,11 @@ import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { shouldAddAutoRed } from "@/utils/scoring/football";
+import { t } from "@/i18n";
 
-const FOOTBALL_CARDS: CardTypeConfig[] = [
-  { type: "yellow", label: "Carton jaune", emoji: "🟨", color: "#f1c40f" },
-  { type: "red", label: "Carton rouge (expulsion)", emoji: "🟥", color: "#e74c3c" },
+const footballCards = (): CardTypeConfig[] => [
+  { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
+  { type: "red", label: t("cards.red"), emoji: "🟥", color: "#e74c3c" },
 ];
 
 type FootballSave = {
@@ -41,10 +42,11 @@ type FootballSave = {
 export default function FootballScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
+  const FOOTBALL_CARDS = useMemo(footballCards, []);
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [halfDuration, setHalfDuration] = useState(45);
   const [isTraining, setIsTraining] = useState(true);
@@ -118,18 +120,18 @@ export default function FootballScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
-        <TextInput placeholder="Nom équipe A" value={teamA} onChangeText={setTeamA} style={styles.input} />
-        <TextInput placeholder="Nom équipe B" value={teamB} onChangeText={setTeamB} style={styles.input} />
-        <Text style={styles.inputTitle}>Durée mi-temps (min)</Text>
+        <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
+        <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
+        <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>
         <TextInput
-          placeholder="Durée d'une mi-temps (min)"
+          placeholder={t("settings.halfDuration")}
           value={halfDuration.toString()}
           onChangeText={(t) => setHalfDuration(Number(t))}
           style={styles.input}
           keyboardType="numeric"
         />
         <TouchableOpacity style={styles.switchBtn} onPress={() => setIsTraining((v) => !v)}>
-          <Text style={styles.switchText}>Match : {isTraining ? "✅" : "❌"}</Text>
+          <Text style={styles.switchText}>{t("settings.matchMode", { value: isTraining ? "✅" : "❌" })}</Text>
         </TouchableOpacity>
       </SettingsModal>
 

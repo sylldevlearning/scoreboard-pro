@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { Modal, Pressable, View, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import { t } from "@/i18n";
 
 type Props = {
   visible: boolean;
@@ -16,18 +17,18 @@ function SettingsModal({ visible, onClose, onReset, children }: Props) {
     <Modal visible={visible} transparent animationType="fade">
       <Pressable style={styles.overlay} onPress={onClose}>
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
-          <Text style={styles.title}>Paramètres</Text>
+          <Text style={styles.title}>{t("common.settings")}</Text>
 
           {children}
 
           <View style={styles.buttons}>
-            <Pressable style={styles.btn} onPress={() => router.push("/" as any)}>
+            <Pressable style={styles.btn} onPress={() => router.push("/" as any)} accessibilityRole="button" accessibilityLabel={t("common.home")}>
               <Text style={styles.btnText}>🏠</Text>
             </Pressable>
-            <Pressable style={styles.btn} onPress={onReset}>
+            <Pressable style={styles.btn} onPress={onReset} accessibilityRole="button" accessibilityLabel={t("common.reset")}>
               <Text style={styles.btnText}>🔁</Text>
             </Pressable>
-            <Pressable style={styles.btn} onPress={onClose}>
+            <Pressable style={styles.btn} onPress={onClose} accessibilityRole="button" accessibilityLabel={t("common.done")}>
               <Text style={styles.btnText}>✅</Text>
             </Pressable>
           </View>

@@ -23,6 +23,7 @@ import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
+import { t } from "@/i18n";
 import {
   canGoNextPeriod as canAdvancePeriod,
   getStrength,
@@ -47,8 +48,8 @@ export default function HockeyScore() {
   useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [periodDuration, setPeriodDuration] = useState(20);
   const [currentPeriod, setCurrentPeriod] = useState<Period>(1);
@@ -145,7 +146,7 @@ export default function HockeyScore() {
       .padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
 
   const periodLabel = (p: Period) =>
-    p === "OT" ? "Prolongation" : `Période ${p}`;
+    p === "OT" ? t("hockey.overtime") : t("hockey.period", { n: p });
 
   const playersOnIce = (team: "A" | "B") => countPlayersOnIce(cards, team);
   const strengthA = getStrength(cards, "A");
@@ -167,7 +168,7 @@ export default function HockeyScore() {
             onPress={() => (timeLeft > 0 ? resume() : start(periodDuration))}
           >
             <Text style={styles.timerBtnText}>
-              ▶ {timeLeft > 0 ? "Reprendre" : "Démarrer"}
+              {timeLeft > 0 ? t("hockey.resume") : t("hockey.start")}
             </Text>
           </TouchableOpacity>
         ) : (
@@ -175,7 +176,7 @@ export default function HockeyScore() {
             style={[styles.timerBtn, styles.timerBtnPause]}
             onPress={stop}
           >
-            <Text style={styles.timerBtnText}>⏸ Pause</Text>
+            <Text style={styles.timerBtnText}>{t("hockey.pause")}</Text>
           </TouchableOpacity>
         )}
         {canGoNextPeriod && (
@@ -185,8 +186,8 @@ export default function HockeyScore() {
           >
             <Text style={styles.timerBtnText}>
               {currentPeriod === 3
-                ? "Prolongation ▶"
-                : `Période ${(currentPeriod as number) + 1} ▶`}
+                ? t("hockey.nextOvertime")
+                : t("hockey.nextPeriod", { n: (currentPeriod as number) + 1 })}
             </Text>
           </TouchableOpacity>
         )}
@@ -213,18 +214,18 @@ export default function HockeyScore() {
         onReset={resetScores}
       >
         <TextInput
-          placeholder="Nom équipe A"
+          placeholder={t("common.teamAName")}
           value={teamA}
           onChangeText={setTeamA}
           style={styles.input}
         />
         <TextInput
-          placeholder="Nom équipe B"
+          placeholder={t("common.teamBName")}
           value={teamB}
           onChangeText={setTeamB}
           style={styles.input}
         />
-        <Text style={styles.inputTitle}>Durée d'une période (min)</Text>
+        <Text style={styles.inputTitle}>{t("settings.periodDuration")}</Text>
         <TextInput
           value={periodDuration.toString()}
           onChangeText={(t) => {
@@ -255,9 +256,9 @@ export default function HockeyScore() {
           title={<Text style={styles.teamName} numberOfLines={1}>{teamA}</Text>}
           info={
             <>
-              <Text style={styles.playersOnIce}>🏒 {playersOnIce("A")} joueurs</Text>
-              {strengthA === "superiority" && <Text style={styles.superiority}>⬆ Supériorité</Text>}
-              {strengthA === "inferiority" && <Text style={styles.inferiority}>⬇ Infériorité</Text>}
+              <Text style={styles.playersOnIce}>{t("hockey.players", { count: playersOnIce("A") })}</Text>
+              {strengthA === "superiority" && <Text style={styles.superiority}>{t("hockey.powerPlay")}</Text>}
+              {strengthA === "inferiority" && <Text style={styles.inferiority}>{t("hockey.shortHanded")}</Text>}
               <HockeyPenaltyList team="A" cards={cards} />
             </>
           }
@@ -282,9 +283,9 @@ export default function HockeyScore() {
           title={<Text style={styles.teamName} numberOfLines={1}>{teamB}</Text>}
           info={
             <>
-              <Text style={styles.playersOnIce}>🏒 {playersOnIce("B")} joueurs</Text>
-              {strengthB === "superiority" && <Text style={styles.superiority}>⬆ Supériorité</Text>}
-              {strengthB === "inferiority" && <Text style={styles.inferiority}>⬇ Infériorité</Text>}
+              <Text style={styles.playersOnIce}>{t("hockey.players", { count: playersOnIce("B") })}</Text>
+              {strengthB === "superiority" && <Text style={styles.superiority}>{t("hockey.powerPlay")}</Text>}
+              {strengthB === "inferiority" && <Text style={styles.inferiority}>{t("hockey.shortHanded")}</Text>}
               <HockeyPenaltyList team="B" cards={cards} />
             </>
           }

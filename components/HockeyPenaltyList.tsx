@@ -2,6 +2,7 @@ import { memo } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import type { Card } from "@/hooks/useCardManager";
 import { isPenaltyUrgent } from "@/utils/scoring/hockey";
+import { t } from "@/i18n";
 
 type Props = {
   team: "A" | "B";
@@ -36,7 +37,7 @@ function HockeyPenaltyList({ team, cards }: Props) {
       })}
       {matchPenalties.map((c) => (
         <View key={c.id} style={styles.matchRow}>
-          <Text style={styles.matchText}>⛔ Expulsion</Text>
+          <Text style={styles.matchText}>{t("hockey.ejected")}</Text>
         </View>
       ))}
     </View>

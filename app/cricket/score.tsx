@@ -21,6 +21,7 @@ import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTeam } from "@/utils/scoring/cricket";
 import { applyScoreDelta } from "@/utils/scoring/common";
+import { t } from "@/i18n";
 
 type CricketSave = {
   teamA: string; teamB: string;
@@ -32,8 +33,8 @@ type CricketSave = {
 export default function CricketScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [startingBattingTeam, setStartingBattingTeam] = useState<"A" | "B">("A");
   const [currentInning, setCurrentInning] = useState<1 | 2>(1);
   const [battingTeam, setBattingTeam] = useState<"A" | "B">("A");
@@ -47,7 +48,8 @@ export default function CricketScore() {
   const [oversB, setOversB] = useState(0);
 
   const [showModal, setShowModal] = useState(false);
-  const [winner, setWinner] = useState<string | null>(null);
+  // null: no result shown; "draw" or the winning team.
+  const [winner, setWinner] = useState<"A" | "B" | "draw" | null>(null);
   const [isMatchOver, setIsMatchOver] = useState(false);
 
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<CricketSave>("cricket");
@@ -71,8 +73,8 @@ export default function CricketScore() {
 
   const finishMatch = useCallback((result: "A" | "B" | "draw") => {
     setIsMatchOver(true);
-    setWinner(result === "draw" ? "Match nul" : result === "A" ? teamA : teamB);
-  }, [teamA, teamB]);
+    setWinner(result);
+  }, []);
 
   // Second innings ends by itself once the target is passed or the side is all out.
   useEffect(() => {
@@ -140,12 +142,12 @@ export default function CricketScore() {
   // Innings info and "end of innings": around the teams in portrait, centre column in landscape.
   const inningInfo = (
     <Text style={[styles.info, isLandscape && styles.infoLandscape]}>
-      Inning {currentInning} — Batting : {battingTeam === "A" ? teamA : teamB}
+      {t("cricket.inning", { n: currentInning, team: battingTeam === "A" ? teamA : teamB })}
     </Text>
   );
   const endInningButton = (
     <TouchableOpacity onPress={endInning}>
-      <Text style={styles.btn}>📦 Fin de manche</Text>
+      <Text style={styles.btn}>{t("cricket.endInning")}</Text>
     </TouchableOpacity>
   );
 
@@ -174,18 +176,18 @@ export default function CricketScore() {
       {/* MODAL paramètres */}
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
         <TextInput
-          placeholder="Nom équipe A"
+          placeholder={t("common.teamAName")}
           value={teamA}
           onChangeText={setTeamA}
           style={styles.input}
         />
         <TextInput
-          placeholder="Nom équipe B"
+          placeholder={t("common.teamBName")}
           value={teamB}
           onChangeText={setTeamB}
           style={styles.input}
         />
-        <Text style={styles.inputTitle}>Équipe qui bat en premier</Text>
+        <Text style={styles.inputTitle}>{t("settings.battingFirst")}</Text>
         <View style={styles.teamSelector}>
           <TouchableOpacity
             style={[styles.selectorBtn, startingBattingTeam === "A" && styles.selectorActive]}
@@ -207,16 +209,16 @@ export default function CricketScore() {
         <Pressable style={styles.modalOverlay} onPress={() => setWinner(null)}>
           <Pressable style={styles.modalBox} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.modalTitle}>
-              {winner === "Match nul" ? "🤝 Match nul" : `🏆 Gagnant : ${winner}`}
+              {winner === "draw" ? t("cricket.draw") : t("cricket.winner", { team: winner === "A" ? teamA : teamB })}
             </Text>
             <TouchableOpacity
               style={styles.newGameBtn}
               onPress={() => { resetMatch(); setWinner(null); }}
             >
-              <Text style={styles.newGameText}>Nouvelle partie</Text>
+              <Text style={styles.newGameText}>{t("common.newGame")}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setWinner(null)}>
-              <Text style={styles.closeText}>Fermer</Text>
+              <Text style={styles.closeText}>{t("common.close")}</Text>
             </TouchableOpacity>
           </Pressable>
         </Pressable>
@@ -237,7 +239,7 @@ export default function CricketScore() {
               <Text style={styles.score}>🏏 {runsA}/{wicketsA} ({oversA})</Text>
             )
           }
-          meta={isLandscape && <Text style={styles.oversLabel}>Overs : {oversA}</Text>}
+          meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversA })}</Text>}
           actions={battingTeam === "A" && (
             <>
               <View style={[styles.controls, isLandscape && styles.controlsLandscape]}>
@@ -247,20 +249,20 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleWicket("A")}>
                   <MaterialCommunityIcons name="cricket" size={28} color="#fff" />
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleOver("A")}><Text style={styles.btn}>Over</Text></TouchableOpacity>
+                <TouchableOpacity onPress={() => handleOver("A")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("A")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>run</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("A")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>wkt</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("A")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>over</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
             </>
@@ -284,7 +286,7 @@ export default function CricketScore() {
               <Text style={styles.score}>🏏 {runsB}/{wicketsB} ({oversB})</Text>
             )
           }
-          meta={isLandscape && <Text style={styles.oversLabel}>Overs : {oversB}</Text>}
+          meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversB })}</Text>}
           actions={battingTeam === "B" && (
             <>
               <View style={[styles.controls, isLandscape && styles.controlsLandscape]}>
@@ -294,20 +296,20 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleWicket("B")}>
                   <MaterialCommunityIcons name="cricket" size={28} color="#fff" />
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleOver("B")}><Text style={styles.btn}>Over</Text></TouchableOpacity>
+                <TouchableOpacity onPress={() => handleOver("B")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("B")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>run</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("B")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>wkt</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("B")} style={styles.corrBtn}>
                   <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
-                  <Text style={styles.corrLabel}>over</Text>
+                  <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
             </>

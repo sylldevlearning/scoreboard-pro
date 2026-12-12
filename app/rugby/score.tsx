@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -24,10 +24,11 @@ import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
+import { t } from "@/i18n";
 
-const RUGBY_CARDS: CardTypeConfig[] = [
-  { type: "yellow", label: "Carton jaune (10 min)", emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
-  { type: "red", label: "Carton rouge (expulsion)", emoji: "🟥", color: "#e74c3c" },
+const rugbyCards = (): CardTypeConfig[] => [
+  { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
+  { type: "red", label: t("cards.red"), emoji: "🟥", color: "#e74c3c" },
 ];
 
 type RugbySave = {
@@ -39,10 +40,11 @@ type RugbySave = {
 export default function RugbyScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
+  const RUGBY_CARDS = useMemo(rugbyCards, []);
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [halfDuration, setHalfDuration] = useState(40);
   const [isTraining, setIsTraining] = useState(true);
@@ -97,7 +99,7 @@ export default function RugbyScore() {
   const handleAddCard = useCallback((team: "A" | "B", cardType: string) => {
     const cfg = RUGBY_CARDS.find((c) => c.type === cardType);
     addCard(team, cardType, cfg?.penaltySeconds);
-  }, [addCard]);
+  }, [addCard, RUGBY_CARDS]);
 
   const handleScore = useCallback((team: "A" | "B", delta: number) => {
     if (team === "A") setScoreA((s) => applyScoreDelta(s, delta));
@@ -114,20 +116,20 @@ export default function RugbyScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
-        <TextInput placeholder="Nom équipe A" value={teamA} onChangeText={setTeamA} style={styles.input} />
-        <TextInput placeholder="Nom équipe B" value={teamB} onChangeText={setTeamB} style={styles.input} />
-        <Text style={styles.inputTitle}>Durée mi-temps (min)</Text>
+        <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
+        <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
+        <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>
         <TextInput
-          placeholder="Durée d'une mi-temps (min)"
+          placeholder={t("settings.halfDuration")}
           value={halfDuration.toString()}
           onChangeText={(t) => { const v = parseInt(t, 10); if (!isNaN(v) && v > 0) setHalfDuration(v); }}
           style={styles.input}
           keyboardType="numeric"
         />
         <TouchableOpacity style={styles.switchBtn} onPress={() => setIsTraining((v) => !v)}>
-          <Text style={styles.switchText}>Mode match : {isTraining ? "✅" : "❌"}</Text>
+          <Text style={styles.switchText}>{t("settings.matchMode", { value: isTraining ? "✅" : "❌" })}</Text>
         </TouchableOpacity>
-        <Text style={styles.inputTitle}>Joueurs par équipe</Text>
+        <Text style={styles.inputTitle}>{t("settings.playersPerTeam")}</Text>
         <TextInput
           value={playersPerTeam.toString()}
           onChangeText={(t) => { const v = parseInt(t, 10); if (!isNaN(v) && v > 0) setPlayersPerTeam(v); }}

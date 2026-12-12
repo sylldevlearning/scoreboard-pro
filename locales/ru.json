@@ -1,0 +1,134 @@
+{
+  "common": {
+    "teamA": "Команда A",
+    "teamB": "Команда B",
+    "playerA": "Игрок A",
+    "playerB": "Игрок B",
+    "teamAName": "Название команды A",
+    "teamBName": "Название команды B",
+    "playerAName": "Имя игрока A",
+    "playerBName": "Имя игрока B",
+    "close": "Закрыть",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "yes": "Да",
+    "no": "Нет",
+    "newGame": "Новая игра",
+    "settings": "Настройки",
+    "home": "Главная",
+    "reset": "Сбросить счёт",
+    "done": "Готово",
+    "menu": "Меню",
+    "undo": "Убрать очко"
+  },
+  "sports": {
+    "volleyball": "Волейбол",
+    "hockey": "Хоккей",
+    "tennis": "Теннис",
+    "rugby": "Регби",
+    "football": "Футбол",
+    "basketball": "Баскетбол",
+    "cricket": "Крикет",
+    "baseball": "Бейсбол"
+  },
+  "home": {
+    "title": "🏆 Табло",
+    "privacySettings": "⚙️ Настройки конфиденциальности"
+  },
+  "resume": {
+    "title": "Сохранённая игра",
+    "question": "Продолжить предыдущую игру?"
+  },
+  "leave": {
+    "title": "Выйти из матча?",
+    "message": "Матч ещё идёт. Вы действительно хотите выйти?",
+    "confirm": "Выйти"
+  },
+  "error": {
+    "title": "Произошла ошибка",
+    "backHome": "На главную",
+    "notFound": "Такой страницы нет."
+  },
+  "clock": {
+    "start": "Запустить секундомер",
+    "timeoutBanner": "⏳ Тайм-аут: %{seconds} с",
+    "timeoutButton": "ТА (%{count})",
+    "timeoutLabel": "Тайм-аут"
+  },
+  "settings": {
+    "matchMode": "Режим матча: %{value}",
+    "halfDuration": "Длительность тайма (мин)",
+    "quarterDuration": "Длительность четверти (мин)",
+    "periodDuration": "Длительность периода (мин)",
+    "timeoutsPerTeam": "Тайм-аутов на команду",
+    "playersPerTeam": "Игроков в команде",
+    "startScore": "Начальный счёт",
+    "setsToWin": "Сетов для победы",
+    "gamesToWin": "Геймов для победы в сете",
+    "autoTieBreak": "Автоматический тай-брейк",
+    "enableTieBreak": "Включить тай-брейк",
+    "innings": "Количество иннингов",
+    "battingFirst": "Команда, которая бьёт первой"
+  },
+  "cards": {
+    "add": "Добавить карточку",
+    "title": "Карточка — %{team}",
+    "confirmExpulsion": "🟥 Подтвердить удаление?",
+    "yellow": "Жёлтая карточка",
+    "red": "Красная карточка (удаление)",
+    "yellowSinBin": "Жёлтая карточка (10 мин)",
+    "volleyWarning": "Предупреждение",
+    "volleyPenalty": "Штраф (+1 сопернику)",
+    "volleyExpulsion": "Удаление"
+  },
+  "hockey": {
+    "penalty": "🚨 Штраф",
+    "penaltyTitle": "Штраф — %{team}",
+    "minor": "Малый штраф",
+    "major": "Большой штраф",
+    "misconduct": "Дисциплинарный штраф",
+    "matchPenalty": "Матч-штраф",
+    "durationMatch": "Матч",
+    "minutes": "%{count} мин",
+    "confirmMatch": "⛔ Подтвердить матч-штраф?",
+    "ejected": "⛔ Удалён",
+    "players": "🏒 Игроков: %{count}",
+    "powerPlay": "⬆ Большинство",
+    "shortHanded": "⬇ Меньшинство",
+    "period": "Период %{n}",
+    "overtime": "Овертайм",
+    "start": "▶ Старт",
+    "resume": "▶ Продолжить",
+    "pause": "⏸ Пауза",
+    "nextPeriod": "Период %{n} ▶",
+    "nextOvertime": "Овертайм ▶"
+  },
+  "volleyball": {
+    "sets": "Сеты: %{count}",
+    "setWon": "Сет выиграла команда %{team}: %{score}",
+    "matchWon": "%{team} побеждает %{score}"
+  },
+  "tennis": {
+    "games": "Геймы: %{count}",
+    "matchOver": "🏆 Матч окончен",
+    "winner": "%{name} побеждает!"
+  },
+  "cricket": {
+    "inning": "Иннинг %{n} — Бьёт: %{team}",
+    "endInning": "📦 Конец иннинга",
+    "draw": "🤝 Ничья",
+    "winner": "🏆 Победитель: %{team}",
+    "overs": "Оверы: %{count}",
+    "over": "Овер",
+    "wicket": "Уикет",
+    "fixRun": "ран",
+    "fixWicket": "уик",
+    "fixOver": "овер"
+  },
+  "baseball": {
+    "total": "Итого"
+  },
+  "orientation": {
+    "rotate": "Сменить ориентацию"
+  }
+}

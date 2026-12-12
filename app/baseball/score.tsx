@@ -19,6 +19,7 @@ import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
+import { t } from "@/i18n";
 
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
@@ -27,8 +28,8 @@ export default function BaseballScore() {
   useKeepAwake();
   const [innings, setInnings] = useState(6);
   const [inningsInput, setInningsInput] = useState("6");
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [scoresA, setScoresA] = useState<number[]>(emptyInnings(6));
   const [scoresB, setScoresB] = useState<number[]>(emptyInnings(6));
   const [showModal, setShowModal] = useState(false);
@@ -100,20 +101,20 @@ export default function BaseballScore() {
       {/* MODAL */}
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={reset}>
         <TextInput
-          placeholder="Équipe A"
+          placeholder={t("common.teamAName")}
           value={teamA}
           onChangeText={setTeamA}
           style={styles.input}
         />
         <TextInput
-          placeholder="Équipe B"
+          placeholder={t("common.teamBName")}
           value={teamB}
           onChangeText={setTeamB}
           style={styles.input}
         />
-        <Text style={styles.inputTitle}>Nombre de manches</Text>
+        <Text style={styles.inputTitle}>{t("settings.innings")}</Text>
         <TextInput
-          placeholder="Nombre de manches"
+          placeholder={t("settings.innings")}
           keyboardType="numeric"
           value={inningsInput}
           onChangeText={handleInningsChange}
@@ -136,7 +137,7 @@ export default function BaseballScore() {
             {Array.from({ length: innings }).map((_, i) => (
               <Text key={i} style={cell}>{i + 1}</Text>
             ))}
-            <Text style={cell}>Total</Text>
+            <Text style={cell}>{t("baseball.total")}</Text>
           </View>
 
           {(isFlipped

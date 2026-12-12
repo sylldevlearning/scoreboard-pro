@@ -27,6 +27,7 @@ import {
   type TennisScore,
   type TennisState,
 } from "@/utils/scoring/tennis";
+import { t } from "@/i18n";
 
 type TennisSave = {
   scoreA: TennisScore; scoreB: TennisScore;
@@ -43,8 +44,8 @@ export default function TennisScore() {
   useKeepAwake();
   const [scoreA, setScoreA] = useState<TennisScore>(0);
   const [scoreB, setScoreB] = useState<TennisScore>(0);
-  const [teamA, setTeamA] = useState("Joueur A");
-  const [teamB, setTeamB] = useState("Joueur B");
+  const [teamA, setTeamA] = useState(() => t("common.playerA"));
+  const [teamB, setTeamB] = useState(() => t("common.playerB"));
   const [showModal, setShowModal] = useState(false);
   const [gamesA, setGamesA] = useState(0);
   const [gamesB, setGamesB] = useState(0);
@@ -147,26 +148,26 @@ export default function TennisScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
-        <TextInput placeholder="Nom Joueur A" value={teamA} onChangeText={setTeamA} style={styles.input} />
-        <TextInput placeholder="Nom Joueur B" value={teamB} onChangeText={setTeamB} style={styles.input} />
-        <Text style={styles.inputTitle}>Nombre de sets gagnants</Text>
+        <TextInput placeholder={t("common.playerAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
+        <TextInput placeholder={t("common.playerBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
+        <Text style={styles.inputTitle}>{t("settings.setsToWin")}</Text>
         <TextInput
-          placeholder="Nombre de sets gagnants"
+          placeholder={t("settings.setsToWin")}
           value={String(setsToWin)}
           onChangeText={(text) => { const v = parseInt(text, 10); if (!isNaN(v) && v > 0) setSetsToWin(v); }}
           keyboardType="numeric"
           style={styles.input}
         />
-        <Text style={styles.inputTitle}>Nombre de jeux gagnants</Text>
+        <Text style={styles.inputTitle}>{t("settings.gamesToWin")}</Text>
         <TextInput
-          placeholder="Jeux pour gagner un set"
+          placeholder={t("settings.gamesToWin")}
           value={String(gamesToWinSet)}
           onChangeText={(text) => { const v = parseInt(text, 10); if (!isNaN(v) && v > 0) setGamesToWinSet(v); }}
           keyboardType="numeric"
           style={styles.input}
         />
         <View style={{ flexDirection: "row", alignItems: "center", marginVertical: 10 }}>
-          <Text style={[styles.inputTitle, { flex: 1 }]}>Activer le tie-break</Text>
+          <Text style={[styles.inputTitle, { flex: 1 }]}>{t("settings.enableTieBreak")}</Text>
           <TouchableOpacity
             onPress={() => setTieBreakEnabled(!tieBreakEnabled)}
             style={{ width: 20, height: 20, borderWidth: 1, borderColor: "#fff", backgroundColor: tieBreakEnabled ? "green" : "#fff" }}
@@ -177,13 +178,13 @@ export default function TennisScore() {
       <Modal visible={!!matchWinner} transparent animationType="fade">
         <Pressable style={styles.winOverlay} onPress={() => setMatchWinner(null)}>
           <Pressable style={styles.winBox} onPress={(e) => e.stopPropagation()}>
-            <Text style={styles.winTitle}>🏆 Match terminé</Text>
-            <Text style={styles.winName}>{matchWinner === "A" ? teamA : teamB} a gagné !</Text>
+            <Text style={styles.winTitle}>{t("tennis.matchOver")}</Text>
+            <Text style={styles.winName}>{t("tennis.winner", { name: matchWinner === "A" ? teamA : teamB })}</Text>
             <TouchableOpacity style={styles.newGameBtn} onPress={() => { resetMatch(); setMatchWinner(null); }}>
-              <Text style={styles.newGameText}>Nouvelle partie</Text>
+              <Text style={styles.newGameText}>{t("common.newGame")}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setMatchWinner(null)}>
-              <Text style={styles.closeText}>Fermer</Text>
+              <Text style={styles.closeText}>{t("common.close")}</Text>
             </TouchableOpacity>
           </Pressable>
         </Pressable>
@@ -208,7 +209,7 @@ export default function TennisScore() {
               <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreA}</Text>
             </TouchableOpacity>
           }
-          meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>Jeux : {gamesA}</Text>}
+          meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("A")}>
               <MaterialCommunityIcons name="eraser" size={22} color="#aaa" />
@@ -226,7 +227,7 @@ export default function TennisScore() {
               <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreB}</Text>
             </TouchableOpacity>
           }
-          meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>Jeux : {gamesB}</Text>}
+          meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesB })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("B")}>
               <MaterialCommunityIcons name="eraser" size={22} color="#aaa" />

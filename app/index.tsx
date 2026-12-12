@@ -10,47 +10,18 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, type Href } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { usePrivacyOptions } from "@/hooks/usePrivacyOptions";
+import { t } from "@/i18n";
 
 const sports = [
-  {
-    name: "Volleyball",
-    key: "volleyball",
-    image: require("../assets/sports/volleyball.jpg"),
-  },
-  {
-    name: "Hockey",
-    key: "hockey",
-    image: require("../assets/sports/hockey.jpg"),
-  },
-  {
-    name: "Tennis",
-    key: "tennis",
-    image: require("../assets/sports/tennis1.jpg"),
-  },
-  { name: "Rugby", key: "rugby", image: require("../assets/sports/rugby.jpg") },
-
-  {
-    name: "Football",
-    key: "football",
-    image: require("../assets/sports/football.jpg"),
-  },
-  {
-    name: "Basketball",
-    key: "basketball",
-    image: require("../assets/sports/basketball.jpg"),
-  },
-
-  {
-    name: "Cricket",
-    key: "cricket",
-    image: require("../assets/sports/cricket.jpg"),
-  },
-  {
-    name: "Baseball",
-    key: "baseball",
-    image: require("../assets/sports/baseball.jpg"),
-  },
-];
+  { key: "volleyball", image: require("../assets/sports/volleyball.jpg") },
+  { key: "hockey", image: require("../assets/sports/hockey.jpg") },
+  { key: "tennis", image: require("../assets/sports/tennis1.jpg") },
+  { key: "rugby", image: require("../assets/sports/rugby.jpg") },
+  { key: "football", image: require("../assets/sports/football.jpg") },
+  { key: "basketball", image: require("../assets/sports/basketball.jpg") },
+  { key: "cricket", image: require("../assets/sports/cricket.jpg") },
+  { key: "baseball", image: require("../assets/sports/baseball.jpg") },
+] as const;
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -60,7 +31,7 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.container}>
       {/* Fixed header */}
       <View style={styles.header}>
-        <Text style={styles.title}>🏆 Scoreboard</Text>
+        <Text style={styles.title}>{t("home.title")}</Text>
       </View>
 
       {/* Scrollable content */}
@@ -76,7 +47,7 @@ export default function HomeScreen() {
               colors={["transparent", "rgba(0,0,0,0.7)"]}
               style={styles.overlay}
             >
-              <Text style={styles.label}>{sport.name}</Text>
+              <Text style={styles.label}>{t(`sports.${sport.key}`)}</Text>
             </LinearGradient>
           </TouchableOpacity>
         ))}
@@ -88,7 +59,7 @@ export default function HomeScreen() {
             onPress={privacy.show}
             accessibilityRole="button"
           >
-            <Text style={styles.privacyText}>⚙️ Paramètres de confidentialité</Text>
+            <Text style={styles.privacyText}>{t("home.privacySettings")}</Text>
           </TouchableOpacity>
         )}
       </ScrollView>

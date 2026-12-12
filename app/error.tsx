@@ -1,15 +1,16 @@
 import { useRouter } from "expo-router";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { t } from "@/i18n";
 
 export default function ErrorBoundary({ error }: { error: Error }) {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Une erreur est survenue</Text>
+      <Text style={styles.title}>{t("error.title")}</Text>
       <Text style={styles.message}>{error.message}</Text>
       <TouchableOpacity style={styles.btn} onPress={() => router.replace("/" as any)}>
-        <Text style={styles.btnText}>Retour à l'accueil</Text>
+        <Text style={styles.btnText}>{t("error.backHome")}</Text>
       </TouchableOpacity>
     </View>
   );

@@ -1,0 +1,134 @@
+{
+  "common": {
+    "teamA": "チームA",
+    "teamB": "チームB",
+    "playerA": "選手A",
+    "playerB": "選手B",
+    "teamAName": "チームAの名前",
+    "teamBName": "チームBの名前",
+    "playerAName": "選手Aの名前",
+    "playerBName": "選手Bの名前",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "confirm": "確定",
+    "yes": "はい",
+    "no": "いいえ",
+    "newGame": "新しい試合",
+    "settings": "設定",
+    "home": "ホーム",
+    "reset": "スコアをリセット",
+    "done": "完了",
+    "menu": "メニュー",
+    "undo": "1点取り消す"
+  },
+  "sports": {
+    "volleyball": "バレーボール",
+    "hockey": "アイスホッケー",
+    "tennis": "テニス",
+    "rugby": "ラグビー",
+    "football": "サッカー",
+    "basketball": "バスケットボール",
+    "cricket": "クリケット",
+    "baseball": "野球"
+  },
+  "home": {
+    "title": "🏆 スコアボード",
+    "privacySettings": "⚙️ プライバシー設定"
+  },
+  "resume": {
+    "title": "保存された試合",
+    "question": "前回の試合を再開しますか？"
+  },
+  "leave": {
+    "title": "試合を終了しますか？",
+    "message": "試合はまだ続いています。本当に終了しますか？",
+    "confirm": "終了"
+  },
+  "error": {
+    "title": "エラーが発生しました",
+    "backHome": "ホームに戻る",
+    "notFound": "このページは存在しません。"
+  },
+  "clock": {
+    "start": "タイマーを開始",
+    "timeoutBanner": "⏳ タイムアウト：%{seconds}秒",
+    "timeoutButton": "TO (%{count})",
+    "timeoutLabel": "タイムアウト"
+  },
+  "settings": {
+    "matchMode": "試合モード：%{value}",
+    "halfDuration": "ハーフの時間（分）",
+    "quarterDuration": "クォーターの時間（分）",
+    "periodDuration": "ピリオドの時間（分）",
+    "timeoutsPerTeam": "チームごとのタイムアウト数",
+    "playersPerTeam": "チームの人数",
+    "startScore": "開始スコア",
+    "setsToWin": "勝利に必要なセット数",
+    "gamesToWin": "セット獲得に必要なゲーム数",
+    "autoTieBreak": "自動タイブレーク",
+    "enableTieBreak": "タイブレークを有効にする",
+    "innings": "イニング数",
+    "battingFirst": "先攻のチーム"
+  },
+  "cards": {
+    "add": "カードを追加",
+    "title": "カード — %{team}",
+    "confirmExpulsion": "🟥 退場を確定しますか？",
+    "yellow": "イエローカード",
+    "red": "レッドカード（退場）",
+    "yellowSinBin": "イエローカード（10分）",
+    "volleyWarning": "警告",
+    "volleyPenalty": "反則（相手に+1）",
+    "volleyExpulsion": "退場"
+  },
+  "hockey": {
+    "penalty": "🚨 ペナルティ",
+    "penaltyTitle": "ペナルティ — %{team}",
+    "minor": "マイナーペナルティ",
+    "major": "メジャーペナルティ",
+    "misconduct": "ミスコンダクト",
+    "matchPenalty": "マッチペナルティ",
+    "durationMatch": "試合",
+    "minutes": "%{count}分",
+    "confirmMatch": "⛔ マッチペナルティを確定しますか？",
+    "ejected": "⛔ 退場",
+    "players": "🏒 選手：%{count}",
+    "powerPlay": "⬆ パワープレー",
+    "shortHanded": "⬇ ショートハンド",
+    "period": "第%{n}ピリオド",
+    "overtime": "延長戦",
+    "start": "▶ 開始",
+    "resume": "▶ 再開",
+    "pause": "⏸ 一時停止",
+    "nextPeriod": "第%{n}ピリオド ▶",
+    "nextOvertime": "延長戦 ▶"
+  },
+  "volleyball": {
+    "sets": "セット：%{count}",
+    "setWon": "%{team}がセットを獲得：%{score}",
+    "matchWon": "%{team}の勝利 %{score}"
+  },
+  "tennis": {
+    "games": "ゲーム：%{count}",
+    "matchOver": "🏆 試合終了",
+    "winner": "%{name}の勝利！"
+  },
+  "cricket": {
+    "inning": "イニング%{n} — 打撃：%{team}",
+    "endInning": "📦 イニング終了",
+    "draw": "🤝 引き分け",
+    "winner": "🏆 勝者：%{team}",
+    "overs": "オーバー：%{count}",
+    "over": "オーバー",
+    "wicket": "ウィケット",
+    "fixRun": "ラン",
+    "fixWicket": "WKT",
+    "fixOver": "オーバー"
+  },
+  "baseball": {
+    "total": "計"
+  },
+  "orientation": {
+    "rotate": "画面の向きを変更"
+  }
+}

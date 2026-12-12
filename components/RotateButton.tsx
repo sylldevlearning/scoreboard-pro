@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { TouchableOpacity, StyleSheet } from "react-native";
 import * as ScreenOrientation from "expo-screen-orientation";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { t } from "@/i18n";
 
 /** Toggles the score screen between portrait and landscape. Sits next to the ☰ menu. */
 export default function RotateButton({ size = 26 }: { size?: number }) {
@@ -23,7 +24,7 @@ export default function RotateButton({ size = 26 }: { size?: number }) {
     <TouchableOpacity
       style={styles.btn}
       onPress={toggleOrientation}
-      accessibilityLabel="Changer l'orientation"
+      accessibilityLabel={t("orientation.rotate")}
     >
       <MaterialCommunityIcons name="phone-rotate-portrait" size={size} color="#aaa" />
     </TouchableOpacity>

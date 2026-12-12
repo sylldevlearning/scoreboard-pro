@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -27,11 +27,12 @@ import ImmersiveMode from "@/components/ImmersiveMode";
 import RotateButton from "@/components/RotateButton";
 import TeamPanel from "@/components/TeamPanel";
 import { getSetTarget, isMatchWon, isSetWon } from "@/utils/scoring/volleyball";
+import { t } from "@/i18n";
 
-const VOLLEYBALL_CARDS: CardTypeConfig[] = [
-  { type: "yellow", label: "Avertissement", emoji: "🟨", color: "#f1c40f" },
-  { type: "red", label: "Point adverse (+1)", emoji: "🟥", color: "#e74c3c" },
-  { type: "red_yellow", label: "Expulsion", emoji: "🟥🟨", color: "#e67e22" },
+const volleyballCards = (): CardTypeConfig[] => [
+  { type: "yellow", label: t("cards.volleyWarning"), emoji: "🟨", color: "#f1c40f" },
+  { type: "red", label: t("cards.volleyPenalty"), emoji: "🟥", color: "#e74c3c" },
+  { type: "red_yellow", label: t("cards.volleyExpulsion"), emoji: "🟥🟨", color: "#e67e22" },
 ];
 
 type VolleyballSave = {
@@ -50,11 +51,12 @@ const TIMEOUT_MINUTES = 0.5;
 export default function VolleyballScore() {
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
+  const VOLLEYBALL_CARDS = useMemo(volleyballCards, []);
   const [scoreA, setScoreA] = useState(0);
   const [scoreB, setScoreB] = useState(0);
   const [startScore, setStartScore] = useState(0);
-  const [teamA, setTeamA] = useState("Équipe A");
-  const [teamB, setTeamB] = useState("Équipe B");
+  const [teamA, setTeamA] = useState(() => t("common.teamA"));
+  const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [winner, setWinner] = useState<string | null>(null);
   const [matchWinner, setMatchWinner] = useState<string | null>(null);
@@ -168,7 +170,7 @@ export default function VolleyballScore() {
 
       if (isMatchWon(newSetsA, newSetsB, nbSetsToWin)) {
         const winnerTeam = newSetsA >= nbSetsToWin ? teamA : teamB;
-        setMatchWinner(`${winnerTeam} gagne ${newSetsA}-${newSetsB}`);
+        setMatchWinner(t("volleyball.matchWon", { team: winnerTeam, score: `${newSetsA}-${newSetsB}` }));
       } else {
         setWinner(wonByA ? teamA : teamB);
       }
@@ -199,9 +201,9 @@ export default function VolleyballScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
-        <TextInput placeholder="Nom équipe A" value={teamA} onChangeText={setTeamA} style={styles.input} />
-        <TextInput placeholder="Nom équipe B" value={teamB} onChangeText={setTeamB} style={styles.input} />
-        <Text style={styles.inputTitle}>Score de départ</Text>
+        <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
+        <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
+        <Text style={styles.inputTitle}>{t("settings.startScore")}</Text>
         <TextInput
           keyboardType="number-pad"
           value={String(startScore)}
@@ -213,7 +215,7 @@ export default function VolleyballScore() {
           }}
           style={styles.input}
         />
-        <Text style={styles.inputTitle}>Sets gagnants</Text>
+        <Text style={styles.inputTitle}>{t("settings.setsToWin")}</Text>
         <TextInput
           keyboardType="number-pad"
           value={String(nbSetsToWin)}
@@ -221,7 +223,7 @@ export default function VolleyballScore() {
           style={styles.input}
         />
         <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 10 }}>
-          <Text style={{ color: "#fff", marginRight: 10 }}>Tie-break auto</Text>
+          <Text style={{ color: "#fff", marginRight: 10 }}>{t("settings.autoTieBreak")}</Text>
           <TouchableOpacity
             style={{
               backgroundColor: tieBreakEnabled ? "#4caf50" : "#ccc",
@@ -231,7 +233,7 @@ export default function VolleyballScore() {
             }}
             onPress={() => setTieBreakEnabled(!tieBreakEnabled)}
           >
-            <Text style={{ color: "#000" }}>{tieBreakEnabled ? "Oui" : "Non"}</Text>
+            <Text style={{ color: "#000" }}>{tieBreakEnabled ? t("common.yes") : t("common.no")}</Text>
           </TouchableOpacity>
         </View>
       </SettingsModal>
@@ -240,7 +242,7 @@ export default function VolleyballScore() {
       <Modal visible={!!winner} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={() => setWinner(null)}>
           <Pressable style={styles.resultBox} onPress={(e) => e.stopPropagation()}>
-            <Text style={styles.resultText}>Set gagné par {winner}: {resultatSets}</Text>
+            <Text style={styles.resultText}>{t("volleyball.setWon", { team: winner ?? "", score: resultatSets.join(" ") })}</Text>
           </Pressable>
         </Pressable>
       </Modal>
@@ -271,7 +273,7 @@ export default function VolleyballScore() {
       {/* Timeout banner */}
       {isTimeout && (
         <View style={styles.timeoutBanner}>
-          <Text style={styles.timeoutText}>⏳ Temps mort : {timeoutLeft}s</Text>
+          <Text style={styles.timeoutText}>{t("clock.timeoutBanner", { seconds: timeoutLeft })}</Text>
         </View>
       )}
 
@@ -301,7 +303,7 @@ export default function VolleyballScore() {
                 <Text style={[styles.score, { fontSize: scoreFont }]}>{score}</Text>
               </TouchableOpacity>
             }
-            meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>Sets : {sets}</Text>}
+            meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("volleyball.sets", { count: sets })}</Text>}
             actions={
               <>
                 <TouchableOpacity
@@ -309,7 +311,7 @@ export default function VolleyballScore() {
                   style={isTimeout && styles.disabled}
                   onPress={() => startTimeout(team)}
                 >
-                  <Text style={styles.undo}>T ({timeouts})</Text>
+                  <Text style={styles.undo}>{t("clock.timeoutButton", { count: timeouts })}</Text>
                 </TouchableOpacity>
                 <CardActionButtons
                   team={team}

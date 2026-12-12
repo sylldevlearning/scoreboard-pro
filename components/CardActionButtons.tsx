@@ -8,6 +8,7 @@ import {
   StyleSheet,
 } from "react-native";
 import type { CardTypeConfig } from "@/hooks/useCardManager";
+import { t } from "@/i18n";
 
 type Props = {
   team: "A" | "B";
@@ -42,32 +43,30 @@ function CardActionButtons({
 
   return (
     <>
-      <TouchableOpacity style={styles.trigger} onPress={() => setVisible(true)}>
+      <TouchableOpacity style={styles.trigger} onPress={() => setVisible(true)} accessibilityRole="button" accessibilityLabel={t("cards.add")}>
         <Text style={styles.triggerText}>🟨+</Text>
       </TouchableOpacity>
 
       <Modal visible={visible} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={handleClose}>
           <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
-            <Text style={styles.title}>Carton — {teamName}</Text>
+            <Text style={styles.title}>{t("cards.title", { team: teamName })}</Text>
 
             {pendingRed ? (
               <>
-                <Text style={styles.confirmMsg}>
-                  🟥 Confirmer l'expulsion définitive ?
-                </Text>
+                <Text style={styles.confirmMsg}>{t("cards.confirmExpulsion")}</Text>
                 <View style={styles.confirmRow}>
                   <TouchableOpacity
                     style={styles.btnConfirm}
                     onPress={() => handleCardPress("red")}
                   >
-                    <Text style={styles.btnConfirmText}>Confirmer</Text>
+                    <Text style={styles.btnConfirmText}>{t("common.confirm")}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={styles.btnCancel}
                     onPress={() => setPendingRed(false)}
                   >
-                    <Text style={styles.btnCancelText}>Annuler</Text>
+                    <Text style={styles.btnCancelText}>{t("common.cancel")}</Text>
                   </TouchableOpacity>
                 </View>
               </>
@@ -87,7 +86,7 @@ function CardActionButtons({
             )}
 
             <TouchableOpacity onPress={handleClose} style={styles.closeTouchable}>
-              <Text style={styles.closeText}>Fermer</Text>
+              <Text style={styles.closeText}>{t("common.close")}</Text>
             </TouchableOpacity>
           </Pressable>
         </Pressable>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Alert, BackHandler } from "react-native";
 import { useRouter } from "expo-router";
+import { t } from "@/i18n";
 
 /**
  * Android back button on a score screen: while a match is in progress, asks
@@ -17,12 +18,12 @@ export function useConfirmLeave(isMatchInProgress: boolean) {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (!inProgressRef.current) return false;
       Alert.alert(
-        "Quitter le match ?",
-        "Le match est en cours. Voulez-vous vraiment quitter ?",
+        t("leave.title"),
+        t("leave.message"),
         [
-          { text: "Annuler", style: "cancel" },
+          { text: t("common.cancel"), style: "cancel" },
           {
-            text: "Quitter",
+            text: t("leave.confirm"),
             style: "destructive",
             onPress: () => {
               if (router.canGoBack()) router.back();

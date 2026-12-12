@@ -1,0 +1,134 @@
+{
+  "common": {
+    "teamA": "Team A",
+    "teamB": "Team B",
+    "playerA": "Player A",
+    "playerB": "Player B",
+    "teamAName": "Team A name",
+    "teamBName": "Team B name",
+    "playerAName": "Player A name",
+    "playerBName": "Player B name",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "newGame": "New game",
+    "settings": "Settings",
+    "home": "Home",
+    "reset": "Reset the score",
+    "done": "Done",
+    "menu": "Menu",
+    "undo": "Remove a point"
+  },
+  "sports": {
+    "volleyball": "Volleyball",
+    "hockey": "Hockey",
+    "tennis": "Tennis",
+    "rugby": "Rugby",
+    "football": "Football",
+    "basketball": "Basketball",
+    "cricket": "Cricket",
+    "baseball": "Baseball"
+  },
+  "home": {
+    "title": "🏆 Scoreboard",
+    "privacySettings": "⚙️ Privacy settings"
+  },
+  "resume": {
+    "title": "Saved game",
+    "question": "Resume the previous game?"
+  },
+  "leave": {
+    "title": "Leave the match?",
+    "message": "The match is in progress. Do you really want to leave?",
+    "confirm": "Leave"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "backHome": "Back to home",
+    "notFound": "This page doesn't exist."
+  },
+  "clock": {
+    "start": "Start the clock",
+    "timeoutBanner": "⏳ Timeout: %{seconds}s",
+    "timeoutButton": "TO (%{count})",
+    "timeoutLabel": "Timeout"
+  },
+  "settings": {
+    "matchMode": "Match clock: %{value}",
+    "halfDuration": "Half length (min)",
+    "quarterDuration": "Quarter length (min)",
+    "periodDuration": "Period length (min)",
+    "timeoutsPerTeam": "Timeouts per team",
+    "playersPerTeam": "Players per team",
+    "startScore": "Starting score",
+    "setsToWin": "Sets to win",
+    "gamesToWin": "Games to win a set",
+    "autoTieBreak": "Automatic tie-break",
+    "enableTieBreak": "Enable tie-break",
+    "innings": "Number of innings",
+    "battingFirst": "Team batting first"
+  },
+  "cards": {
+    "add": "Add a card",
+    "title": "Card — %{team}",
+    "confirmExpulsion": "🟥 Confirm the sending-off?",
+    "yellow": "Yellow card",
+    "red": "Red card (sent off)",
+    "yellowSinBin": "Yellow card (10 min)",
+    "volleyWarning": "Warning",
+    "volleyPenalty": "Penalty (+1 to opponent)",
+    "volleyExpulsion": "Expulsion"
+  },
+  "hockey": {
+    "penalty": "🚨 Penalty",
+    "penaltyTitle": "Penalty — %{team}",
+    "minor": "Minor penalty",
+    "major": "Major penalty",
+    "misconduct": "Misconduct",
+    "matchPenalty": "Match penalty",
+    "durationMatch": "Match",
+    "minutes": "%{count} min",
+    "confirmMatch": "⛔ Confirm the match penalty?",
+    "ejected": "⛔ Ejected",
+    "players": "🏒 Players: %{count}",
+    "powerPlay": "⬆ Power play",
+    "shortHanded": "⬇ Short-handed",
+    "period": "Period %{n}",
+    "overtime": "Overtime",
+    "start": "▶ Start",
+    "resume": "▶ Resume",
+    "pause": "⏸ Pause",
+    "nextPeriod": "Period %{n} ▶",
+    "nextOvertime": "Overtime ▶"
+  },
+  "volleyball": {
+    "sets": "Sets: %{count}",
+    "setWon": "Set won by %{team}: %{score}",
+    "matchWon": "%{team} wins %{score}"
+  },
+  "tennis": {
+    "games": "Games: %{count}",
+    "matchOver": "🏆 Match over",
+    "winner": "%{name} wins!"
+  },
+  "cricket": {
+    "inning": "Innings %{n} — Batting: %{team}",
+    "endInning": "📦 End of innings",
+    "draw": "🤝 Draw",
+    "winner": "🏆 Winner: %{team}",
+    "overs": "Overs: %{count}",
+    "over": "Over",
+    "wicket": "Wicket",
+    "fixRun": "run",
+    "fixWicket": "wkt",
+    "fixOver": "over"
+  },
+  "baseball": {
+    "total": "Total"
+  },
+  "orientation": {
+    "rotate": "Change orientation"
+  }
+}

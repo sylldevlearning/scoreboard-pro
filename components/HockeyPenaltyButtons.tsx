@@ -7,20 +7,22 @@ import {
   Pressable,
   StyleSheet,
 } from "react-native";
+import { t, type TranslationKey } from "@/i18n";
 
 export type HockeyPenaltyType = {
   type: string;
-  label: string;
-  duration: string;
+  labelKey: TranslationKey;
+  /** Minutes shown on the button; undefined: lasts the whole match. */
+  minutes: number | undefined;
   seconds: number | undefined;
   color: string;
 };
 
 export const HOCKEY_PENALTY_TYPES: HockeyPenaltyType[] = [
-  { type: "minor", label: "Faute mineure", duration: "2 min", seconds: 120, color: "#f39c12" },
-  { type: "major", label: "Faute majeure", duration: "5 min", seconds: 300, color: "#e74c3c" },
-  { type: "misconduct", label: "Mauvaise conduite", duration: "10 min", seconds: 600, color: "#8e44ad" },
-  { type: "match", label: "Expulsion définitive", duration: "Match", seconds: undefined, color: "#c0392b" },
+  { type: "minor", labelKey: "hockey.minor", minutes: 2, seconds: 120, color: "#f39c12" },
+  { type: "major", labelKey: "hockey.major", minutes: 5, seconds: 300, color: "#e74c3c" },
+  { type: "misconduct", labelKey: "hockey.misconduct", minutes: 10, seconds: 600, color: "#8e44ad" },
+  { type: "match", labelKey: "hockey.matchPenalty", minutes: undefined, seconds: undefined, color: "#c0392b" },
 ];
 
 type Props = {
@@ -51,31 +53,29 @@ function HockeyPenaltyButtons({ team, teamName, onAddPenalty }: Props) {
   return (
     <>
       <TouchableOpacity style={styles.trigger} onPress={() => setVisible(true)}>
-        <Text style={styles.triggerText}>🚨 Pénalité</Text>
+        <Text style={styles.triggerText}>{t("hockey.penalty")}</Text>
       </TouchableOpacity>
 
       <Modal visible={visible} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={handleClose}>
           <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
-            <Text style={styles.title}>Pénalité — {teamName}</Text>
+            <Text style={styles.title}>{t("hockey.penaltyTitle", { team: teamName })}</Text>
 
             {pendingMatch ? (
               <>
-                <Text style={styles.confirmMsg}>
-                  ⛔ Confirmer l'expulsion définitive ?
-                </Text>
+                <Text style={styles.confirmMsg}>{t("hockey.confirmMatch")}</Text>
                 <View style={styles.confirmRow}>
                   <TouchableOpacity
                     style={styles.btnConfirm}
                     onPress={() => handlePress("match", undefined)}
                   >
-                    <Text style={styles.btnConfirmText}>Confirmer</Text>
+                    <Text style={styles.btnConfirmText}>{t("common.confirm")}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={styles.btnCancel}
                     onPress={() => setPendingMatch(false)}
                   >
-                    <Text style={styles.btnCancelText}>Annuler</Text>
+                    <Text style={styles.btnCancelText}>{t("common.cancel")}</Text>
                   </TouchableOpacity>
                 </View>
               </>
@@ -88,16 +88,16 @@ function HockeyPenaltyButtons({ team, teamName, onAddPenalty }: Props) {
                     onPress={() => handlePress(p.type, p.seconds)}
                   >
                     <Text style={[styles.penaltyDuration, { color: p.color }]}>
-                      {p.duration}
+                      {p.minutes === undefined ? t("hockey.durationMatch") : t("hockey.minutes", { count: p.minutes })}
                     </Text>
-                    <Text style={styles.penaltyLabel}>{p.label}</Text>
+                    <Text style={styles.penaltyLabel}>{t(p.labelKey)}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
             )}
 
             <TouchableOpacity onPress={handleClose} style={styles.closeTouchable}>
-              <Text style={styles.closeText}>Fermer</Text>
+              <Text style={styles.closeText}>{t("common.close")}</Text>
             </TouchableOpacity>
           </Pressable>
         </Pressable>

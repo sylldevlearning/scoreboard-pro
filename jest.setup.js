@@ -3,6 +3,14 @@ jest.mock("@react-native-async-storage/async-storage", () =>
   require("@react-native-async-storage/async-storage/jest/async-storage-mock")
 );
 
+// Mock expo-localization: the tests run as on a French phone (the app's
+// original language, which the existing assertions use).
+jest.mock("expo-localization", () => ({
+  getLocales: jest.fn(() => [
+    { languageCode: "fr", languageTag: "fr-FR", regionCode: "FR", languageScriptCode: null },
+  ]),
+}));
+
 // Mock expo-audio
 jest.mock("expo-audio", () => ({
   useAudioPlayer: jest.fn(() => ({

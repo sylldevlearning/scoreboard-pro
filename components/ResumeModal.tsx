@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
+import { t } from "@/i18n";
 
 type Props = {
   visible: boolean;
@@ -12,14 +13,14 @@ function ResumeModal({ visible, onResume, onDiscard }: Props) {
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
         <View style={styles.box}>
-          <Text style={styles.title}>Partie sauvegardée</Text>
-          <Text style={styles.subtitle}>Reprendre la partie précédente ?</Text>
+          <Text style={styles.title}>{t("resume.title")}</Text>
+          <Text style={styles.subtitle}>{t("resume.question")}</Text>
           <View style={styles.row}>
             <TouchableOpacity style={styles.btnYes} onPress={onResume}>
-              <Text style={styles.btnText}>Oui</Text>
+              <Text style={styles.btnText}>{t("common.yes")}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.btnNo} onPress={onDiscard}>
-              <Text style={styles.btnText}>Non</Text>
+              <Text style={styles.btnText}>{t("common.no")}</Text>
             </TouchableOpacity>
           </View>
         </View>
