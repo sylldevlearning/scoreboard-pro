@@ -69,7 +69,8 @@
     "autoTieBreak": "Automatyczny tie-break",
     "enableTieBreak": "Włącz tie-break",
     "innings": "Liczba zmian",
-    "battingFirst": "Drużyna odbijająca pierwsza"
+    "battingFirst": "Drużyna odbijająca pierwsza",
+    "sportBackgrounds": "Tła sportowe"
   },
   "cards": {
     "add": "Dodaj kartkę",

@@ -69,7 +69,8 @@
     "autoTieBreak": "自动抢七",
     "enableTieBreak": "启用抢七",
     "innings": "局数",
-    "battingFirst": "先击球的队伍"
+    "battingFirst": "先击球的队伍",
+    "sportBackgrounds": "运动背景"
   },
   "cards": {
     "add": "添加罚牌",

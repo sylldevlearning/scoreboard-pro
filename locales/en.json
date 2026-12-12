@@ -69,7 +69,8 @@
     "autoTieBreak": "Automatic tie-break",
     "enableTieBreak": "Enable tie-break",
     "innings": "Number of innings",
-    "battingFirst": "Team batting first"
+    "battingFirst": "Team batting first",
+    "sportBackgrounds": "Sport backgrounds"
   },
   "cards": {
     "add": "Add a card",

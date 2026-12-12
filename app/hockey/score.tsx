@@ -209,7 +209,7 @@ export default function HockeyScore() {
   useConfirmLeave(scoreA > 0 || scoreB > 0 || isRunning || timeLeft > 0);
 
   return (
-    <ScoreScreen style={styles.container}>
+    <ScoreScreen sport="hockey" style={styles.container}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}

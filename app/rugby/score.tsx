@@ -129,7 +129,7 @@ export default function RugbyScore() {
   ) : null;
 
   return (
-    <ScoreScreen>
+    <ScoreScreen sport="rugby">
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>

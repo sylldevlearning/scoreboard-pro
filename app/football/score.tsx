@@ -133,7 +133,7 @@ export default function FootballScore() {
   ) : null;
 
   return (
-    <ScoreScreen>
+    <ScoreScreen sport="football">
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>

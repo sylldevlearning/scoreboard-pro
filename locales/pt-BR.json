@@ -69,7 +69,8 @@
     "autoTieBreak": "Tie-break automático",
     "enableTieBreak": "Ativar o tie-break",
     "innings": "Número de entradas",
-    "battingFirst": "Time que rebate primeiro"
+    "battingFirst": "Time que rebate primeiro",
+    "sportBackgrounds": "Fundos por esporte"
   },
   "cards": {
     "add": "Adicionar um cartão",

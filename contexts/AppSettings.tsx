@@ -6,10 +6,13 @@ import { resolveTheme, type Theme, type ThemeMode } from "@/theme";
 /** App-wide preferences, saved on the phone. */
 export type AppSettings = {
   themeMode: ThemeMode;
+  /** Sport-coloured gradient behind the score screens. */
+  sportBackgrounds: boolean;
 };
 
 export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: "dark",
+  sportBackgrounds: true,
 };
 
 export const SETTINGS_STORAGE_KEY = "app_settings_v1";

@@ -201,7 +201,7 @@ export default function VolleyballScore() {
   useConfirmLeave(scoreA !== startScore || scoreB !== startScore || setsA > 0 || setsB > 0);
 
   return (
-    <ScoreScreen>
+    <ScoreScreen sport="volleyball">
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>

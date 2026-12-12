@@ -69,7 +69,8 @@
     "autoTieBreak": "Otomatik tie-break",
     "enableTieBreak": "Tie-break'i etkinleştir",
     "innings": "İnning sayısı",
-    "battingFirst": "İlk vuruş yapan takım"
+    "battingFirst": "İlk vuruş yapan takım",
+    "sportBackgrounds": "Spora özel arka planlar"
   },
   "cards": {
     "add": "Kart ekle",

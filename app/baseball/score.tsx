@@ -96,7 +96,7 @@ export default function BaseballScore() {
   useConfirmLeave(scoresA.some((s) => s > 0) || scoresB.some((s) => s > 0));
 
   return (
-    <ScoreScreen>
+    <ScoreScreen sport="baseball">
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}

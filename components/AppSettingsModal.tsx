@@ -1,5 +1,6 @@
 import { Modal, Pressable, Text, StyleSheet } from "react-native";
 import ThemeSelector from "@/components/ThemeSelector";
+import BackgroundToggle from "@/components/BackgroundToggle";
 import { useThemedStyles, type Theme } from "@/theme";
 import { t } from "@/i18n";
 
@@ -14,6 +15,7 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
           <Text style={styles.title}>{t("home.appSettings")}</Text>
           <ThemeSelector />
+          <BackgroundToggle />
           <Pressable style={styles.close} onPress={onClose} accessibilityRole="button">
             <Text style={styles.closeText}>{t("common.close")}</Text>
           </Pressable>

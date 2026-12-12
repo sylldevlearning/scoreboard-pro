@@ -69,7 +69,8 @@
     "autoTieBreak": "自動タイブレーク",
     "enableTieBreak": "タイブレークを有効にする",
     "innings": "イニング数",
-    "battingFirst": "先攻のチーム"
+    "battingFirst": "先攻のチーム",
+    "sportBackgrounds": "スポーツ別の背景"
   },
   "cards": {
     "add": "カードを追加",

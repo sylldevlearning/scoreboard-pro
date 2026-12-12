@@ -2,6 +2,7 @@ import { memo } from "react";
 import { Modal, Pressable, View, Text, ScrollView, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import ThemeSelector from "@/components/ThemeSelector";
+import BackgroundToggle from "@/components/BackgroundToggle";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
 
@@ -27,6 +28,7 @@ function SettingsModal({ visible, onClose, onReset, children }: Props) {
             {children}
 
             <ThemeSelector />
+            <BackgroundToggle />
           </ScrollView>
 
           <View style={styles.buttons}>

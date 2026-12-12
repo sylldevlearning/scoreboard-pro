@@ -161,7 +161,7 @@ export default function CricketScore() {
   useConfirmLeave(runsA > 0 || runsB > 0 || wicketsA > 0 || wicketsB > 0 || oversA > 0 || oversB > 0 || currentInning === 2);
 
   return (
-    <ScoreScreen style={[styles.container, isLandscape && styles.containerLandscape]}>
+    <ScoreScreen sport="cricket" style={[styles.container, isLandscape && styles.containerLandscape]}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}

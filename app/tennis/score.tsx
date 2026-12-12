@@ -148,7 +148,7 @@ export default function TennisScore() {
   useConfirmLeave(scoreA !== 0 || scoreB !== 0 || gamesA > 0 || gamesB > 0 || setsA > 0 || setsB > 0);
 
   return (
-    <ScoreScreen style={styles.container}>
+    <ScoreScreen sport="tennis" style={styles.container}>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>

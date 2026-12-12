@@ -148,7 +148,7 @@ export default function BasketScore() {
   ) : null;
 
   return (
-    <ScoreScreen>
+    <ScoreScreen sport="basketball">
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
