@@ -10,7 +10,7 @@ type Props = {
 
 function ResumeModal({ visible, onResume, onDiscard }: Props) {
   return (
-    <Modal visible={visible} transparent animationType="fade">
+    <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
         <View style={styles.box}>
           <Text style={styles.title}>{t("resume.title")}</Text>

@@ -15,7 +15,7 @@ import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
-import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
+import { useScoreLayout } from "@/hooks/useScoreLayout";
 import { useCardManager } from "@/hooks/useCardManager";
 import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
@@ -23,8 +23,8 @@ import CardTracker from "@/components/CardTracker";
 import CardActionButtons from "@/components/CardActionButtons";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import { getSetTarget, isMatchWon, isSetWon } from "@/utils/scoring/volleyball";
 import { t } from "@/i18n";
@@ -89,7 +89,7 @@ export default function VolleyballScore() {
   } = useGameTimer(playBuzz);
 
   const { cards, addCard, resetCards, restoreCards } = useCardManager();
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
 
@@ -195,9 +195,7 @@ export default function VolleyballScore() {
   useConfirmLeave(scoreA !== startScore || scoreB !== startScore || setsA > 0 || setsB > 0);
 
   return (
-    <View style={styles.container}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -239,7 +237,7 @@ export default function VolleyballScore() {
       </SettingsModal>
 
       {/* Modal fin de set */}
-      <Modal visible={!!winner} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={!!winner} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={() => setWinner(null)}>
           <Pressable style={styles.resultBox} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.resultText}>{t("volleyball.setWon", { team: winner ?? "", score: resultatSets.join(" ") })}</Text>
@@ -248,7 +246,7 @@ export default function VolleyballScore() {
       </Modal>
 
       {/* Modal fin de match */}
-      <Modal visible={!!matchWinner} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={!!matchWinner} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={() => { setMatchWinner(null); resetScores(); }}>
           <Pressable style={styles.resultBox} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.resultText}>{matchWinner}</Text>
@@ -260,15 +258,10 @@ export default function VolleyballScore() {
         </Pressable>
       </Modal>
 
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: isPortrait ? 30 : 6 }]}>
-        <View style={{ flex: 1 }} />
-        <RotateButton />
-        <TouchableOpacity style={styles.burger} onPress={() => setShowModal(true)}>
-          <FontAwesome5 name="volleyball-ball" size={26} color="white" />
-          <Text style={styles.burgerText}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      <ScoreHeader
+        icon={<FontAwesome5 name="volleyball-ball" size={24} color="white" />}
+        onMenu={() => setShowModal(true)}
+      />
 
       {/* Timeout banner */}
       {isTimeout && (
@@ -288,7 +281,7 @@ export default function VolleyballScore() {
             side={team}
             isLandscape={isLandscape}
             flipped={isFlipped}
-            title={<Text style={styles.teamName} numberOfLines={1}>{name}</Text>}
+            title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}
             info={<CardTracker team={team} cards={cards} cardTypes={VOLLEYBALL_CARDS} />}
             scoreAside={
               <TouchableOpacity onPress={() => handleScoreChange(team, -1)}>
@@ -300,7 +293,7 @@ export default function VolleyballScore() {
                 onPress={() => handleScoreChange(team, 1)}
                 style={!isLandscape && styles.scoreContainer}
               >
-                <Text style={[styles.score, { fontSize: scoreFont }]}>{score}</Text>
+                <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>
               </TouchableOpacity>
             }
             meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("volleyball.sets", { count: sets })}</Text>}
@@ -324,25 +317,11 @@ export default function VolleyballScore() {
           />
         ))}
       </View>
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-    flexDirection: "column",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 10,
-    paddingBottom: 4,
-    minHeight: HEADER_H,
-  },
-  burger: { flexDirection: "row", alignItems: "center", gap: 6, padding: 8, minWidth: 44, minHeight: 44, justifyContent: "center" },
-  burgerText: { fontSize: 26, color: "white" },
   timeoutBanner: {
     backgroundColor: "rgba(255,200,0,0.15)",
     paddingVertical: 4,

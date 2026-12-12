@@ -12,12 +12,13 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
-import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
+import { useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
+import GameClock from "@/components/GameClock";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
@@ -46,9 +47,6 @@ export default function BasketScore() {
   const [isTraining, setIsTraining] = useState(true);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
-  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
-  const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<BasketballSave>("basketball");
 
   const playBuzz = useCallback(async () => {
@@ -71,6 +69,12 @@ export default function BasketScore() {
     resume: resumeTimeoutClock, reset: resetTimeoutClock,
     getSnapshot: getTimeoutSnapshot, restore: restoreTimeoutClock,
   } = useGameTimer(playBuzz);
+
+  // The clock is shown (and gets the biggest digits) unless the match clock is off.
+  const hasClock = isTraining || isQuarterRunning || timeLeft > 0;
+  const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -128,10 +132,17 @@ export default function BasketScore() {
   // Android back button: confirm before leaving a match in progress.
   useConfirmLeave(scoreA > 0 || scoreB > 0 || isQuarterRunning || timeLeft > 0);
 
+  const clock = hasClock ? (
+    <GameClock
+      seconds={isQuarterRunning || timeLeft > 0 ? timeLeft : quarterDuration * 60}
+      fontSize={clockFont}
+      // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
+      onStart={isTraining && !isQuarterRunning ? () => (timeLeft > 0 ? resumeTimer() : startQuarterTimer(quarterDuration)) : undefined}
+    />
+  ) : null;
+
   return (
-    <View style={styles.container}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -165,28 +176,13 @@ export default function BasketScore() {
         </TouchableOpacity>
       </SettingsModal>
 
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: isPortrait ? 30 : 6 }]}>
-        <View style={styles.timerArea}>
-          {(isQuarterRunning || timeLeft > 0) && (
-            <Text style={styles.timerDisplay}>
-              ⏱️ {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, "0")}
-            </Text>
-          )}
-          {isTraining && !isQuarterRunning && (
-            // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
-            <TouchableOpacity onPress={() => (timeLeft > 0 ? resumeTimer() : startQuarterTimer(quarterDuration))}>
-              <Text style={styles.timerStart}>▶️</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-        <View style={{ flex: 1 }} />
-        <RotateButton />
-        <TouchableOpacity style={styles.burger} onPress={() => setShowModal(true)}>
-          <MaterialCommunityIcons name="basketball-hoop-outline" size={26} color="white" />
-          <Text style={styles.burgerText}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      {/* Clock: in the header band in landscape, its own band in portrait. */}
+      <ScoreHeader
+        icon={<MaterialCommunityIcons name="basketball-hoop-outline" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+        center={isLandscape ? clock : null}
+      />
+      {!isLandscape && clock}
 
       {/* Timeout banner */}
       {isTimeout && (
@@ -203,7 +199,7 @@ export default function BasketScore() {
             side={team}
             isLandscape={isLandscape}
             flipped={isFlipped}
-            title={<Text style={styles.teamName} numberOfLines={1}>{name}</Text>}
+            title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
                 <MaterialCommunityIcons name="eraser" size={28} color="white" />
@@ -211,7 +207,7 @@ export default function BasketScore() {
             }
             score={
               <TouchableOpacity onPress={() => handleScore(team, 2)}>
-                <Text style={[styles.score, { fontSize: scoreFont }]}>{score}</Text>
+                <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>
               </TouchableOpacity>
             }
             actions={
@@ -226,24 +222,11 @@ export default function BasketScore() {
           />
         ))}
       </View>
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#000", flexDirection: "column" },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 10,
-    paddingBottom: 4,
-    minHeight: HEADER_H,
-  },
-  timerArea: { flexDirection: "row", alignItems: "center" },
-  timerStart: { color: "#0f0", fontSize: 20, fontWeight: "bold" },
-  timerDisplay: { color: "#fff", fontSize: 20, fontWeight: "bold" },
-  burger: { flexDirection: "row", alignItems: "center", gap: 6, padding: 8, minWidth: 44, minHeight: 44, justifyContent: "center" },
-  burgerText: { fontSize: 26, color: "white" },
   timeoutBanner: {
     backgroundColor: "rgba(255,200,0,0.15)",
     paddingVertical: 4,
@@ -262,7 +245,7 @@ const styles = StyleSheet.create({
   teamName: { fontSize: 24, fontWeight: "bold", color: "#fff", marginBottom: 10 },
   score: { color: "#fff", fontWeight: "bold" },
   row: { flexDirection: "row", gap: 10 },
-  grid: { flexWrap: "wrap", justifyContent: "center", width: 150 },
+  grid: { flexWrap: "wrap", justifyContent: "center", maxWidth: 160 },
   btn: { fontSize: 18, color: "#fff", backgroundColor: "#444", paddingVertical: 13, paddingHorizontal: 10, borderRadius: 8 },
   disabled: { opacity: 0.4 },
   inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },

@@ -56,7 +56,7 @@ function HockeyPenaltyButtons({ team, teamName, onAddPenalty }: Props) {
         <Text style={styles.triggerText}>{t("hockey.penalty")}</Text>
       </TouchableOpacity>
 
-      <Modal visible={visible} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={handleClose}>
           <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.title}>{t("hockey.penaltyTitle", { team: teamName })}</Text>

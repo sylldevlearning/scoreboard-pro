@@ -12,7 +12,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
-import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
+import { useScoreLayout } from "@/hooks/useScoreLayout";
 import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import { useCardManager } from "@/hooks/useCardManager";
 import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
@@ -20,8 +20,9 @@ import CardTracker from "@/components/CardTracker";
 import CardActionButtons from "@/components/CardActionButtons";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
+import GameClock from "@/components/GameClock";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
@@ -51,9 +52,6 @@ export default function RugbyScore() {
   const [playersPerTeam, setPlayersPerTeam] = useState(15);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
-  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
-  const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<RugbySave>("rugby");
 
   const playBuzz = useCallback(async () => {
@@ -69,6 +67,12 @@ export default function RugbyScore() {
     timeLeft, isRunning: isHalfRunning, start: startHalfTimer, resume: resumeTimer,
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
+
+  // The clock is shown (and gets the biggest digits) unless the match clock is off.
+  const hasClock = isTraining || isHalfRunning || timeLeft > 0;
+  const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
+  // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
+  const isFlipped = useFlippedLayout(isLandscape);
 
   const { cards, addCard, resetCards, restoreCards, getPlayersOnField } = useCardManager(isHalfRunning);
 
@@ -109,10 +113,17 @@ export default function RugbyScore() {
   // Android back button: confirm before leaving a match in progress.
   useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0);
 
+  const clock = hasClock ? (
+    <GameClock
+      seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
+      fontSize={clockFont}
+      // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
+      onStart={isTraining && !isHalfRunning ? () => (timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration)) : undefined}
+    />
+  ) : null;
+
   return (
-    <View style={styles.container}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -138,28 +149,13 @@ export default function RugbyScore() {
         />
       </SettingsModal>
 
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: isPortrait ? 30 : 6 }]}>
-        <View style={styles.timerArea}>
-          {isTraining && !isHalfRunning && (
-            // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
-            <TouchableOpacity onPress={() => (timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration))}>
-              <Text style={styles.timerStart}>▶️</Text>
-            </TouchableOpacity>
-          )}
-          {(isHalfRunning || timeLeft > 0) && (
-            <Text style={styles.timerDisplay}>
-              ⏱️ {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, "0")}
-            </Text>
-          )}
-        </View>
-        <View style={{ flex: 1 }} />
-        <RotateButton />
-        <TouchableOpacity style={styles.burger} onPress={() => setShowModal(true)}>
-          <MaterialCommunityIcons name="rugby" size={26} color="white" />
-          <Text style={styles.burgerText}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      {/* Clock: in the header band in landscape, its own band in portrait. */}
+      <ScoreHeader
+        icon={<MaterialCommunityIcons name="rugby" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+        center={isLandscape ? clock : null}
+      />
+      {!isLandscape && clock}
 
       {/* Teams */}
       <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape, isFlipped && flippedRow]}>
@@ -169,7 +165,7 @@ export default function RugbyScore() {
             side={team}
             isLandscape={isLandscape}
             flipped={isFlipped}
-            title={<Text style={styles.teamName} numberOfLines={1}>{name}</Text>}
+            title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}
             info={
               <>
                 <Text style={styles.playerCount}>👤 {getPlayersOnField(team, playersPerTeam)}/{playersPerTeam}</Text>
@@ -181,7 +177,7 @@ export default function RugbyScore() {
                 <MaterialCommunityIcons name="eraser" size={28} color="white" />
               </TouchableOpacity>
             }
-            score={<Text style={[styles.score, { fontSize: scoreFont }]}>{score}</Text>}
+            score={<Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>}
             actions={
               <>
                 {/* buttons in a row in portrait, a 2-column grid in landscape */}
@@ -196,28 +192,11 @@ export default function RugbyScore() {
           />
         ))}
       </View>
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-    flexDirection: "column",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 10,
-    paddingBottom: 4,
-    minHeight: HEADER_H,
-  },
-  timerArea: { flexDirection: "row", alignItems: "center" },
-  timerStart: { color: "#0f0", fontSize: 20, fontWeight: "bold" },
-  timerDisplay: { color: "#fff", fontSize: 20, fontWeight: "bold" },
-  burger: { flexDirection: "row", alignItems: "center", gap: 6, padding: 8, minWidth: 44, minHeight: 44, justifyContent: "center" },
-  burgerText: { fontSize: 26, color: "white" },
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -230,7 +209,7 @@ const styles = StyleSheet.create({
   teamName: { fontSize: 24, fontWeight: "bold", color: "#fff" },
   score: { color: "#fff", fontWeight: "bold" },
   row: { flexDirection: "row", gap: 20 },
-  grid: { flexWrap: "wrap", justifyContent: "center", gap: 10, width: 130 },
+  grid: { flexWrap: "wrap", justifyContent: "center", gap: 10, maxWidth: 140 },
   btn: { fontSize: 20, color: "#fff", backgroundColor: "#444", paddingVertical: 12, paddingHorizontal: 10, borderRadius: 8 },
   playerCount: { fontSize: 13, color: "#aaa", fontWeight: "600" },
   inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },

@@ -15,8 +15,8 @@ import { useFlippedLayout } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
 import { t } from "@/i18n";
@@ -33,7 +33,7 @@ export default function BaseballScore() {
   const [scoresA, setScoresA] = useState<number[]>(emptyInnings(6));
   const [scoresB, setScoresB] = useState<number[]>(emptyInnings(6));
   const [showModal, setShowModal] = useState(false);
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  const { width, isLandscape } = useScoreLayout();
   // Phone turned 180° towards the players: swap the two table rows to keep
   // each team on the same physical edge of the phone.
   const isFlipped = useFlippedLayout(isLandscape);
@@ -89,9 +89,7 @@ export default function BaseballScore() {
   useConfirmLeave(scoresA.some((s) => s > 0) || scoresB.some((s) => s > 0));
 
   return (
-    <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -122,15 +120,13 @@ export default function BaseballScore() {
         />
       </SettingsModal>
 
-      <View style={styles.burger}>
-        <RotateButton />
-        <TouchableOpacity onPress={() => setShowModal(true)}>
-          <MaterialCommunityIcons name="baseball-bat" size={44} color="white" />
-          <Text style={styles.burgerIcon}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      <ScoreHeader
+        icon={<MaterialCommunityIcons name="baseball-bat" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+      />
 
-      <ScrollView horizontal style={{ marginTop: isPortrait ? 70 : 50 }} contentContainerStyle={isLandscape && styles.tableLandscape}>
+      {/* Scrolls sideways when the innings don't fit the screen width. */}
+      <ScrollView horizontal style={styles.table} contentContainerStyle={isLandscape && styles.tableLandscape}>
         <View>
           <View style={styles.row}>
             <Text style={nameCell}></Text>
@@ -162,28 +158,12 @@ export default function BaseballScore() {
           ))}
         </View>
       </ScrollView>
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-  },
-  burger: {
-    position: "absolute",
-    top: 30,
-    right: "5%",
-    zIndex: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  burgerIcon: {
-    fontSize: 40,
-    color: "#fff",
-  },
+  table: { flexGrow: 0, marginTop: 16 },
   row: {
     flexDirection: "row",
     alignItems: "center",

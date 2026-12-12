@@ -17,8 +17,8 @@ import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
 import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import {
   applyPoint,
@@ -59,7 +59,7 @@ export default function TennisScore() {
   const [matchWinner, setMatchWinner] = useState<"A" | "B" | null>(null);
   const [snapshotStack, setSnapshotStack] = useState<SnapshotEntry[]>([]);
 
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<TennisSave>("tennis");
@@ -127,11 +127,11 @@ export default function TennisScore() {
   const nameWidth = Math.max(teamA.length, teamB.length);
   const history = (
     <View style={[styles.historyBox, isLandscape && styles.historyBoxLandscape]}>
-      <Text style={styles.historyRow}>
+      <Text style={styles.historyRow} numberOfLines={1} adjustsFontSizeToFit>
         {pad(teamA, nameWidth)} :{" "}
         {setsHistory.map((s) => s[0]).join("   ")}
       </Text>
-      <Text style={styles.historyRow}>
+      <Text style={styles.historyRow} numberOfLines={1} adjustsFontSizeToFit>
         {pad(teamB, nameWidth)} :{" "}
         {setsHistory.map((s) => s[1]).join("   ")}
       </Text>
@@ -142,9 +142,7 @@ export default function TennisScore() {
   useConfirmLeave(scoreA !== 0 || scoreB !== 0 || gamesA > 0 || gamesB > 0 || setsA > 0 || setsB > 0);
 
   return (
-    <View style={[styles.container, { paddingTop: isPortrait ? 60 : 10 }]}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen style={styles.container}>
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
@@ -175,7 +173,7 @@ export default function TennisScore() {
         </View>
       </SettingsModal>
 
-      <Modal visible={!!matchWinner} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={!!matchWinner} transparent animationType="fade">
         <Pressable style={styles.winOverlay} onPress={() => setMatchWinner(null)}>
           <Pressable style={styles.winBox} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.winTitle}>{t("tennis.matchOver")}</Text>
@@ -190,23 +188,20 @@ export default function TennisScore() {
         </Pressable>
       </Modal>
 
-      <View style={styles.burger}>
-        <RotateButton />
-        <TouchableOpacity style={styles.burgerBtn} onPress={() => setShowModal(true)}>
-          <MaterialIcons name="sports-tennis" size={26} color="white" />
-          <Text style={styles.burgerText}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      <ScoreHeader
+        icon={<MaterialIcons name="sports-tennis" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+      />
 
       <View style={[styles.scoresWrapper, isLandscape && styles.scoresWrapperLandscape, isFlipped && flippedRow]}>
         <TeamPanel
           side="A"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1}>{teamA}</Text>}
+          title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
           score={
             <TouchableOpacity onPress={() => handlePoint("A")} style={!isLandscape && styles.scoreContainer}>
-              <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreA}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreA}</Text>
             </TouchableOpacity>
           }
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text>}
@@ -221,10 +216,10 @@ export default function TennisScore() {
           side="B"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1}>{teamB}</Text>}
+          title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}
           score={
             <TouchableOpacity onPress={() => handlePoint("B")} style={!isLandscape && styles.scoreContainer}>
-              <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreB}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreB}</Text>
             </TouchableOpacity>
           }
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesB })}</Text>}
@@ -237,24 +232,19 @@ export default function TennisScore() {
       </View>
 
       {!isLandscape && history}
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-    padding: 10,
-    justifyContent: "space-between",
-  },
+  container: { paddingHorizontal: 10, paddingBottom: 6, justifyContent: "space-between" },
   scoresWrapper: {
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
     flex: 1,
   },
-  scoresWrapperLandscape: { alignItems: "stretch", gap: 16, marginTop: 40, paddingBottom: 8 },
+  scoresWrapperLandscape: { alignItems: "stretch", gap: 16, paddingBottom: 8 },
   teamName: { fontSize: 24, fontWeight: "bold", color: "#fff", marginBottom: 10 },
   teamNameLandscape: { marginBottom: 0 },
   scoreContainer: { justifyContent: "center", alignItems: "center", marginVertical: 20 },
@@ -271,21 +261,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  burgerBtn: { flexDirection: "row", alignItems: "center", gap: 6 },
-  burger: {
-    position: "absolute",
-    top: 10,
-    right: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    padding: 8,
-    zIndex: 10,
-    minWidth: 44,
-    minHeight: 44,
-    justifyContent: "center",
-  },
-  burgerText: { fontSize: 26, color: "white" },
   inputTitle: { fontSize: 18, color: "#fff", marginBottom: 2, marginTop: 2, textAlign: "center" },
   input: { color: "#fff", backgroundColor: "#333", padding: 10, borderRadius: 6, marginBottom: 10 },
   historyBox: { paddingBottom: 10, paddingHorizontal: 20 },

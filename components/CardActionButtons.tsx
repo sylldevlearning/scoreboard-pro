@@ -47,7 +47,7 @@ function CardActionButtons({
         <Text style={styles.triggerText}>🟨+</Text>
       </TouchableOpacity>
 
-      <Modal visible={visible} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
         <Pressable style={styles.overlay} onPress={handleClose}>
           <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.title}>{t("cards.title", { team: teamName })}</Text>

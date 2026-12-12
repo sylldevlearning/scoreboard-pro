@@ -12,15 +12,21 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
-import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
+import { useScoreLayout } from "@/hooks/useScoreLayout";
+
+/** Portrait: period name above the clock + its buttons under it (44 dp touch targets). */
+const CLOCK_EXTRA_H = 72;
+/** Landscape: period name and buttons in a column beside the clock. */
+const CLOCK_SIDE = { width: 150, height: 130 };
 import { useGameTimer, type TimerSnapshot } from "@/hooks/useGameTimer";
 import { useCardManager, type Card } from "@/hooks/useCardManager";
 import HockeyPenaltyButtons from "@/components/HockeyPenaltyButtons";
 import HockeyPenaltyList from "@/components/HockeyPenaltyList";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
+import GameClock from "@/components/GameClock";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
@@ -55,7 +61,10 @@ export default function HockeyScore() {
   const [currentPeriod, setCurrentPeriod] = useState<Period>(1);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  // The hockey clock is always shown: the period runs on it.
+  const { isLandscape, scoreFont, clockFont } = useScoreLayout({
+    hasClock: true, clockExtraH: CLOCK_EXTRA_H, clockSide: CLOCK_SIDE,
+  });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
   const {
@@ -140,11 +149,6 @@ export default function HockeyScore() {
 
   const canGoNextPeriod = canAdvancePeriod(currentPeriod, scoreA, scoreB);
 
-  const formatTime = (seconds: number) =>
-    `${Math.floor(seconds / 60)
-      .toString()
-      .padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
-
   const periodLabel = (p: Period) =>
     p === "OT" ? t("hockey.overtime") : t("hockey.period", { n: p });
 
@@ -152,16 +156,15 @@ export default function HockeyScore() {
   const strengthA = getStrength(cards, "A");
   const strengthB = getStrength(cards, "B");
 
-  // Period + clock: above the teams in portrait, centre column in landscape.
+  // Period + clock: in the header band in landscape, its own band in portrait.
   const clock = (
-    <View style={[styles.timerArea, isLandscape && styles.timerAreaLandscape]}>
-      <Text style={styles.periodLabel}>{periodLabel(currentPeriod)}</Text>
-      <Text style={styles.timerDisplay}>
-        {isRunning || timeLeft > 0
-          ? formatTime(timeLeft)
-          : formatTime(periodDuration * 60)}
-      </Text>
-      <View style={styles.timerControls}>
+    <GameClock
+      seconds={isRunning || timeLeft > 0 ? timeLeft : periodDuration * 60}
+      fontSize={clockFont}
+      horizontal={isLandscape}
+      label={<Text style={styles.periodLabel}>{periodLabel(currentPeriod)}</Text>}
+      controls={
+      <View style={[styles.timerControls, isLandscape && styles.timerControlsColumn]}>
         {!isRunning ? (
           <TouchableOpacity
             style={styles.timerBtn}
@@ -192,16 +195,15 @@ export default function HockeyScore() {
           </TouchableOpacity>
         )}
       </View>
-    </View>
+      }
+    />
   );
 
   // Android back button: confirm before leaving a match in progress.
   useConfirmLeave(scoreA > 0 || scoreB > 0 || isRunning || timeLeft > 0);
 
   return (
-    <View style={[styles.container, { paddingTop: isPortrait ? 60 : HEADER_H }]}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen style={styles.container}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -237,14 +239,11 @@ export default function HockeyScore() {
         />
       </SettingsModal>
 
-      {/* Burger — right corner, clear of centered timerArea */}
-      <View style={[styles.burger, isLandscape && styles.burgerLandscape]}>
-        <RotateButton />
-        <TouchableOpacity style={styles.burgerBtn} onPress={() => setShowModal(true)}>
-          <MaterialCommunityIcons name="hockey-sticks" size={26} color="white" />
-          <Text style={styles.burgerText}>☰</Text>
-        </TouchableOpacity>
-      </View>
+      <ScoreHeader
+        icon={<MaterialCommunityIcons name="hockey-sticks" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+        center={isLandscape ? clock : null}
+      />
 
       {!isLandscape && clock}
       <View style={[styles.teamsRow, isLandscape && styles.teamsRowLandscape, isFlipped && flippedRow]}>
@@ -253,7 +252,7 @@ export default function HockeyScore() {
           side="A"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={styles.teamName} numberOfLines={1}>{teamA}</Text>}
+          title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
           info={
             <>
               <Text style={styles.playersOnIce}>{t("hockey.players", { count: playersOnIce("A") })}</Text>
@@ -269,18 +268,17 @@ export default function HockeyScore() {
           }
           score={
             <TouchableOpacity onPress={() => handleScore("A", 1)}>
-              <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreA}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreA}</Text>
             </TouchableOpacity>
           }
           actions={<HockeyPenaltyButtons team="A" teamName={teamA} onAddPenalty={handleAddPenalty} />}
         />
-        {isLandscape && clock}
         <TeamPanel
           key="B"
           side="B"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={styles.teamName} numberOfLines={1}>{teamB}</Text>}
+          title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}
           info={
             <>
               <Text style={styles.playersOnIce}>{t("hockey.players", { count: playersOnIce("B") })}</Text>
@@ -296,22 +294,18 @@ export default function HockeyScore() {
           }
           score={
             <TouchableOpacity onPress={() => handleScore("B", 1)}>
-              <Text style={[styles.score, { fontSize: scoreFont }]}>{scoreB}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreB}</Text>
             </TouchableOpacity>
           }
           actions={<HockeyPenaltyButtons team="B" teamName={teamB} onAddPenalty={handleAddPenalty} />}
         />
       </View>
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-    padding: 10,
-  },
+  container: { paddingHorizontal: 10, paddingBottom: 6 },
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -322,12 +316,6 @@ const styles = StyleSheet.create({
   teamName: { fontSize: 22, fontWeight: "bold", color: "#fff" },
   playersOnIce: { fontSize: 13, color: "#aaa" },
   score: { color: "#fff", fontWeight: "bold" },
-  burger: { position: "absolute", top: 30, right: "3%", zIndex: 10, flexDirection: "row", alignItems: "center", gap: 4 },
-  burgerLandscape: { top: 4 },
-  burgerBtn: { flexDirection: "row", alignItems: "center", gap: 4 },
-  burgerText: { fontSize: 26, color: "white" },
-  timerArea: { alignItems: "center", marginBottom: 8 },
-  timerAreaLandscape: { justifyContent: "center", marginBottom: 0, maxWidth: 220 },
   periodLabel: {
     color: "#aaa",
     fontSize: 14,
@@ -335,13 +323,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textTransform: "uppercase",
   },
-  timerDisplay: {
-    color: "#fff",
-    fontSize: 36,
-    fontWeight: "bold",
-    marginVertical: 4,
-  },
   timerControls: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8 },
+  timerControlsColumn: { flexDirection: "column", alignItems: "stretch", maxWidth: CLOCK_SIDE.width },
   timerBtn: {
     backgroundColor: "#1a7a3a",
     paddingHorizontal: 14,

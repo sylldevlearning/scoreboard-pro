@@ -14,7 +14,7 @@ function SettingsModal({ visible, onClose, onReset, children }: Props) {
   const router = useRouter();
 
   return (
-    <Modal visible={visible} transparent animationType="fade">
+    <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
       <Pressable style={styles.overlay} onPress={onClose}>
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
           <Text style={styles.title}>{t("common.settings")}</Text>

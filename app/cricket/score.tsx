@@ -13,11 +13,11 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { usePersistedScore } from "@/hooks/usePersistedScore";
 import { useConfirmLeave } from "@/hooks/useConfirmLeave";
 import { useFlippedLayout, flippedRow } from "@/hooks/useFlippedLayout";
-import { HEADER_H, useScoreLayout } from "@/hooks/useScoreLayout";
+import { useScoreLayout } from "@/hooks/useScoreLayout";
 import ResumeModal from "@/components/ResumeModal";
 import SettingsModal from "@/components/SettingsModal";
-import ImmersiveMode from "@/components/ImmersiveMode";
-import RotateButton from "@/components/RotateButton";
+import ScoreScreen from "@/components/ScoreScreen";
+import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTeam } from "@/utils/scoring/cricket";
 import { applyScoreDelta } from "@/utils/scoring/common";
@@ -53,7 +53,7 @@ export default function CricketScore() {
   const [isMatchOver, setIsMatchOver] = useState(false);
 
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<CricketSave>("cricket");
-  const { width, isPortrait, isLandscape, scoreFont } = useScoreLayout();
+  const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
 
@@ -155,23 +155,17 @@ export default function CricketScore() {
   useConfirmLeave(runsA > 0 || runsB > 0 || wicketsA > 0 || wicketsB > 0 || oversA > 0 || oversB > 0 || currentInning === 2);
 
   return (
-    <View style={[styles.container, isLandscape && styles.containerLandscape, { paddingTop: isPortrait ? 60 : HEADER_H }]}>
-      {/* Full screen: status and navigation bars hidden while on this screen. */}
-      <ImmersiveMode />
+    <ScoreScreen style={[styles.container, isLandscape && styles.containerLandscape]}>
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
         onDiscard={clearSave}
       />
 
-      {/* Burger */}
-      <View style={[styles.burger, isLandscape && styles.burgerLandscape]}>
-        <TouchableOpacity style={isLandscape && styles.burgerBtnLandscape} onPress={() => setShowModal(true)}>
-          <MaterialCommunityIcons name="cricket" size={40} color="white" />
-          <Text style={{ fontSize: 40, color: "white" }}>☰</Text>
-        </TouchableOpacity>
-        <RotateButton />
-      </View>
+      <ScoreHeader
+        icon={<MaterialCommunityIcons name="cricket" size={26} color="white" />}
+        onMenu={() => setShowModal(true)}
+      />
 
       {/* MODAL paramètres */}
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
@@ -205,7 +199,7 @@ export default function CricketScore() {
       </SettingsModal>
 
       {/* Modal gagnant */}
-      <Modal visible={!!winner} transparent animationType="fade">
+      <Modal statusBarTranslucent navigationBarTranslucent visible={!!winner} transparent animationType="fade">
         <Pressable style={styles.modalOverlay} onPress={() => setWinner(null)}>
           <Pressable style={styles.modalBox} onPress={(e) => e.stopPropagation()}>
             <Text style={styles.modalTitle}>
@@ -231,12 +225,12 @@ export default function CricketScore() {
           side="A"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={styles.teamName} numberOfLines={1}>{teamA}</Text>}
+          title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
           score={
             isLandscape ? (
-              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]}>{runsA}/{wicketsA}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit>{runsA}/{wicketsA}</Text>
             ) : (
-              <Text style={styles.score}>🏏 {runsA}/{wicketsA} ({oversA})</Text>
+              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit>🏏 {runsA}/{wicketsA} ({oversA})</Text>
             )
           }
           meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversA })}</Text>}
@@ -278,12 +272,12 @@ export default function CricketScore() {
           side="B"
           isLandscape={isLandscape}
           flipped={isFlipped}
-          title={<Text style={styles.teamName} numberOfLines={1}>{teamB}</Text>}
+          title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}
           score={
             isLandscape ? (
-              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]}>{runsB}/{wicketsB}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit>{runsB}/{wicketsB}</Text>
             ) : (
-              <Text style={styles.score}>🏏 {runsB}/{wicketsB} ({oversB})</Text>
+              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit>🏏 {runsB}/{wicketsB} ({oversB})</Text>
             )
           }
           meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversB })}</Text>}
@@ -318,30 +312,21 @@ export default function CricketScore() {
       </View>
 
       {!isLandscape && endInningButton}
-    </View>
+    </ScoreScreen>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#000",
     alignItems: "center",
     justifyContent: "space-around",
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingBottom: 12,
   },
-  burger: {
-    position: "absolute",
-    top: 30,
-    left: "5%",
-    zIndex: 10,
-  },
-  burgerLandscape: { top: 0, flexDirection: "row", alignItems: "center", gap: 6 },
-  burgerBtnLandscape: { flexDirection: "row", alignItems: "center", gap: 6 },
-  containerLandscape: { padding: 12 },
+  containerLandscape: { paddingHorizontal: 12, paddingBottom: 6 },
   teamsColumn: { flex: 1, alignSelf: "stretch", justifyContent: "space-around" },
   teamsRowLandscape: { flex: 1, alignSelf: "stretch", flexDirection: "row", gap: 16, paddingBottom: 8 },
-  centerCol: { justifyContent: "center", alignItems: "center", gap: 16, maxWidth: 200 },
+  centerCol: { justifyContent: "center", alignItems: "center", gap: 16, maxWidth: "28%" },
   teamName: { color: "#fff", fontSize: 24, fontWeight: "bold" },
   score: { color: "#fff", fontSize: 28 },
   oversLabel: { color: "#ccc", fontSize: 16 },
@@ -352,7 +337,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "center",
   },
-  controlsLandscape: { marginTop: 0, maxWidth: 180 },
+  controlsLandscape: { marginTop: 0, maxWidth: "100%" },
   btn: {
     color: "#fff",
     backgroundColor: "#444",
