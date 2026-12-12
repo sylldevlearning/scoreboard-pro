@@ -153,5 +153,21 @@
     "purple": "Fioletowy",
     "pink": "Różowy",
     "cyan": "Cyjan"
+  },
+  "onboarding": {
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "start": "Zaczynamy!",
+    "welcomeTitle": "Witaj w Scoreboard",
+    "welcomeText": "Tablica wyników 8 sportów w twojej kieszeni.",
+    "sportTitle": "Wybierz sport",
+    "sportText": "Dotknij sportu na ekranie głównym, aby otworzyć jego tablicę wyników.",
+    "scoreTitle": "Dotknij, aby zdobyć punkt",
+    "scoreText": "Dotknij wyniku drużyny, aby dodać punkt. Gumka go cofa.",
+    "customTitle": "Dostosuj",
+    "customText": "W menu ☰: kolory drużyn, motyw (ciemny, jasny, słońce) i nazwy drużyn.",
+    "readyTitle": "Gotowe",
+    "readyText": "Mecz zapisuje się automatycznie. Udanej gry!",
+    "replay": "Obejrzyj samouczek ponownie"
   }
 }

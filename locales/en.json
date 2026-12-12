@@ -153,5 +153,21 @@
     "purple": "Purple",
     "pink": "Pink",
     "cyan": "Cyan"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Let's go!",
+    "welcomeTitle": "Welcome to Scoreboard",
+    "welcomeText": "The scoreboard for 8 sports, right in your pocket.",
+    "sportTitle": "Choose your sport",
+    "sportText": "Tap a sport on the home screen to open its scoreboard.",
+    "scoreTitle": "Tap to score",
+    "scoreText": "Tap a team's score to add a point. The eraser takes one back.",
+    "customTitle": "Make it yours",
+    "customText": "In the ☰ menu: team colours, theme (dark, light, full sun) and team names.",
+    "readyTitle": "You're ready",
+    "readyText": "Your match is saved automatically. Have a good game!",
+    "replay": "Replay the tutorial"
   }
 }

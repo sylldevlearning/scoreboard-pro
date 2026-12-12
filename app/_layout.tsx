@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { ContentSizeContext } from "@/hooks/useScoreLayout";
 import { AppSettingsProvider, useAppSettings } from "@/contexts/AppSettings";
 import { orientationLockFor } from "@/utils/orientation";
+import Onboarding from "@/components/Onboarding";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 // react-native-google-mobile-ads requires a compiled native binary.
@@ -67,7 +68,7 @@ export default function RootLayout() {
 function RootContent() {
   const styles = useThemedStyles(makeStyles);
   const theme = useTheme();
-  const { settings, loaded: settingsLoaded } = useAppSettings();
+  const { settings, update, loaded: settingsLoaded } = useAppSettings();
   const pathname = usePathname();
   const [canShowAds, setCanShowAds] = useState(false);
   const [contentSize, setContentSize] = useState<{ width: number; height: number } | null>(null);
@@ -113,6 +114,12 @@ function RootContent() {
           <Slot />
         </ContentSizeContext.Provider>
       </View>
+
+      {/* First launch (or replay from the app settings): the tutorial. */}
+      <Onboarding
+        visible={settingsLoaded && !settings.onboardingDone}
+        onDone={() => update({ onboardingDone: true })}
+      />
 
       {/* The banner only sits on the home screen (sport selection): never
           under the scores, where it was in the way during a match. */}

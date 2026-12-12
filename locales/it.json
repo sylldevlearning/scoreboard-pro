@@ -153,5 +153,21 @@
     "purple": "Viola",
     "pink": "Rosa",
     "cyan": "Ciano"
+  },
+  "onboarding": {
+    "skip": "Salta",
+    "next": "Avanti",
+    "start": "Si parte!",
+    "welcomeTitle": "Benvenuto in Scoreboard",
+    "welcomeText": "Il tabellone di 8 sport, in tasca.",
+    "sportTitle": "Scegli il tuo sport",
+    "sportText": "Tocca uno sport nella schermata iniziale per aprire il tabellone.",
+    "scoreTitle": "Tocca per segnare",
+    "scoreText": "Tocca il punteggio di una squadra per aggiungere un punto. La gomma lo toglie.",
+    "customTitle": "Personalizza",
+    "customText": "Nel menu ☰: colori delle squadre, tema (scuro, chiaro, pieno sole) e nomi delle squadre.",
+    "readyTitle": "Sei pronto",
+    "readyText": "La partita viene salvata automaticamente. Buona partita!",
+    "replay": "Rivedi il tutorial"
   }
 }

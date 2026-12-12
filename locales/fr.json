@@ -153,5 +153,21 @@
     "purple": "Violet",
     "pink": "Rose",
     "cyan": "Cyan"
+  },
+  "onboarding": {
+    "skip": "Passer",
+    "next": "Suivant",
+    "start": "C'est parti !",
+    "welcomeTitle": "Bienvenue sur Scoreboard",
+    "welcomeText": "Le tableau de score de 8 sports, dans ta poche.",
+    "sportTitle": "Choisis ton sport",
+    "sportText": "Touche un sport sur l'accueil pour ouvrir son tableau de score.",
+    "scoreTitle": "Touche pour marquer",
+    "scoreText": "Touche le score d'une équipe pour ajouter un point. La gomme en retire un.",
+    "customTitle": "Personnalise",
+    "customText": "Dans le menu ☰ : couleurs des équipes, thème (sombre, clair, plein soleil) et noms des équipes.",
+    "readyTitle": "Tu es prêt",
+    "readyText": "Ton match est sauvegardé automatiquement. Bon match !",
+    "replay": "Revoir le tutoriel"
   }
 }

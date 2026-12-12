@@ -10,6 +10,8 @@ export type AppSettings = {
   sportBackgrounds: boolean;
   /** Score screens: follow the phone ("auto") or stay in one orientation (padlock button). */
   orientationLock: OrientationLockMode;
+  /** The first-launch tutorial was seen (or skipped). */
+  onboardingDone: boolean;
 };
 
 export type OrientationLockMode = "auto" | "landscape" | "portrait";
@@ -18,6 +20,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: "dark",
   sportBackgrounds: true,
   orientationLock: "auto",
+  onboardingDone: false,
 };
 
 export const SETTINGS_STORAGE_KEY = "app_settings_v1";

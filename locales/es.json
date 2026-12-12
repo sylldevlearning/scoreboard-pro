@@ -153,5 +153,21 @@
     "purple": "Morado",
     "pink": "Rosa",
     "cyan": "Cian"
+  },
+  "onboarding": {
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "start": "¡Vamos!",
+    "welcomeTitle": "Bienvenido a Scoreboard",
+    "welcomeText": "El marcador de 8 deportes, en tu bolsillo.",
+    "sportTitle": "Elige tu deporte",
+    "sportText": "Toca un deporte en la pantalla de inicio para abrir su marcador.",
+    "scoreTitle": "Toca para anotar",
+    "scoreText": "Toca el marcador de un equipo para sumar un punto. La goma lo quita.",
+    "customTitle": "Personalízalo",
+    "customText": "En el menú ☰: colores de los equipos, tema (oscuro, claro, pleno sol) y nombres de los equipos.",
+    "readyTitle": "Todo listo",
+    "readyText": "Tu partido se guarda automáticamente. ¡Buen partido!",
+    "replay": "Ver el tutorial de nuevo"
   }
 }

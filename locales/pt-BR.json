@@ -153,5 +153,21 @@
     "purple": "Roxo",
     "pink": "Rosa",
     "cyan": "Ciano"
+  },
+  "onboarding": {
+    "skip": "Pular",
+    "next": "Próximo",
+    "start": "Vamos lá!",
+    "welcomeTitle": "Bem-vindo ao Scoreboard",
+    "welcomeText": "O placar de 8 esportes, no seu bolso.",
+    "sportTitle": "Escolha seu esporte",
+    "sportText": "Toque em um esporte na tela inicial para abrir o placar.",
+    "scoreTitle": "Toque para marcar",
+    "scoreText": "Toque no placar de um time para somar um ponto. A borracha tira um.",
+    "customTitle": "Personalize",
+    "customText": "No menu ☰: cores dos times, tema (escuro, claro, sol forte) e nomes dos times.",
+    "readyTitle": "Tudo pronto",
+    "readyText": "Sua partida é salva automaticamente. Bom jogo!",
+    "replay": "Ver o tutorial de novo"
   }
 }

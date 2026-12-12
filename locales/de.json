@@ -153,5 +153,21 @@
     "purple": "Lila",
     "pink": "Rosa",
     "cyan": "Cyan"
+  },
+  "onboarding": {
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "start": "Los geht's!",
+    "welcomeTitle": "Willkommen bei Scoreboard",
+    "welcomeText": "Die Anzeigetafel für 8 Sportarten, in deiner Tasche.",
+    "sportTitle": "Wähle deine Sportart",
+    "sportText": "Tippe auf dem Startbildschirm auf eine Sportart, um ihre Anzeigetafel zu öffnen.",
+    "scoreTitle": "Tippen zum Punkten",
+    "scoreText": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Der Radierer nimmt ihn zurück.",
+    "customTitle": "Mach sie zu deiner",
+    "customText": "Im Menü ☰: Teamfarben, Design (dunkel, hell, Sonne) und Teamnamen.",
+    "readyTitle": "Alles bereit",
+    "readyText": "Dein Spiel wird automatisch gespeichert. Viel Spaß!",
+    "replay": "Tutorial erneut ansehen"
   }
 }

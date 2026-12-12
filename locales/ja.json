@@ -153,5 +153,21 @@
     "purple": "紫",
     "pink": "ピンク",
     "cyan": "シアン"
+  },
+  "onboarding": {
+    "skip": "スキップ",
+    "next": "次へ",
+    "start": "はじめよう！",
+    "welcomeTitle": "Scoreboardへようこそ",
+    "welcomeText": "8つのスポーツのスコアボードをポケットに。",
+    "sportTitle": "スポーツを選ぶ",
+    "sportText": "ホーム画面でスポーツをタップするとスコアボードが開きます。",
+    "scoreTitle": "タップで得点",
+    "scoreText": "チームのスコアをタップすると1点追加。消しゴムで1点戻せます。",
+    "customTitle": "カスタマイズ",
+    "customText": "☰メニューで：チームカラー、テーマ（ダーク・ライト・屋外）、チーム名。",
+    "readyTitle": "準備完了",
+    "readyText": "試合は自動で保存されます。いい試合を！",
+    "replay": "チュートリアルをもう一度見る"
   }
 }

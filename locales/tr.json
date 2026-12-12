@@ -153,5 +153,21 @@
     "purple": "Mor",
     "pink": "Pembe",
     "cyan": "Camgöbeği"
+  },
+  "onboarding": {
+    "skip": "Geç",
+    "next": "İleri",
+    "start": "Hadi başlayalım!",
+    "welcomeTitle": "Scoreboard'a hoş geldin",
+    "welcomeText": "8 sporun skor tabelası cebinde.",
+    "sportTitle": "Sporunu seç",
+    "sportText": "Skor tabelasını açmak için ana ekranda bir spora dokun.",
+    "scoreTitle": "Sayı için dokun",
+    "scoreText": "Bir sayı eklemek için takımın skoruna dokun. Silgi bir sayı geri alır.",
+    "customTitle": "Kişiselleştir",
+    "customText": "☰ menüsünde: takım renkleri, tema (koyu, açık, güneş) ve takım adları.",
+    "readyTitle": "Hazırsın",
+    "readyText": "Maçın otomatik olarak kaydedilir. İyi maçlar!",
+    "replay": "Eğitimi tekrar izle"
   }
 }
