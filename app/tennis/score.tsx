@@ -28,6 +28,7 @@ import {
   type TennisState,
 } from "@/utils/scoring/tennis";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 type TennisSave = {
   scoreA: TennisScore; scoreB: TennisScore;
@@ -40,6 +41,8 @@ type TennisSave = {
 };
 
 export default function TennisScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const [scoreA, setScoreA] = useState<TennisScore>(0);
@@ -168,7 +171,7 @@ export default function TennisScore() {
           <Text style={[styles.inputTitle, { flex: 1 }]}>{t("settings.enableTieBreak")}</Text>
           <TouchableOpacity
             onPress={() => setTieBreakEnabled(!tieBreakEnabled)}
-            style={{ width: 20, height: 20, borderWidth: 1, borderColor: "#fff", backgroundColor: tieBreakEnabled ? "green" : "#fff" }}
+            style={{ width: 20, height: 20, borderWidth: 1, borderColor: c.text, backgroundColor: tieBreakEnabled ? "green" : c.input }}
           />
         </View>
       </SettingsModal>
@@ -189,7 +192,7 @@ export default function TennisScore() {
       </Modal>
 
       <ScoreHeader
-        icon={<MaterialIcons name="sports-tennis" size={26} color="white" />}
+        icon={<MaterialIcons name="sports-tennis" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -207,7 +210,7 @@ export default function TennisScore() {
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("A")}>
-              <MaterialCommunityIcons name="eraser" size={22} color="#aaa" />
+              <MaterialCommunityIcons name="eraser" size={22} color={c.muted} />
             </TouchableOpacity>
           }
         />
@@ -225,7 +228,7 @@ export default function TennisScore() {
           meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesB })}</Text>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("B")}>
-              <MaterialCommunityIcons name="eraser" size={22} color="#aaa" />
+              <MaterialCommunityIcons name="eraser" size={22} color={c.muted} />
             </TouchableOpacity>
           }
         />
@@ -236,7 +239,8 @@ export default function TennisScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: { paddingHorizontal: 10, paddingBottom: 6, justifyContent: "space-between" },
   scoresWrapper: {
     flexDirection: "row",
@@ -245,32 +249,32 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scoresWrapperLandscape: { alignItems: "stretch", gap: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: "#fff", marginBottom: 10 },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.text, marginBottom: 10 },
   teamNameLandscape: { marginBottom: 0 },
   scoreContainer: { justifyContent: "center", alignItems: "center", marginVertical: 20 },
-  score: { color: "#fff", fontWeight: "bold" },
-  sets: { fontSize: 20, color: "#fff", marginTop: 10 },
+  score: { color: c.text, fontWeight: "bold" },
+  sets: { fontSize: 20, color: c.text, marginTop: 10 },
   setsLandscape: { marginTop: 0 },
   eraseBtn: {
     marginTop: 12,
     padding: 8,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: c.subtle,
     borderRadius: 16,
     minWidth: 44,
     minHeight: 44,
     alignItems: "center",
     justifyContent: "center",
   },
-  inputTitle: { fontSize: 18, color: "#fff", marginBottom: 2, marginTop: 2, textAlign: "center" },
-  input: { color: "#fff", backgroundColor: "#333", padding: 10, borderRadius: 6, marginBottom: 10 },
+  inputTitle: { fontSize: 18, color: c.text, marginBottom: 2, marginTop: 2, textAlign: "center" },
+  input: { color: c.text, backgroundColor: c.input, padding: 10, borderRadius: 6, marginBottom: 10 },
   historyBox: { paddingBottom: 10, paddingHorizontal: 20 },
   historyBoxLandscape: { alignSelf: "center", paddingBottom: 0, paddingHorizontal: 0 },
-  historyRow: { color: "#fff", fontSize: 16, marginVertical: 2, fontFamily: "monospace" },
-  winOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.7)", justifyContent: "center", alignItems: "center" },
-  winBox: { backgroundColor: "#222", padding: 30, borderRadius: 16, width: "80%", alignItems: "center" },
-  winTitle: { fontSize: 26, color: "#fff", fontWeight: "bold", marginBottom: 10, textAlign: "center" },
+  historyRow: { color: c.text, fontSize: 16, marginVertical: 2, fontFamily: "monospace" },
+  winOverlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "center", alignItems: "center" },
+  winBox: { backgroundColor: c.surface, padding: 30, borderRadius: 16, width: "80%", alignItems: "center" },
+  winTitle: { fontSize: 26, color: c.text, fontWeight: "bold", marginBottom: 10, textAlign: "center" },
   winName: { fontSize: 22, color: "#4caf50", fontWeight: "bold", marginBottom: 24, textAlign: "center" },
   newGameBtn: { backgroundColor: "#4caf50", paddingVertical: 12, paddingHorizontal: 30, borderRadius: 10, marginBottom: 12, width: "100%", alignItems: "center" },
-  newGameText: { color: "#fff", fontSize: 18, fontWeight: "bold" },
-  closeText: { color: "#aaa", fontSize: 16, textDecorationLine: "underline" },
+  newGameText: { color: c.onAccent, fontSize: 18, fontWeight: "bold" },
+  closeText: { color: c.muted, fontSize: 16, textDecorationLine: "underline" },
 });

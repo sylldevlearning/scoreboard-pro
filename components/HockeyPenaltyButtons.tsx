@@ -8,6 +8,7 @@ import {
   StyleSheet,
 } from "react-native";
 import { t, type TranslationKey } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 export type HockeyPenaltyType = {
   type: string;
@@ -32,6 +33,7 @@ type Props = {
 };
 
 function HockeyPenaltyButtons({ team, teamName, onAddPenalty }: Props) {
+  const styles = useThemedStyles(makeStyles);
   const [visible, setVisible] = useState(false);
   const [pendingMatch, setPendingMatch] = useState(false);
 
@@ -108,7 +110,8 @@ function HockeyPenaltyButtons({ team, teamName, onAddPenalty }: Props) {
 
 export default memo(HockeyPenaltyButtons);
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   trigger: {
     backgroundColor: "#1a3a7a",
     paddingHorizontal: 10,
@@ -118,22 +121,22 @@ const styles = StyleSheet.create({
     minWidth: 44,
     alignItems: "center",
   },
-  triggerText: { color: "#fff", fontSize: 13, fontWeight: "bold" },
+  triggerText: { color: c.onAccent, fontSize: 13, fontWeight: "bold" },
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.65)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   box: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     padding: 20,
     borderRadius: 14,
     width: "80%",
     maxWidth: 320,
   },
   title: {
-    color: "#fff",
+    color: c.text,
     fontSize: 17,
     fontWeight: "bold",
     textAlign: "center",
@@ -144,16 +147,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#333",
+    backgroundColor: c.input,
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
     minHeight: 44,
   },
   penaltyDuration: { fontSize: 16, fontWeight: "bold", minWidth: 48 },
-  penaltyLabel: { color: "#fff", fontSize: 14, flex: 1 },
+  penaltyLabel: { color: c.text, fontSize: 14, flex: 1 },
   confirmMsg: {
-    color: "#fff",
+    color: c.text,
     fontSize: 15,
     textAlign: "center",
     marginBottom: 16,
@@ -168,17 +171,17 @@ const styles = StyleSheet.create({
     minHeight: 44,
     justifyContent: "center",
   },
-  btnConfirmText: { color: "#fff", fontWeight: "bold" },
+  btnConfirmText: { color: c.onAccent, fontWeight: "bold" },
   btnCancel: {
     flex: 1,
-    backgroundColor: "#555",
+    backgroundColor: c.control,
     padding: 12,
     borderRadius: 8,
     alignItems: "center",
     minHeight: 44,
     justifyContent: "center",
   },
-  btnCancelText: { color: "#fff" },
+  btnCancelText: { color: c.text },
   closeTouchable: { alignItems: "center", paddingVertical: 6 },
-  closeText: { color: "#aaa", fontSize: 13, textDecorationLine: "underline" },
+  closeText: { color: c.muted, fontSize: 13, textDecorationLine: "underline" },
 });

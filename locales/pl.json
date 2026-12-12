@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 Tablica wyników",
-    "privacySettings": "⚙️ Ustawienia prywatności"
+    "privacySettings": "⚙️ Ustawienia prywatności",
+    "appSettings": "Ustawienia aplikacji"
   },
   "resume": {
     "title": "Zapisana gra",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "Zmień orientację"
+  },
+  "theme": {
+    "title": "Motyw",
+    "auto": "Auto",
+    "dark": "Ciemny",
+    "light": "Jasny",
+    "outdoor": "Słońce"
   }
 }

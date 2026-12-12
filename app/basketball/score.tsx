@@ -22,6 +22,7 @@ import GameClock from "@/components/GameClock";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
@@ -33,6 +34,8 @@ type BasketballSave = {
 const TIMEOUT_MINUTES = 0.5;
 
 export default function BasketScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
@@ -178,7 +181,7 @@ export default function BasketScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="basketball-hoop-outline" size={26} color="white" />}
+        icon={<MaterialCommunityIcons name="basketball-hoop-outline" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -202,7 +205,7 @@ export default function BasketScore() {
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={28} color="white" />
+                <MaterialCommunityIcons name="eraser" size={28} color={c.text} />
               </TouchableOpacity>
             }
             score={
@@ -226,13 +229,14 @@ export default function BasketScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   timeoutBanner: {
     backgroundColor: "rgba(255,200,0,0.15)",
     paddingVertical: 4,
     alignItems: "center",
   },
-  timeoutText: { color: "#fff", fontSize: 18, fontWeight: "bold" },
+  timeoutText: { color: c.text, fontSize: 18, fontWeight: "bold" },
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -242,14 +246,14 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   teamsRowLandscape: { alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: "#fff", marginBottom: 10 },
-  score: { color: "#fff", fontWeight: "bold" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.text, marginBottom: 10 },
+  score: { color: c.text, fontWeight: "bold" },
   row: { flexDirection: "row", gap: 10 },
   grid: { flexWrap: "wrap", justifyContent: "center", maxWidth: 160 },
-  btn: { fontSize: 18, color: "#fff", backgroundColor: "#444", paddingVertical: 13, paddingHorizontal: 10, borderRadius: 8 },
+  btn: { fontSize: 18, color: c.text, backgroundColor: c.control, paddingVertical: 13, paddingHorizontal: 10, borderRadius: 8 },
   disabled: { opacity: 0.4 },
-  inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },
-  input: { backgroundColor: "#333", color: "#fff", padding: 10, borderRadius: 6, marginBottom: 10 },
-  switchBtn: { padding: 10, backgroundColor: "#555", borderRadius: 6, marginBottom: 10 },
-  switchText: { color: "#fff", textAlign: "center" },
+  inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
+  input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
+  switchBtn: { padding: 10, backgroundColor: c.control, borderRadius: 6, marginBottom: 10 },
+  switchText: { color: c.text, textAlign: "center" },
 });

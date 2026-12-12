@@ -37,6 +37,7 @@ import {
   playersOnIce as countPlayersOnIce,
   type Period,
 } from "@/utils/scoring/hockey";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 type HockeySave = {
   scoreA: number;
@@ -50,6 +51,8 @@ type HockeySave = {
 };
 
 export default function HockeyScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const [scoreA, setScoreA] = useState(0);
@@ -240,7 +243,7 @@ export default function HockeyScore() {
       </SettingsModal>
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="hockey-sticks" size={26} color="white" />}
+        icon={<MaterialCommunityIcons name="hockey-sticks" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -263,7 +266,7 @@ export default function HockeyScore() {
           }
           scoreAside={
             <TouchableOpacity onPress={() => handleScore("A", -1)}>
-              <MaterialCommunityIcons name="eraser" size={32} color="white" />
+              <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
             </TouchableOpacity>
           }
           score={
@@ -289,7 +292,7 @@ export default function HockeyScore() {
           }
           scoreAside={
             <TouchableOpacity onPress={() => handleScore("B", -1)}>
-              <MaterialCommunityIcons name="eraser" size={32} color="white" />
+              <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
             </TouchableOpacity>
           }
           score={
@@ -304,7 +307,8 @@ export default function HockeyScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: { paddingHorizontal: 10, paddingBottom: 6 },
   teamsRow: {
     flex: 1,
@@ -313,11 +317,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   teamsRowLandscape: { alignItems: "stretch", gap: 16, paddingBottom: 8 },
-  teamName: { fontSize: 22, fontWeight: "bold", color: "#fff" },
-  playersOnIce: { fontSize: 13, color: "#aaa" },
-  score: { color: "#fff", fontWeight: "bold" },
+  teamName: { fontSize: 22, fontWeight: "bold", color: c.text },
+  playersOnIce: { fontSize: 13, color: c.muted },
+  score: { color: c.text, fontWeight: "bold" },
   periodLabel: {
-    color: "#aaa",
+    color: c.muted,
     fontSize: 14,
     fontWeight: "600",
     letterSpacing: 1,
@@ -335,16 +339,16 @@ const styles = StyleSheet.create({
   },
   timerBtnPause: { backgroundColor: "#7a5a1a" },
   timerBtnNext: { backgroundColor: "#1a3a7a" },
-  timerBtnText: { color: "#fff", fontSize: 13, fontWeight: "bold" },
+  timerBtnText: { color: c.onAccent, fontSize: 13, fontWeight: "bold" },
   inputTitle: {
     fontSize: 12,
-    color: "#fff",
+    color: c.text,
     marginBottom: 2,
     textAlign: "center",
   },
   input: {
-    backgroundColor: "#333",
-    color: "#fff",
+    backgroundColor: c.input,
+    color: c.text,
     padding: 10,
     borderRadius: 6,
     marginBottom: 10,

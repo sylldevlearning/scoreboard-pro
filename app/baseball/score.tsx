@@ -20,10 +20,13 @@ import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
 export default function BaseballScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const [innings, setInnings] = useState(6);
@@ -121,7 +124,7 @@ export default function BaseballScore() {
       </SettingsModal>
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="baseball-bat" size={26} color="white" />}
+        icon={<MaterialCommunityIcons name="baseball-bat" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -162,7 +165,8 @@ export default function BaseballScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   table: { flexGrow: 0, marginTop: 16 },
   row: {
     flexDirection: "row",
@@ -170,7 +174,7 @@ const styles = StyleSheet.create({
   },
   cell: {
     width: 60,
-    color: "#fff",
+    color: c.text,
     textAlign: "center",
     padding: 8,
     fontWeight: "bold",
@@ -183,7 +187,7 @@ const styles = StyleSheet.create({
   },
   score: {
     fontSize: 28,
-    color: "#fff",
+    color: c.text,
   },
   control: {
     color: "#9aad61",
@@ -192,13 +196,13 @@ const styles = StyleSheet.create({
   },
   inputTitle: {
     fontSize: 12,
-    color: "#fff",
+    color: c.text,
     marginBottom: 2,
     textAlign: "center",
   },
   input: {
-    backgroundColor: "#333",
-    color: "#fff",
+    backgroundColor: c.input,
+    color: c.text,
     padding: 10,
     borderRadius: 6,
     marginBottom: 10,

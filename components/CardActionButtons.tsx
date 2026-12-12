@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import type { CardTypeConfig } from "@/hooks/useCardManager";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   team: "A" | "B";
@@ -23,6 +24,7 @@ function CardActionButtons({
   cardTypes,
   onAddCard,
 }: Props) {
+  const styles = useThemedStyles(makeStyles);
   const [visible, setVisible] = useState(false);
   const [pendingRed, setPendingRed] = useState(false);
 
@@ -97,9 +99,10 @@ function CardActionButtons({
 
 export default memo(CardActionButtons);
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   trigger: {
-    backgroundColor: "#333",
+    backgroundColor: c.input,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
@@ -108,19 +111,19 @@ const styles = StyleSheet.create({
   triggerText: { fontSize: 13 },
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.65)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   box: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     padding: 20,
     borderRadius: 14,
     width: "80%",
     maxWidth: 320,
   },
   title: {
-    color: "#fff",
+    color: c.text,
     fontSize: 17,
     fontWeight: "bold",
     textAlign: "center",
@@ -131,15 +134,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#333",
+    backgroundColor: c.input,
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
   },
   cardEmoji: { fontSize: 22 },
-  cardLabel: { color: "#fff", fontSize: 14 },
+  cardLabel: { color: c.text, fontSize: 14 },
   confirmMsg: {
-    color: "#fff",
+    color: c.text,
     fontSize: 15,
     textAlign: "center",
     marginBottom: 16,
@@ -152,15 +155,15 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
   },
-  btnConfirmText: { color: "#fff", fontWeight: "bold" },
+  btnConfirmText: { color: c.onAccent, fontWeight: "bold" },
   btnCancel: {
     flex: 1,
-    backgroundColor: "#555",
+    backgroundColor: c.control,
     padding: 12,
     borderRadius: 8,
     alignItems: "center",
   },
-  btnCancelText: { color: "#fff" },
+  btnCancelText: { color: c.text },
   closeTouchable: { alignItems: "center" },
-  closeText: { color: "#aaa", fontSize: 13, textDecorationLine: "underline" },
+  closeText: { color: c.muted, fontSize: 13, textDecorationLine: "underline" },
 });

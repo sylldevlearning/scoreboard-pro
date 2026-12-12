@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   visible: boolean;
@@ -9,6 +10,7 @@ type Props = {
 };
 
 function ResumeModal({ visible, onResume, onDiscard }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
@@ -31,28 +33,29 @@ function ResumeModal({ visible, onResume, onDiscard }: Props) {
 
 export default memo(ResumeModal);
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.7)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   box: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     borderRadius: 14,
     padding: 24,
     width: "75%",
     alignItems: "center",
   },
   title: {
-    color: "#fff",
+    color: c.text,
     fontSize: 20,
     fontWeight: "bold",
     marginBottom: 8,
   },
   subtitle: {
-    color: "#ccc",
+    color: c.muted,
     fontSize: 15,
     marginBottom: 20,
     textAlign: "center",
@@ -68,13 +71,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   btnNo: {
-    backgroundColor: "#555",
+    backgroundColor: c.control,
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 8,
   },
   btnText: {
-    color: "#fff",
+    color: c.text,
     fontSize: 16,
     fontWeight: "600",
   },

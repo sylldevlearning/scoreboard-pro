@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import type { Card, CardTypeConfig } from "@/hooks/useCardManager";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   team: "A" | "B";
@@ -15,6 +16,7 @@ function fmt(seconds: number) {
 }
 
 function CardTracker({ team, cards, cardTypes }: Props) {
+  const styles = useThemedStyles(makeStyles);
   const teamCards = cards.filter((c) => c.team === team);
   const activePenalties = teamCards.filter(
     (c) => !c.expired && c.remainingSeconds !== undefined
@@ -59,10 +61,11 @@ function CardTracker({ team, cards, cardTypes }: Props) {
 
 export default memo(CardTracker);
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: { alignItems: "center", gap: 2, marginVertical: 2 },
   badgeRow: { flexDirection: "row", gap: 4 },
   badge: { fontSize: 15 },
-  timer: { fontSize: 15, color: "#fff", fontWeight: "bold" },
+  timer: { fontSize: 15, color: c.text, fontWeight: "bold" },
   timerUrgent: { color: "#ff4444" },
 });

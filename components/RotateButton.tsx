@@ -3,9 +3,12 @@ import { TouchableOpacity, StyleSheet } from "react-native";
 import * as ScreenOrientation from "expo-screen-orientation";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 /** Toggles the score screen between portrait and landscape. Sits next to the ☰ menu. */
 export default function RotateButton({ size = 26 }: { size?: number }) {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   const toggleOrientation = useCallback(async () => {
     const current = await ScreenOrientation.getOrientationLockAsync();
     const isLandscape =
@@ -26,11 +29,12 @@ export default function RotateButton({ size = 26 }: { size?: number }) {
       onPress={toggleOrientation}
       accessibilityLabel={t("orientation.rotate")}
     >
-      <MaterialCommunityIcons name="phone-rotate-portrait" size={size} color="#aaa" />
+      <MaterialCommunityIcons name="phone-rotate-portrait" size={size} color={c.muted} />
     </TouchableOpacity>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   btn: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
 });

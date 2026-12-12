@@ -28,6 +28,7 @@ import ScoreHeader from "@/components/ScoreHeader";
 import TeamPanel from "@/components/TeamPanel";
 import { getSetTarget, isMatchWon, isSetWon } from "@/utils/scoring/volleyball";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 const volleyballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.volleyWarning"), emoji: "🟨", color: "#f1c40f" },
@@ -49,6 +50,8 @@ type VolleyballSave = {
 const TIMEOUT_MINUTES = 0.5;
 
 export default function VolleyballScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const VOLLEYBALL_CARDS = useMemo(volleyballCards, []);
@@ -221,17 +224,17 @@ export default function VolleyballScore() {
           style={styles.input}
         />
         <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 10 }}>
-          <Text style={{ color: "#fff", marginRight: 10 }}>{t("settings.autoTieBreak")}</Text>
+          <Text style={{ color: c.text, marginRight: 10 }}>{t("settings.autoTieBreak")}</Text>
           <TouchableOpacity
             style={{
-              backgroundColor: tieBreakEnabled ? "#4caf50" : "#ccc",
+              backgroundColor: tieBreakEnabled ? "#4caf50" : c.control,
               paddingHorizontal: 10,
               paddingVertical: 5,
               borderRadius: 5,
             }}
             onPress={() => setTieBreakEnabled(!tieBreakEnabled)}
           >
-            <Text style={{ color: "#000" }}>{tieBreakEnabled ? t("common.yes") : t("common.no")}</Text>
+            <Text style={{ color: tieBreakEnabled ? c.onAccent : c.text }}>{tieBreakEnabled ? t("common.yes") : t("common.no")}</Text>
           </TouchableOpacity>
         </View>
       </SettingsModal>
@@ -259,7 +262,7 @@ export default function VolleyballScore() {
       </Modal>
 
       <ScoreHeader
-        icon={<FontAwesome5 name="volleyball-ball" size={24} color="white" />}
+        icon={<FontAwesome5 name="volleyball-ball" size={24} color={c.text} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -285,7 +288,7 @@ export default function VolleyballScore() {
             info={<CardTracker team={team} cards={cards} cardTypes={VOLLEYBALL_CARDS} />}
             scoreAside={
               <TouchableOpacity onPress={() => handleScoreChange(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={32} color="white" />
+                <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
               </TouchableOpacity>
             }
             score={
@@ -321,13 +324,14 @@ export default function VolleyballScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   timeoutBanner: {
     backgroundColor: "rgba(255,200,0,0.15)",
     paddingVertical: 4,
     alignItems: "center",
   },
-  timeoutText: { color: "#fff", fontSize: 18, fontWeight: "bold" },
+  timeoutText: { color: c.text, fontSize: 18, fontWeight: "bold" },
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -337,28 +341,28 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   teamsRowLandscape: { alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: "#fff" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
   scoreContainer: { flexGrow: 1, justifyContent: "center" },
-  score: { color: "#fff", fontWeight: "bold" },
-  undo: { fontSize: 28, color: "#fff" },
+  score: { color: c.text, fontWeight: "bold" },
+  undo: { fontSize: 28, color: c.text },
   disabled: { opacity: 0.4 },
-  sets: { fontSize: 20, color: "#fff", marginBottom: 10 },
+  sets: { fontSize: 20, color: c.text, marginBottom: 10 },
   setsLandscape: { marginBottom: 0 },
-  inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },
-  input: { backgroundColor: "#333", color: "#fff", padding: 10, borderRadius: 6, marginBottom: 10 },
+  inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
+  input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   resultBox: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     padding: 20,
     borderRadius: 12,
     alignItems: "center",
   },
-  resultText: { color: "#fff", fontSize: 24, marginBottom: 10 },
-  setsRecap: { color: "#ccc", fontSize: 20, textAlign: "center", marginBottom: 10 },
-  closeBtnText: { fontSize: 24, color: "#fff" },
+  resultText: { color: c.text, fontSize: 24, marginBottom: 10 },
+  setsRecap: { color: c.muted, fontSize: 20, textAlign: "center", marginBottom: 10 },
+  closeBtnText: { fontSize: 24, color: c.text },
 });

@@ -26,6 +26,7 @@ import GameClock from "@/components/GameClock";
 import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 const rugbyCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
@@ -39,6 +40,8 @@ type RugbySave = {
 };
 
 export default function RugbyScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const RUGBY_CARDS = useMemo(rugbyCards, []);
@@ -151,7 +154,7 @@ export default function RugbyScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="rugby" size={26} color="white" />}
+        icon={<MaterialCommunityIcons name="rugby" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -174,7 +177,7 @@ export default function RugbyScore() {
             }
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={28} color="white" />
+                <MaterialCommunityIcons name="eraser" size={28} color={c.text} />
               </TouchableOpacity>
             }
             score={<Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>}
@@ -196,7 +199,8 @@ export default function RugbyScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -206,14 +210,14 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   teamsRowLandscape: { alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: "#fff" },
-  score: { color: "#fff", fontWeight: "bold" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
+  score: { color: c.text, fontWeight: "bold" },
   row: { flexDirection: "row", gap: 20 },
   grid: { flexWrap: "wrap", justifyContent: "center", gap: 10, maxWidth: 140 },
-  btn: { fontSize: 20, color: "#fff", backgroundColor: "#444", paddingVertical: 12, paddingHorizontal: 10, borderRadius: 8 },
-  playerCount: { fontSize: 13, color: "#aaa", fontWeight: "600" },
-  inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },
-  input: { backgroundColor: "#333", color: "#fff", padding: 10, borderRadius: 6, marginBottom: 10 },
-  switchBtn: { padding: 10, backgroundColor: "#555", borderRadius: 6, marginBottom: 10 },
-  switchText: { color: "#fff", textAlign: "center" },
+  btn: { fontSize: 20, color: c.text, backgroundColor: c.control, paddingVertical: 12, paddingHorizontal: 10, borderRadius: 8 },
+  playerCount: { fontSize: 13, color: c.muted, fontWeight: "600" },
+  inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
+  input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
+  switchBtn: { padding: 10, backgroundColor: c.control, borderRadius: 6, marginBottom: 10 },
+  switchText: { color: c.text, textAlign: "center" },
 });

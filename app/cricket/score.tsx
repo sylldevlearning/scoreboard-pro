@@ -22,6 +22,7 @@ import TeamPanel from "@/components/TeamPanel";
 import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTeam } from "@/utils/scoring/cricket";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 type CricketSave = {
   teamA: string; teamB: string;
@@ -31,6 +32,8 @@ type CricketSave = {
 };
 
 export default function CricketScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const [teamA, setTeamA] = useState(() => t("common.teamA"));
@@ -163,7 +166,7 @@ export default function CricketScore() {
       />
 
       <ScoreHeader
-        icon={<MaterialCommunityIcons name="cricket" size={26} color="white" />}
+        icon={<MaterialCommunityIcons name="cricket" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
       />
 
@@ -241,21 +244,21 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleRun("A", 4)}><Text style={styles.btn}>+4</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleRun("A", 6)}><Text style={styles.btn}>+6</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleWicket("A")}>
-                  <MaterialCommunityIcons name="cricket" size={28} color="#fff" />
+                  <MaterialCommunityIcons name="cricket" size={28} color={c.text} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleOver("A")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("A")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
@@ -288,21 +291,21 @@ export default function CricketScore() {
                 <TouchableOpacity onPress={() => handleRun("B", 4)}><Text style={styles.btn}>+4</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleRun("B", 6)}><Text style={styles.btn}>+6</Text></TouchableOpacity>
                 <TouchableOpacity onPress={() => handleWicket("B")}>
-                  <MaterialCommunityIcons name="cricket" size={28} color="#fff" />
+                  <MaterialCommunityIcons name="cricket" size={28} color={c.text} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleOver("B")}><Text style={styles.btn}>{t("cricket.over")}</Text></TouchableOpacity>
               </View>
               <View style={[styles.corrections, isLandscape && styles.controlsLandscape]}>
                 <TouchableOpacity onPress={() => handleCorrectionRun("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixRun")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionWicket("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixWicket")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleCorrectionOver("B")} style={styles.corrBtn}>
-                  <MaterialCommunityIcons name="eraser" size={18} color="#aaa" />
+                  <MaterialCommunityIcons name="eraser" size={18} color={c.muted} />
                   <Text style={styles.corrLabel}>{t("cricket.fixOver")}</Text>
                 </TouchableOpacity>
               </View>
@@ -316,7 +319,8 @@ export default function CricketScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: {
     alignItems: "center",
     justifyContent: "space-around",
@@ -327,9 +331,9 @@ const styles = StyleSheet.create({
   teamsColumn: { flex: 1, alignSelf: "stretch", justifyContent: "space-around" },
   teamsRowLandscape: { flex: 1, alignSelf: "stretch", flexDirection: "row", gap: 16, paddingBottom: 8 },
   centerCol: { justifyContent: "center", alignItems: "center", gap: 16, maxWidth: "28%" },
-  teamName: { color: "#fff", fontSize: 24, fontWeight: "bold" },
-  score: { color: "#fff", fontSize: 28 },
-  oversLabel: { color: "#ccc", fontSize: 16 },
+  teamName: { color: c.text, fontSize: 24, fontWeight: "bold" },
+  score: { color: c.text, fontSize: 28 },
+  oversLabel: { color: c.muted, fontSize: 16 },
   controls: {
     flexDirection: "row",
     gap: 10,
@@ -339,14 +343,14 @@ const styles = StyleSheet.create({
   },
   controlsLandscape: { marginTop: 0, maxWidth: "100%" },
   btn: {
-    color: "#fff",
-    backgroundColor: "#444",
+    color: c.text,
+    backgroundColor: c.control,
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 6,
     fontSize: 16,
   },
-  info: { color: "#ccc", fontSize: 18, marginBottom: 10 },
+  info: { color: c.muted, fontSize: 18, marginBottom: 10 },
   infoLandscape: { marginBottom: 0, textAlign: "center" },
   corrections: {
     flexDirection: "row",
@@ -357,16 +361,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: c.subtle,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 12,
   },
-  corrLabel: { color: "#aaa", fontSize: 12, fontWeight: "600" },
-  inputTitle: { fontSize: 12, color: "#fff", marginBottom: 6, textAlign: "center" },
+  corrLabel: { color: c.muted, fontSize: 12, fontWeight: "600" },
+  inputTitle: { fontSize: 12, color: c.text, marginBottom: 6, textAlign: "center" },
   input: {
-    backgroundColor: "#333",
-    color: "#fff",
+    backgroundColor: c.input,
+    color: c.text,
     padding: 10,
     borderRadius: 6,
     marginBottom: 10,
@@ -376,26 +380,26 @@ const styles = StyleSheet.create({
   selectorBtn: {
     flex: 1,
     padding: 10,
-    backgroundColor: "#444",
+    backgroundColor: c.control,
     borderRadius: 6,
     alignItems: "center",
   },
   selectorActive: { backgroundColor: "#1a7a3a", borderWidth: 1, borderColor: "#4caf50" },
-  selectorText: { color: "#fff", fontSize: 14 },
+  selectorText: { color: c.text, fontSize: 14 },
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.6)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   modalBox: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     padding: 24,
     borderRadius: 16,
     width: "80%",
     alignItems: "center",
   },
-  modalTitle: { fontSize: 22, color: "#fff", marginBottom: 20, textAlign: "center" },
+  modalTitle: { fontSize: 22, color: c.text, marginBottom: 20, textAlign: "center" },
   newGameBtn: {
     backgroundColor: "#4caf50",
     paddingVertical: 12,
@@ -405,6 +409,6 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
   },
-  newGameText: { color: "#fff", fontSize: 18, fontWeight: "bold" },
-  closeText: { color: "#aaa", fontSize: 16, textDecorationLine: "underline" },
+  newGameText: { color: c.onAccent, fontSize: 18, fontWeight: "bold" },
+  closeText: { color: c.muted, fontSize: 16, textDecorationLine: "underline" },
 });

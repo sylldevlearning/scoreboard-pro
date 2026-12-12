@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ImmersiveMode from "@/components/ImmersiveMode";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   children: ReactNode;
@@ -15,6 +16,7 @@ type Props = {
  * paddings the screens used to have.
  */
 export default function ScoreScreen({ children, style }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <SafeAreaView style={[styles.root, style]} edges={["top", "bottom", "left", "right"]}>
       <ImmersiveMode />
@@ -23,6 +25,7 @@ export default function ScoreScreen({ children, style }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#000" },
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
+  root: { flex: 1, backgroundColor: c.background },
 });

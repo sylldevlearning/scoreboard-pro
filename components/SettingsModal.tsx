@@ -1,7 +1,9 @@
 import { memo } from "react";
-import { Modal, Pressable, View, Text, StyleSheet } from "react-native";
+import { Modal, Pressable, View, Text, ScrollView, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import ThemeSelector from "@/components/ThemeSelector";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   visible: boolean;
@@ -11,15 +13,21 @@ type Props = {
 };
 
 function SettingsModal({ visible, onClose, onReset, children }: Props) {
+  const styles = useThemedStyles(makeStyles);
   const router = useRouter();
 
   return (
     <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
       <Pressable style={styles.overlay} onPress={onClose}>
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
-          <Text style={styles.title}>{t("common.settings")}</Text>
+          {/* Scrolls when the settings don't fit (landscape on a small phone). */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            <Text style={styles.title}>{t("common.settings")}</Text>
 
-          {children}
+            {children}
+
+            <ThemeSelector />
+          </ScrollView>
 
           <View style={styles.buttons}>
             <Pressable style={styles.btn} onPress={() => router.push("/" as any)} accessibilityRole="button" accessibilityLabel={t("common.home")}>
@@ -40,22 +48,27 @@ function SettingsModal({ visible, onClose, onReset, children }: Props) {
 
 export default memo(SettingsModal);
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.6)",
+    backgroundColor: c.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   box: {
-    backgroundColor: "#222",
+    backgroundColor: c.surface,
     padding: 20,
     borderRadius: 12,
     width: "80%",
+    maxWidth: 560,
+    maxHeight: "92%",
   },
+  scroll: { flexGrow: 0 },
+  scrollContent: { flexGrow: 0 },
   title: {
     fontSize: 22,
-    color: "#fff",
+    color: c.text,
     marginBottom: 12,
     textAlign: "center",
   },
@@ -66,12 +79,12 @@ const styles = StyleSheet.create({
   },
   btn: {
     fontSize: 20,
-    backgroundColor: "#444",
+    backgroundColor: c.control,
     padding: 10,
     borderRadius: 8,
   },
   btnText: {
     fontSize: 20,
-    color: "#fff",
+    color: c.text,
   },
 });

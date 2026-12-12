@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { Slot, usePathname } from "expo-router";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { View, StyleSheet, Platform, useWindowDimensions } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { ContentSizeContext } from "@/hooks/useScoreLayout";
+import { AppSettingsProvider } from "@/contexts/AppSettings";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 // react-native-google-mobile-ads requires a compiled native binary.
 // In Expo Go / web the TurboModule doesn't exist → load dynamically so the app
@@ -53,6 +56,16 @@ const bannerUnitId =
     : REAL_BANNER_UNIT_ID;
 
 export default function RootLayout() {
+  return (
+    <AppSettingsProvider>
+      <RootContent />
+    </AppSettingsProvider>
+  );
+}
+
+function RootContent() {
+  const styles = useThemedStyles(makeStyles);
+  const theme = useTheme();
   const pathname = usePathname();
   const [canShowAds, setCanShowAds] = useState(false);
   const [contentSize, setContentSize] = useState<{ width: number; height: number } | null>(null);
@@ -94,6 +107,8 @@ export default function RootLayout() {
 
   return (
     <View style={styles.root}>
+      {/* Status bar icons readable on the theme (the score screens hide it). */}
+      <StatusBar style={theme.statusBar} />
       <View
         style={styles.content}
         onLayout={(e) => {
@@ -117,17 +132,18 @@ export default function RootLayout() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "#000",
+    backgroundColor: c.background,
   },
   content: {
     flex: 1,
   },
   bannerContainer: {
     alignItems: "center",
-    backgroundColor: "#000",
+    backgroundColor: c.background,
     paddingBottom: Platform.OS === "ios" ? 20 : 0,
   },
 });

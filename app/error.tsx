@@ -1,8 +1,10 @@
 import { useRouter } from "expo-router";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 export default function ErrorBoundary({ error }: { error: Error }) {
+  const styles = useThemedStyles(makeStyles);
   const router = useRouter();
 
   return (
@@ -16,35 +18,36 @@ export default function ErrorBoundary({ error }: { error: Error }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#000",
+    backgroundColor: c.background,
     alignItems: "center",
     justifyContent: "center",
     padding: 30,
   },
   title: {
-    color: "#fff",
+    color: c.text,
     fontSize: 22,
     fontWeight: "bold",
     marginBottom: 16,
     textAlign: "center",
   },
   message: {
-    color: "#aaa",
+    color: c.muted,
     fontSize: 14,
     marginBottom: 32,
     textAlign: "center",
   },
   btn: {
-    backgroundColor: "#333",
+    backgroundColor: c.input,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
   },
   btnText: {
-    color: "#fff",
+    color: c.text,
     fontSize: 16,
   },
 });

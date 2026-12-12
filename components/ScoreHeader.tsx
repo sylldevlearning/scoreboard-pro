@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import RotateButton from "@/components/RotateButton";
 import { HEADER_H, HEADER_SIDE_W } from "@/hooks/useScoreLayout";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 type Props = {
   /** Sport icon shown next to ☰. */
@@ -17,6 +18,7 @@ type Props = {
  * same width left empty on the left so that `center` stays centred.
  */
 export default function ScoreHeader({ icon, onMenu, center }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.row}>
       <View style={styles.side} />
@@ -37,11 +39,12 @@ export default function ScoreHeader({ icon, onMenu, center }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", minHeight: HEADER_H, paddingHorizontal: 4 },
   side: { width: HEADER_SIDE_W },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   buttons: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   menu: { flexDirection: "row", alignItems: "center", gap: 4, minWidth: 44, minHeight: 44, justifyContent: "center" },
-  menuText: { fontSize: 24, color: "#fff" },
+  menuText: { fontSize: 24, color: c.text },
 });

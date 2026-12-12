@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 Scoreboard",
-    "privacySettings": "⚙️ Paramètres de confidentialité"
+    "privacySettings": "⚙️ Paramètres de confidentialité",
+    "appSettings": "Réglages de l'appli"
   },
   "resume": {
     "title": "Partie sauvegardée",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "Changer l'orientation"
+  },
+  "theme": {
+    "title": "Thème",
+    "auto": "Auto",
+    "dark": "Sombre",
+    "light": "Clair",
+    "outdoor": "Plein soleil"
   }
 }

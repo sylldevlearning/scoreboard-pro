@@ -9,8 +9,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, type Href } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
+import { useState } from "react";
 import { usePrivacyOptions } from "@/hooks/usePrivacyOptions";
+import AppSettingsModal from "@/components/AppSettingsModal";
 import { t } from "@/i18n";
+import { useThemedStyles, type Theme } from "@/theme";
 
 const sports = [
   { key: "volleyball", image: require("../assets/sports/volleyball.jpg") },
@@ -24,15 +27,26 @@ const sports = [
 ] as const;
 
 export default function HomeScreen() {
+  const styles = useThemedStyles(makeStyles);
   const router = useRouter();
   const privacy = usePrivacyOptions();
+  const [showSettings, setShowSettings] = useState(false);
 
   return (
     <SafeAreaView style={styles.container}>
       {/* Fixed header */}
       <View style={styles.header}>
         <Text style={styles.title}>{t("home.title")}</Text>
+        <TouchableOpacity
+          style={styles.gear}
+          onPress={() => setShowSettings(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t("home.appSettings")}
+        >
+          <Text style={styles.gearText}>⚙️</Text>
+        </TouchableOpacity>
       </View>
+      <AppSettingsModal visible={showSettings} onClose={() => setShowSettings(false)} />
 
       {/* Scrollable content */}
       <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -67,23 +81,26 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#000",
+    backgroundColor: c.background,
   },
   header: {
     paddingVertical: 20,
     paddingHorizontal: 20,
-    backgroundColor: "#111",
+    backgroundColor: c.surface,
     borderBottomWidth: 1,
-    borderBottomColor: "#333",
+    borderBottomColor: c.border,
     zIndex: 100,
   },
+  gear: { position: "absolute", right: 8, top: 0, bottom: 0, minWidth: 48, justifyContent: "center", alignItems: "center" },
+  gearText: { fontSize: 26 },
   title: {
     fontSize: 30,
     fontWeight: "800",
-    color: "#fff",
+    color: c.text,
     textAlign: "center",
     textTransform: "uppercase",
     letterSpacing: 1.2,
@@ -96,7 +113,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 16,
     overflow: "hidden",
-    backgroundColor: "#111",
+    backgroundColor: c.surface,
     elevation: 8,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 5 },
@@ -123,12 +140,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   privacyText: {
-    color: "#888",
+    color: c.muted,
     fontSize: 14,
     textDecorationLine: "underline",
   },
   label: {
-    color: "#fff",
+    color: c.onAccent,
     fontSize: 22,
     fontWeight: "700",
     textAlign: "center",

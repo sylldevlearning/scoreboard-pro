@@ -1,0 +1,129 @@
+import { useContext, useMemo } from "react";
+import { StyleSheet } from "react-native";
+import { AppSettingsContext, DEFAULT_SETTINGS } from "@/contexts/AppSettings";
+
+export type ThemeName = "dark" | "light" | "outdoor";
+/** "auto" follows the phone (dark / light); the others are a manual choice. */
+export type ThemeMode = "auto" | ThemeName;
+export const THEME_MODES: ThemeMode[] = ["auto", "dark", "light", "outdoor"];
+
+export type Theme = {
+  name: ThemeName;
+  /** Screen background. */
+  background: string;
+  /** Header bands, cards, dialogs. */
+  surface: string;
+  /** Text fields. */
+  input: string;
+  /** Plain buttons. */
+  control: string;
+  /** Main text and icons. */
+  text: string;
+  /** Secondary text (hints, labels). Never grey in outdoor. */
+  muted: string;
+  border: string;
+  /** Behind dialogs. */
+  overlay: string;
+  /** Very light tint for a block on the background. */
+  subtle: string;
+  /** Text on coloured buttons (green, red, blue): stays white. */
+  onAccent: string;
+  /** Outdoor: every text is drawn extra bold, surfaces get a thick black border. */
+  bold: boolean;
+  borderWidth: number;
+  /** Status bar icons: light on a dark theme. */
+  statusBar: "light" | "dark";
+};
+
+export const THEMES: Record<ThemeName, Theme> = {
+  dark: {
+    name: "dark",
+    background: "#000",
+    surface: "#222",
+    input: "#333",
+    control: "#444",
+    text: "#fff",
+    muted: "#aaa",
+    border: "#333",
+    overlay: "rgba(0,0,0,0.65)",
+    subtle: "rgba(255,255,255,0.08)",
+    onAccent: "#fff",
+    bold: false,
+    borderWidth: 0,
+    statusBar: "light",
+  },
+  light: {
+    name: "light",
+    background: "#f2f3f5",
+    surface: "#fff",
+    input: "#e4e6ea",
+    control: "#d5d8dd",
+    text: "#111",
+    muted: "#555",
+    border: "#c8ccd2",
+    overlay: "rgba(0,0,0,0.45)",
+    subtle: "rgba(0,0,0,0.05)",
+    onAccent: "#fff",
+    bold: false,
+    borderWidth: 0,
+    statusBar: "dark",
+  },
+  // Full sun: maximum contrast. Pure white background, bright yellow surfaces,
+  // thick black text and borders, no grey anywhere.
+  outdoor: {
+    name: "outdoor",
+    background: "#fff",
+    surface: "#ffe600",
+    input: "#fff",
+    control: "#ffe600",
+    text: "#000",
+    muted: "#000",
+    border: "#000",
+    overlay: "rgba(0,0,0,0.6)",
+    subtle: "#ffe600",
+    onAccent: "#fff",
+    bold: true,
+    borderWidth: 3,
+    statusBar: "dark",
+  },
+};
+
+/** The theme to use for a mode; "auto" follows the phone's dark / light setting. */
+export function resolveTheme(mode: ThemeMode, scheme: string | null | undefined): Theme {
+  if (mode === "auto") return scheme === "light" ? THEMES.light : THEMES.dark;
+  return THEMES[mode];
+}
+
+/** The current theme (dark when there is no settings provider, as in unit tests). */
+export function useTheme(): Theme {
+  const ctx = useContext(AppSettingsContext);
+  return ctx?.theme ?? resolveTheme(DEFAULT_SETTINGS.themeMode, "dark");
+}
+
+type NamedStyles = StyleSheet.NamedStyles<any>;
+
+/**
+ * Outdoor: any text in the main or secondary colour is made extra bold, and
+ * surfaces / controls / inputs get a thick black border.
+ */
+export function applyThemeAccents<T extends NamedStyles>(styles: T, theme: Theme): T {
+  if (!theme.bold) return styles;
+  const out: NamedStyles = {};
+  for (const [key, style] of Object.entries(styles)) {
+    const s = { ...(style as Record<string, unknown>) };
+    if (s.color === theme.text || s.color === theme.muted) s.fontWeight = "900";
+    const bg = s.backgroundColor;
+    if ((bg === theme.surface || bg === theme.control || bg === theme.input) && s.borderWidth === undefined) {
+      s.borderWidth = theme.borderWidth;
+      s.borderColor = theme.border;
+    }
+    out[key] = s;
+  }
+  return out as T;
+}
+
+/** Styles built from the current theme, rebuilt only when the theme changes. */
+export function useThemedStyles<T extends NamedStyles>(make: (theme: Theme) => T): T {
+  const theme = useTheme();
+  return useMemo(() => StyleSheet.create(applyThemeAccents(make(theme), theme)), [make, theme]);
+}

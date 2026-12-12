@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 Segnapunti",
-    "privacySettings": "⚙️ Impostazioni privacy"
+    "privacySettings": "⚙️ Impostazioni privacy",
+    "appSettings": "Impostazioni app"
   },
   "resume": {
     "title": "Partita salvata",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "Cambia orientamento"
+  },
+  "theme": {
+    "title": "Tema",
+    "auto": "Auto",
+    "dark": "Scuro",
+    "light": "Chiaro",
+    "outdoor": "Sole"
   }
 }

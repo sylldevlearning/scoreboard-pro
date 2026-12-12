@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 スコアボード",
-    "privacySettings": "⚙️ プライバシー設定"
+    "privacySettings": "⚙️ プライバシー設定",
+    "appSettings": "アプリ設定"
   },
   "resume": {
     "title": "保存された試合",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "画面の向きを変更"
+  },
+  "theme": {
+    "title": "テーマ",
+    "auto": "自動",
+    "dark": "ダーク",
+    "light": "ライト",
+    "outdoor": "屋外"
   }
 }

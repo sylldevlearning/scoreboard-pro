@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 Anzeigetafel",
-    "privacySettings": "⚙️ Datenschutzeinstellungen"
+    "privacySettings": "⚙️ Datenschutzeinstellungen",
+    "appSettings": "App-Einstellungen"
   },
   "resume": {
     "title": "Gespeichertes Spiel",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "Ausrichtung ändern"
+  },
+  "theme": {
+    "title": "Design",
+    "auto": "Auto",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "outdoor": "Sonne"
   }
 }

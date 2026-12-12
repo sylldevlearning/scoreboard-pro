@@ -33,7 +33,8 @@
   },
   "home": {
     "title": "🏆 Placar",
-    "privacySettings": "⚙️ Configurações de privacidade"
+    "privacySettings": "⚙️ Configurações de privacidade",
+    "appSettings": "Configurações do app"
   },
   "resume": {
     "title": "Partida salva",
@@ -130,5 +131,12 @@
   },
   "orientation": {
     "rotate": "Mudar a orientação"
+  },
+  "theme": {
+    "title": "Tema",
+    "auto": "Auto",
+    "dark": "Escuro",
+    "light": "Claro",
+    "outdoor": "Sol"
   }
 }

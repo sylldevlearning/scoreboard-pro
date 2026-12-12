@@ -28,6 +28,7 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { shouldAddAutoRed } from "@/utils/scoring/football";
 import { t } from "@/i18n";
+import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -41,6 +42,8 @@ type FootballSave = {
 };
 
 export default function FootballScore() {
+  const styles = useThemedStyles(makeStyles);
+  const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
   const FOOTBALL_CARDS = useMemo(footballCards, []);
@@ -148,7 +151,7 @@ export default function FootballScore() {
 
       {/* Clock: in the header band in landscape, its own band in portrait. */}
       <ScoreHeader
-        icon={<Ionicons name="football" size={26} color="white" />}
+        icon={<Ionicons name="football" size={26} color={c.text} />}
         onMenu={() => setShowModal(true)}
         center={isLandscape ? clock : null}
       />
@@ -166,7 +169,7 @@ export default function FootballScore() {
             info={<CardTracker team={team} cards={cards} cardTypes={FOOTBALL_CARDS} />}
             scoreAside={
               <TouchableOpacity onPress={() => handleScore(team, -1)}>
-                <MaterialCommunityIcons name="eraser" size={32} color="white" />
+                <MaterialCommunityIcons name="eraser" size={32} color={c.text} />
               </TouchableOpacity>
             }
             score={
@@ -182,7 +185,8 @@ export default function FootballScore() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c: Theme) =>
+  StyleSheet.create({
   teamsRow: {
     flex: 1,
     flexDirection: "row",
@@ -192,10 +196,10 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   teamsRowLandscape: { alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
-  teamName: { fontSize: 24, fontWeight: "bold", color: "#fff" },
-  score: { color: "#fff", fontWeight: "bold" },
-  inputTitle: { fontSize: 12, color: "#fff", marginBottom: 2, textAlign: "center" },
-  input: { backgroundColor: "#333", color: "#fff", padding: 10, borderRadius: 6, marginBottom: 10 },
-  switchBtn: { padding: 10, backgroundColor: "#555", borderRadius: 6, marginBottom: 10 },
-  switchText: { color: "#fff", textAlign: "center" },
+  teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
+  score: { color: c.text, fontWeight: "bold" },
+  inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },
+  input: { backgroundColor: c.input, color: c.text, padding: 10, borderRadius: 6, marginBottom: 10 },
+  switchBtn: { padding: 10, backgroundColor: c.control, borderRadius: 6, marginBottom: 10 },
+  switchText: { color: c.text, textAlign: "center" },
 });
