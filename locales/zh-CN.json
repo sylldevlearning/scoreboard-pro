@@ -131,7 +131,8 @@
     "total": "总计"
   },
   "orientation": {
-    "rotate": "切换方向"
+    "lock": "锁定屏幕方向",
+    "unlock": "解锁屏幕方向"
   },
   "theme": {
     "title": "主题",

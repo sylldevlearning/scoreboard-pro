@@ -316,13 +316,15 @@ export default function HockeyScore() {
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
   container: { paddingHorizontal: 10, paddingBottom: 6 },
+  // Portrait: teams stacked top / bottom. Landscape: side by side.
   teamsRow: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-around",
-    alignItems: "center",
+    alignItems: "stretch",
+    gap: 10,
   },
-  teamsRowLandscape: { alignItems: "stretch", gap: 16, paddingBottom: 8 },
+  teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 16, paddingBottom: 8 },
   teamName: { fontSize: 22, fontWeight: "bold", color: c.text },
   playersOnIce: { fontSize: 13, color: c.muted },
   score: { color: c.text, fontWeight: "bold" },

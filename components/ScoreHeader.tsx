@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import RotateButton from "@/components/RotateButton";
+import OrientationLockButton from "@/components/OrientationLockButton";
 import { HEADER_H, HEADER_SIDE_W } from "@/hooks/useScoreLayout";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Top row of a score screen: orientation and menu buttons on the right, the
+ * Top row of a score screen: orientation lock and menu buttons on the right, the
  * same width left empty on the left so that `center` stays centred.
  */
 export default function ScoreHeader({ icon, onMenu, center }: Props) {
@@ -24,7 +24,7 @@ export default function ScoreHeader({ icon, onMenu, center }: Props) {
       <View style={styles.side} />
       <View style={styles.center}>{center}</View>
       <View style={[styles.side, styles.buttons]}>
-        <RotateButton />
+        <OrientationLockButton />
         <TouchableOpacity
           style={styles.menu}
           onPress={onMenu}

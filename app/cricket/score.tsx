@@ -334,7 +334,7 @@ const makeStyles = (c: Theme) =>
     paddingBottom: 12,
   },
   containerLandscape: { paddingHorizontal: 12, paddingBottom: 6 },
-  teamsColumn: { flex: 1, alignSelf: "stretch", justifyContent: "space-around" },
+  teamsColumn: { flex: 1, alignSelf: "stretch", justifyContent: "space-around", gap: 10 },
   teamsRowLandscape: { flex: 1, alignSelf: "stretch", flexDirection: "row", gap: 16, paddingBottom: 8 },
   centerCol: { justifyContent: "center", alignItems: "center", gap: 16, maxWidth: "28%" },
   teamName: { color: c.text, fontSize: 24, fontWeight: "bold" },

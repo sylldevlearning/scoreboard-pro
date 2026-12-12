@@ -131,7 +131,8 @@
     "total": "Toplam"
   },
   "orientation": {
-    "rotate": "Yönü değiştir"
+    "lock": "Yönü kilitle",
+    "unlock": "Yön kilidini aç"
   },
   "theme": {
     "title": "Tema",

@@ -4,7 +4,8 @@ import * as ScreenOrientation from "expo-screen-orientation";
 import { View, StyleSheet, Platform, useWindowDimensions } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { ContentSizeContext } from "@/hooks/useScoreLayout";
-import { AppSettingsProvider } from "@/contexts/AppSettings";
+import { AppSettingsProvider, useAppSettings } from "@/contexts/AppSettings";
+import { orientationLockFor } from "@/utils/orientation";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 
 // react-native-google-mobile-ads requires a compiled native binary.
@@ -66,6 +67,7 @@ export default function RootLayout() {
 function RootContent() {
   const styles = useThemedStyles(makeStyles);
   const theme = useTheme();
+  const { settings, loaded: settingsLoaded } = useAppSettings();
   const pathname = usePathname();
   const [canShowAds, setCanShowAds] = useState(false);
   const [contentSize, setContentSize] = useState<{ width: number; height: number } | null>(null);
@@ -89,21 +91,12 @@ function RootContent() {
     return () => { cancelled = true; };
   }, []);
 
+  // Home: portrait. Score screens: follow the phone unless locked with the
+  // padlock button (see orientationLockFor). Applied once the saved choice is read.
   useEffect(() => {
-    const applyOrientation = async () => {
-      if (pathname === "/") {
-        await ScreenOrientation.lockAsync(
-          ScreenOrientation.OrientationLock.PORTRAIT
-        );
-      } else {
-        await ScreenOrientation.lockAsync(
-          ScreenOrientation.OrientationLock.LANDSCAPE
-        );
-      }
-    };
-
-    applyOrientation();
-  }, [pathname]);
+    if (!settingsLoaded) return;
+    ScreenOrientation.lockAsync(orientationLockFor(pathname, settings.orientationLock)).catch(() => {});
+  }, [pathname, settings.orientationLock, settingsLoaded]);
 
   return (
     <View style={styles.root}>

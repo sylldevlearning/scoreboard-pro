@@ -192,15 +192,17 @@ export default function FootballScore() {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
+  // Portrait: teams stacked top / bottom. Landscape: side by side.
   teamsRow: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-around",
-    alignItems: "center",
+    alignItems: "stretch",
+    gap: 10,
     paddingHorizontal: 10,
     paddingBottom: 10,
   },
-  teamsRowLandscape: { alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
+  teamsRowLandscape: { flexDirection: "row", alignItems: "stretch", gap: 24, paddingHorizontal: 16, paddingBottom: 8 },
   teamName: { fontSize: 24, fontWeight: "bold", color: c.text },
   score: { color: c.text, fontWeight: "bold" },
   inputTitle: { fontSize: 12, color: c.text, marginBottom: 2, textAlign: "center" },

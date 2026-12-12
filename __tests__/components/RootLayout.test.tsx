@@ -43,3 +43,21 @@ describe("<RootLayout> ad banner", () => {
   );
 });
 
+
+describe("<RootLayout> orientation", () => {
+  const ScreenOrientation = require("expo-screen-orientation");
+
+  beforeEach(() => (ScreenOrientation.lockAsync as jest.Mock).mockClear());
+
+  it("score screens follow the phone by default", async () => {
+    mockPathname = "/football/score";
+    render(<RootLayout />);
+    await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenCalledWith("ALL"));
+  });
+
+  it("the home screen stays in portrait", async () => {
+    mockPathname = "/";
+    render(<RootLayout />);
+    await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenCalledWith("PORTRAIT_UP"));
+  });
+});

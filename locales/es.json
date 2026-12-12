@@ -131,7 +131,8 @@
     "total": "Total"
   },
   "orientation": {
-    "rotate": "Cambiar la orientación"
+    "lock": "Bloquear la orientación",
+    "unlock": "Desbloquear la orientación"
   },
   "theme": {
     "title": "Tema",

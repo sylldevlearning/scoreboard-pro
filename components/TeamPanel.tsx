@@ -24,35 +24,26 @@ type Props = {
 };
 
 /**
- * One team's block on a score screen.
- * Portrait: everything stacked in a column (name, info, eraser, score, buttons).
- * Landscape: name on top, then score and buttons side by side — buttons on the
- * outer edge of the screen, score towards the centre like a real scoreboard.
+ * One team's block on a score screen: name on top, then score and buttons
+ * side by side.
+ * Landscape: the two panels sit side by side, buttons on the outer edge of
+ * the screen and score towards the centre like a real scoreboard.
+ * Portrait: the panels are stacked top / bottom, each one full width, score
+ * on the left and buttons on the right.
  */
 export default function TeamPanel({ side, isLandscape, flipped = false, title, info, scoreAside, score, meta, actions, color }: Props) {
   const theme = useTheme();
   const colored = color ? teamPanelStyle(color, theme) : null;
-  if (!isLandscape) {
-    return (
-      <View style={[styles.portrait, colored]} testID={`team-panel-${side}`}>
-        {title}
-        {info}
-        {scoreAside}
-        {score}
-        {meta}
-        {actions}
-      </View>
-    );
-  }
+  // Buttons on the outer edge in landscape: the left panel shows them on its left.
+  const reversed = isLandscape && (side === "A") !== flipped;
 
   return (
-    <View style={[styles.landscape, colored]} testID={`team-panel-${side}`}>
+    <View style={[styles.panel, colored]} testID={`team-panel-${side}`}>
       <View style={styles.head}>
         {title}
         {info}
       </View>
-      {/* Buttons on the outer edge: the left panel shows them on its left. */}
-      <View style={[styles.body, (side === "A") !== flipped && styles.bodyReversed]}>
+      <View style={[styles.body, reversed && styles.bodyReversed]}>
         <View style={styles.scoreCol}>
           {scoreAside}
           {score}
@@ -65,9 +56,8 @@ export default function TeamPanel({ side, isLandscape, flipped = false, title, i
 }
 
 const styles = StyleSheet.create({
-  portrait: { flex: 1, alignItems: "center", justifyContent: "flex-end", gap: 8 },
-  landscape: { flex: 1, alignSelf: "stretch", alignItems: "center", gap: 4 },
-  head: { alignItems: "center", gap: 2 },
+  panel: { flex: 1, alignSelf: "stretch", alignItems: "center", gap: 4 },
+  head: { alignItems: "center", gap: 2, maxWidth: "100%" },
   body: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, alignSelf: "stretch" },
   bodyReversed: { flexDirection: "row-reverse" },
   scoreCol: { flex: 1, alignItems: "center", justifyContent: "center", gap: 4 },

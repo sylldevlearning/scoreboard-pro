@@ -76,8 +76,14 @@ describe("computeScoreLayout", () => {
         expect(l.scoreFont).toBeGreaterThanOrEqual(36);
       });
 
-      it("a 3-digit score fits half the width", () => {
-        expect(scoreWidth(l.scoreFont)).toBeLessThanOrEqual(width / 2);
+      it("a 3-digit score fits its column", () => {
+        // landscape: half the screen; portrait (stacked panels): beside the buttons
+        expect(scoreWidth(l.scoreFont)).toBeLessThanOrEqual(width * (isLandscape ? 0.5 : 0.55));
+      });
+
+      it("the score fits its panel's height", () => {
+        if (isLandscape) return;
+        expect(l.scoreFont * 1.2).toBeLessThanOrEqual((height - HEADER_H) / 2 - 60);
       });
     });
   });

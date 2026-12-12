@@ -8,11 +8,16 @@ export type AppSettings = {
   themeMode: ThemeMode;
   /** Sport-coloured gradient behind the score screens. */
   sportBackgrounds: boolean;
+  /** Score screens: follow the phone ("auto") or stay in one orientation (padlock button). */
+  orientationLock: OrientationLockMode;
 };
+
+export type OrientationLockMode = "auto" | "landscape" | "portrait";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: "dark",
   sportBackgrounds: true,
+  orientationLock: "auto",
 };
 
 export const SETTINGS_STORAGE_KEY = "app_settings_v1";
@@ -37,6 +42,7 @@ export function parseSettings(raw: string | null): AppSettings {
       if (typeof saved?.[key] === typeof DEFAULT_SETTINGS[key]) (out as Record<string, unknown>)[key] = saved[key];
     }
     if (!["auto", "dark", "light", "outdoor"].includes(out.themeMode)) out.themeMode = DEFAULT_SETTINGS.themeMode;
+    if (!["auto", "landscape", "portrait"].includes(out.orientationLock)) out.orientationLock = DEFAULT_SETTINGS.orientationLock;
     return out;
   } catch {
     return DEFAULT_SETTINGS;

@@ -29,11 +29,12 @@ jest.mock("expo-router", () => ({
 
 // Mock expo-screen-orientation
 jest.mock("expo-screen-orientation", () => ({
-  lockAsync: jest.fn(),
+  lockAsync: jest.fn(() => Promise.resolve()),
+  unlockAsync: jest.fn(() => Promise.resolve()),
   getOrientationAsync: jest.fn(() => Promise.resolve(3)),
   addOrientationChangeListener: jest.fn(() => ({ remove: jest.fn() })),
   Orientation: { UNKNOWN: 0, PORTRAIT_UP: 1, PORTRAIT_DOWN: 2, LANDSCAPE_LEFT: 3, LANDSCAPE_RIGHT: 4 },
-  OrientationLock: { LANDSCAPE: "LANDSCAPE", PORTRAIT: "PORTRAIT" },
+  OrientationLock: { DEFAULT: "DEFAULT", ALL: "ALL", LANDSCAPE: "LANDSCAPE", PORTRAIT: "PORTRAIT", PORTRAIT_UP: "PORTRAIT_UP" },
 }));
 
 // Mock react-native-google-mobile-ads

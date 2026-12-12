@@ -248,16 +248,18 @@ export default function TennisScore() {
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
   container: { paddingHorizontal: 10, paddingBottom: 6, justifyContent: "space-between" },
+  // Portrait: players stacked top / bottom. Landscape: side by side.
   scoresWrapper: {
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-around",
-    alignItems: "center",
+    alignItems: "stretch",
+    gap: 10,
     flex: 1,
   },
-  scoresWrapperLandscape: { alignItems: "stretch", gap: 16, paddingBottom: 8 },
+  scoresWrapperLandscape: { flexDirection: "row", alignItems: "stretch", gap: 16, paddingBottom: 8 },
   teamName: { fontSize: 24, fontWeight: "bold", color: c.text, marginBottom: 10 },
   teamNameLandscape: { marginBottom: 0 },
-  scoreContainer: { justifyContent: "center", alignItems: "center", marginVertical: 20 },
+  scoreContainer: { justifyContent: "center", alignItems: "center" },
   score: { color: c.text, fontWeight: "bold" },
   sets: { fontSize: 20, color: c.text, marginTop: 10 },
   setsLandscape: { marginTop: 0 },

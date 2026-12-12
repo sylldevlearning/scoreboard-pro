@@ -27,7 +27,8 @@ export const SCORE_TO_CLOCK = 0.8;
 // Vertical space taken in a team panel by everything that isn't the score:
 // team name + info line, eraser and the line under the score.
 const LANDSCAPE_CHROME_H = 150;
-const PORTRAIT_CHROME_H = 170;
+/** Portrait: per stacked panel, the team name line + paddings. */
+const PORTRAIT_PANEL_CHROME_H = 80;
 
 const MIN_FONT = 36;
 
@@ -100,7 +101,8 @@ export function computeScoreLayout(
 
   let scoreFont = isLandscape
     ? Math.min((available - LANDSCAPE_CHROME_H) * 0.95, width * 0.13)
-    : Math.min((available - PORTRAIT_CHROME_H) * 0.45, width * 0.25);
+    : // Portrait: two panels stacked, each with the score beside its buttons.
+      Math.min((available / 2 - PORTRAIT_PANEL_CHROME_H) * 0.9, width * 0.3);
   scoreFont = clamp(scoreFont, MIN_FONT, isLandscape ? 150 : 120);
   // Applied after the minimum: even on a tiny screen the clock stays first.
   if (hasClock) scoreFont = Math.min(scoreFont, Math.floor(clockFont * SCORE_TO_CLOCK));

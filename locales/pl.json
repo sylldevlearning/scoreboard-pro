@@ -131,7 +131,8 @@
     "total": "Suma"
   },
   "orientation": {
-    "rotate": "Zmień orientację"
+    "lock": "Zablokuj orientację",
+    "unlock": "Odblokuj orientację"
   },
   "theme": {
     "title": "Motyw",

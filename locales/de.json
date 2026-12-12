@@ -131,7 +131,8 @@
     "total": "Gesamt"
   },
   "orientation": {
-    "rotate": "Ausrichtung ändern"
+    "lock": "Ausrichtung sperren",
+    "unlock": "Ausrichtung entsperren"
   },
   "theme": {
     "title": "Design",

@@ -131,7 +131,8 @@
     "total": "計"
   },
   "orientation": {
-    "rotate": "画面の向きを変更"
+    "lock": "画面の向きを固定",
+    "unlock": "画面の向きの固定を解除"
   },
   "theme": {
     "title": "テーマ",
