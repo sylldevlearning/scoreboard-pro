@@ -1,6 +1,7 @@
 import { useContext, useMemo } from "react";
 import { StyleSheet } from "react-native";
 import { AppSettingsContext, DEFAULT_SETTINGS } from "@/contexts/AppSettings";
+import { MIN_SCORE_CONTRAST, contrastRatio, readableTextOn } from "@/theme/scoreColors";
 
 export type ThemeName = "dark" | "light" | "outdoor";
 /** "auto" follows the phone (dark / light); the others are a manual choice. */
@@ -47,12 +48,21 @@ type BaseTheme = Omit<Theme, "scoreBackground" | "scoreText" | "scoreMuted">;
  * ScoreColorPicker) or, when null, the theme's own background and text.
  */
 export function withScoreColors(base: BaseTheme, background: string | null = null, text: string | null = null): Theme {
+  const scoreBackground = background ?? base.background;
+  let scoreText = text ?? base.text;
+  let custom = text !== null;
+  // Never invisible: a text colour too close to the background (same colour,
+  // or "Auto" on one side matching the other) is replaced by black or white.
+  if (contrastRatio(scoreBackground, scoreText) < MIN_SCORE_CONTRAST) {
+    scoreText = readableTextOn(scoreBackground);
+    custom = true;
+  }
   return {
     ...base,
-    scoreBackground: background ?? base.background,
-    scoreText: text ?? base.text,
+    scoreBackground,
+    scoreText,
     // A custom text colour, slightly faded; outdoor never fades (no grey).
-    scoreMuted: text ? (base.bold ? text : `${text}b3`) : base.muted,
+    scoreMuted: custom ? (base.bold ? scoreText : `${scoreText}b3`) : base.muted,
   };
 }
 

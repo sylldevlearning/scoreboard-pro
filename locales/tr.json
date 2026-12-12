@@ -140,20 +140,6 @@
     "light": "Açık",
     "outdoor": "Güneş"
   },
-  "colors": {
-    "red": "Kırmızı",
-    "blue": "Mavi",
-    "green": "Yeşil",
-    "yellow": "Sarı",
-    "white": "Beyaz",
-    "black": "Siyah",
-    "orange": "Turuncu",
-    "purple": "Mor",
-    "pink": "Pembe",
-    "cyan": "Camgöbeği",
-    "grey": "Gri",
-    "brown": "Kahverengi"
-  },
   "onboarding": {
     "skip": "Geç",
     "next": "İleri",
@@ -174,8 +160,11 @@
     "background": "Arka plan rengi",
     "text": "Yazı rengi",
     "auto": "Otomatik",
-    "custom": "Özel",
     "preview": "Önizleme",
-    "lowContrast": "Düşük kontrast: skor zor okunabilir."
+    "hue": "Ton",
+    "saturation": "Doygunluk",
+    "lightness": "Parlaklık",
+    "hex": "Renk kodu",
+    "tooClose": "Diğer renge çok yakın: yazı okunamaz."
   }
 }

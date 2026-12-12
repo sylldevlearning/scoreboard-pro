@@ -140,20 +140,6 @@
     "light": "ライト",
     "outdoor": "屋外"
   },
-  "colors": {
-    "red": "赤",
-    "blue": "青",
-    "green": "緑",
-    "yellow": "黄",
-    "white": "白",
-    "black": "黒",
-    "orange": "オレンジ",
-    "purple": "紫",
-    "pink": "ピンク",
-    "cyan": "シアン",
-    "grey": "グレー",
-    "brown": "茶"
-  },
   "onboarding": {
     "skip": "スキップ",
     "next": "次へ",
@@ -174,8 +160,11 @@
     "background": "背景色",
     "text": "文字色",
     "auto": "自動",
-    "custom": "カスタム",
     "preview": "プレビュー",
-    "lowContrast": "コントラストが低く、スコアが読みにくい可能性があります。"
+    "hue": "色相",
+    "saturation": "彩度",
+    "lightness": "明度",
+    "hex": "カラーコード",
+    "tooClose": "もう一方の色に近すぎます。文字が読めなくなります。"
   }
 }

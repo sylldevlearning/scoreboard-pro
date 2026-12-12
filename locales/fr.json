@@ -140,20 +140,6 @@
     "light": "Clair",
     "outdoor": "Plein soleil"
   },
-  "colors": {
-    "red": "Rouge",
-    "blue": "Bleu",
-    "green": "Vert",
-    "yellow": "Jaune",
-    "white": "Blanc",
-    "black": "Noir",
-    "orange": "Orange",
-    "purple": "Violet",
-    "pink": "Rose",
-    "cyan": "Cyan",
-    "grey": "Gris",
-    "brown": "Marron"
-  },
   "onboarding": {
     "skip": "Passer",
     "next": "Suivant",
@@ -174,8 +160,11 @@
     "background": "Couleur de fond",
     "text": "Couleur du texte",
     "auto": "Auto",
-    "custom": "Personnalisée",
     "preview": "Aperçu",
-    "lowContrast": "Contraste faible : le score risque d'être difficile à lire."
+    "hue": "Teinte",
+    "saturation": "Saturation",
+    "lightness": "Luminosité",
+    "hex": "Code couleur",
+    "tooClose": "Trop proche de l'autre couleur : le texte serait illisible."
   }
 }

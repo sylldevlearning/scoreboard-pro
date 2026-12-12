@@ -140,20 +140,6 @@
     "light": "Jasny",
     "outdoor": "Słońce"
   },
-  "colors": {
-    "red": "Czerwony",
-    "blue": "Niebieski",
-    "green": "Zielony",
-    "yellow": "Żółty",
-    "white": "Biały",
-    "black": "Czarny",
-    "orange": "Pomarańczowy",
-    "purple": "Fioletowy",
-    "pink": "Różowy",
-    "cyan": "Cyjan",
-    "grey": "Szary",
-    "brown": "Brązowy"
-  },
   "onboarding": {
     "skip": "Pomiń",
     "next": "Dalej",
@@ -174,8 +160,11 @@
     "background": "Kolor tła",
     "text": "Kolor tekstu",
     "auto": "Auto",
-    "custom": "Własny",
     "preview": "Podgląd",
-    "lowContrast": "Niski kontrast: wynik może być trudny do odczytania."
+    "hue": "Odcień",
+    "saturation": "Nasycenie",
+    "lightness": "Jasność",
+    "hex": "Kod koloru",
+    "tooClose": "Zbyt podobny do drugiego koloru: tekst byłby nieczytelny."
   }
 }

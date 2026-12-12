@@ -140,20 +140,6 @@
     "light": "Claro",
     "outdoor": "Sol"
   },
-  "colors": {
-    "red": "Rojo",
-    "blue": "Azul",
-    "green": "Verde",
-    "yellow": "Amarillo",
-    "white": "Blanco",
-    "black": "Negro",
-    "orange": "Naranja",
-    "purple": "Morado",
-    "pink": "Rosa",
-    "cyan": "Cian",
-    "grey": "Gris",
-    "brown": "Marrón"
-  },
   "onboarding": {
     "skip": "Saltar",
     "next": "Siguiente",
@@ -174,8 +160,11 @@
     "background": "Color de fondo",
     "text": "Color del texto",
     "auto": "Auto",
-    "custom": "Personalizado",
     "preview": "Vista previa",
-    "lowContrast": "Contraste bajo: el marcador puede ser difícil de leer."
+    "hue": "Tono",
+    "saturation": "Saturación",
+    "lightness": "Luminosidad",
+    "hex": "Código de color",
+    "tooClose": "Demasiado parecido al otro color: el texto sería ilegible."
   }
 }

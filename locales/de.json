@@ -140,20 +140,6 @@
     "light": "Hell",
     "outdoor": "Sonne"
   },
-  "colors": {
-    "red": "Rot",
-    "blue": "Blau",
-    "green": "Grün",
-    "yellow": "Gelb",
-    "white": "Weiß",
-    "black": "Schwarz",
-    "orange": "Orange",
-    "purple": "Lila",
-    "pink": "Rosa",
-    "cyan": "Cyan",
-    "grey": "Grau",
-    "brown": "Braun"
-  },
   "onboarding": {
     "skip": "Überspringen",
     "next": "Weiter",
@@ -174,8 +160,11 @@
     "background": "Hintergrundfarbe",
     "text": "Textfarbe",
     "auto": "Auto",
-    "custom": "Eigene",
     "preview": "Vorschau",
-    "lowContrast": "Geringer Kontrast: Der Spielstand ist evtl. schwer lesbar."
+    "hue": "Farbton",
+    "saturation": "Sättigung",
+    "lightness": "Helligkeit",
+    "hex": "Farbcode",
+    "tooClose": "Zu ähnlich wie die andere Farbe: Der Text wäre unlesbar."
   }
 }

@@ -140,20 +140,6 @@
     "light": "Claro",
     "outdoor": "Sol"
   },
-  "colors": {
-    "red": "Vermelho",
-    "blue": "Azul",
-    "green": "Verde",
-    "yellow": "Amarelo",
-    "white": "Branco",
-    "black": "Preto",
-    "orange": "Laranja",
-    "purple": "Roxo",
-    "pink": "Rosa",
-    "cyan": "Ciano",
-    "grey": "Cinza",
-    "brown": "Marrom"
-  },
   "onboarding": {
     "skip": "Pular",
     "next": "Próximo",
@@ -174,8 +160,11 @@
     "background": "Cor de fundo",
     "text": "Cor do texto",
     "auto": "Auto",
-    "custom": "Personalizada",
     "preview": "Prévia",
-    "lowContrast": "Contraste baixo: o placar pode ficar difícil de ler."
+    "hue": "Matiz",
+    "saturation": "Saturação",
+    "lightness": "Luminosidade",
+    "hex": "Código da cor",
+    "tooClose": "Muito parecida com a outra cor: o texto ficaria ilegível."
   }
 }

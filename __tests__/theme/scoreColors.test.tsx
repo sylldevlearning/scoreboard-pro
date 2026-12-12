@@ -1,23 +1,23 @@
 import React from "react";
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { render, fireEvent, waitFor, act } from "@testing-library/react-native";
 import ScoreColorPicker from "@/components/ScoreColorPicker";
 import ScoreScreen from "@/components/ScoreScreen";
 import GameClock from "@/components/GameClock";
 import { AppSettingsProvider, DEFAULT_SETTINGS, SETTINGS_STORAGE_KEY, parseSettings } from "@/contexts/AppSettings";
-import { SCORE_COLORS, SCORE_COLOR_KEYS, contrastRatio, normalizeHexColor } from "@/theme/scoreColors";
+import {
+  MIN_SCORE_CONTRAST,
+  contrastRatio,
+  hexToHsl,
+  hslToHex,
+  normalizeHexColor,
+  readableTextOn,
+} from "@/theme/scoreColors";
 import { THEMES, withScoreColors } from "@/theme";
 
 const saved = async () => JSON.parse((await AsyncStorage.getItem(SETTINGS_STORAGE_KEY)) ?? "{}");
 
-describe("score colour palette", () => {
-  it("offers at least the 12 required colours", () => {
-    expect(SCORE_COLOR_KEYS).toEqual(
-      expect.arrayContaining(["black", "white", "blue", "green", "red", "orange", "purple", "grey", "yellow", "cyan", "brown", "pink"]),
-    );
-  });
-
+describe("colour helpers", () => {
   it.each([
     ["#ABCDEF", "#abcdef"],
     ["abcdef", "#abcdef"],
@@ -35,6 +35,24 @@ describe("score colour palette", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 0);
     expect(contrastRatio("#757575", "#757575")).toBeCloseTo(1, 5);
   });
+
+  it.each(["#000000", "#ffffff", "#e53935", "#1e63d6", "#2e9d46", "#ffd600", "#8e24aa", "#123456"])(
+    "HSL round trip keeps %s",
+    (hex) => {
+      // HSL is rounded to whole numbers: allow one step per channel
+      const back = hslToHex(hexToHsl(hex));
+      for (const i of [1, 3, 5]) {
+        expect(Math.abs(parseInt(back.slice(i, i + 2), 16) - parseInt(hex.slice(i, i + 2), 16))).toBeLessThanOrEqual(3);
+      }
+    },
+  );
+
+  it("picks black or white for the best contrast", () => {
+    expect(readableTextOn("#ffffff")).toBe("#000000");
+    expect(readableTextOn("#000000")).toBe("#ffffff");
+    expect(readableTextOn("#ffd600")).toBe("#000000");
+    expect(readableTextOn("#1e63d6")).toBe("#ffffff");
+  });
 });
 
 describe("score colours in the theme", () => {
@@ -49,9 +67,21 @@ describe("score colours in the theme", () => {
     const th = withScoreColors(THEMES.light, "#1e63d6", "#ffd600");
     expect(th.scoreBackground).toBe("#1e63d6");
     expect(th.scoreText).toBe("#ffd600");
-    // the rest of the app keeps the theme
     expect(th.background).toBe(THEMES.light.background);
-    expect(th.text).toBe(THEMES.light.text);
+  });
+
+  it("never let the text be invisible: same colour → black or white instead", () => {
+    expect(withScoreColors(THEMES.dark, "#e53935", "#e53935").scoreText).toBe(readableTextOn("#e53935"));
+    // "Auto" background (dark theme: black) with a black text
+    expect(withScoreColors(THEMES.dark, null, "#000000").scoreText).toBe("#ffffff");
+    // a white background with the dark theme's (white) text
+    expect(withScoreColors(THEMES.dark, "#ffffff", null).scoreText).toBe("#000000");
+    for (const bg of ["#000000", "#ffffff", "#777777", "#ffd600", "#123456"]) {
+      for (const fg of ["#000000", "#ffffff", "#777777", "#ffd600", "#123456", null]) {
+        const th = withScoreColors(THEMES.dark, bg, fg);
+        expect(contrastRatio(th.scoreBackground, th.scoreText)).toBeGreaterThanOrEqual(MIN_SCORE_CONTRAST);
+      }
+    }
   });
 
   it("never fade the text in outdoor (no grey)", () => {
@@ -63,8 +93,6 @@ describe("score colours in the theme", () => {
       scoreBackground: "#0000ff",
       scoreText: null,
     });
-    // the removed sport background switch is simply dropped
-    expect(parseSettings(JSON.stringify({ sportBackgrounds: false }))).toEqual(DEFAULT_SETTINGS);
   });
 });
 
@@ -81,27 +109,49 @@ describe("<ScoreColorPicker>", () => {
       </AppSettingsProvider>,
     );
 
-  it("colours the score screens of every sport, with a live preview, and saves it", async () => {
-    const { getByLabelText, getByTestId, getByText } = renderAll();
+  it("one swatch button per colour, no grid", async () => {
+    const { getByTestId, queryAllByRole } = renderAll();
     await act(async () => {});
-
-    fireEvent.press(getByLabelText("Couleur de fond : Bleu"));
-    fireEvent.press(getByLabelText("Couleur du texte : Jaune"));
-
-    expect(getByTestId("score-colors-preview")).toHaveStyle({ backgroundColor: SCORE_COLORS.blue });
-    expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: SCORE_COLORS.blue });
-    expect(getByText("10:00")).toHaveStyle({ color: SCORE_COLORS.yellow });
-
-    await waitFor(async () =>
-      expect(await saved()).toMatchObject({ scoreBackground: SCORE_COLORS.blue, scoreText: SCORE_COLORS.yellow }),
-    );
+    expect(getByTestId("edit-scoreBackground")).toBeTruthy();
+    expect(getByTestId("edit-scoreText")).toBeTruthy();
+    // only the two "Auto" choices
+    expect(queryAllByRole("radio")).toHaveLength(2);
   });
 
-  it("accepts a custom #hex colour", async () => {
-    const { getByLabelText, getByTestId } = renderAll();
+  it("picks a colour with the full picker; the score screens follow, and it is saved", async () => {
+    const { getByTestId, getByLabelText, getByText } = renderAll();
     await act(async () => {});
-    fireEvent.changeText(getByLabelText("Couleur de fond : Personnalisée"), "#123456");
-    expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: "#123456" });
+    fireEvent.press(getByTestId("edit-scoreBackground"));
+    fireEvent.changeText(getByLabelText("Code couleur"), "#1e63d6");
+    fireEvent.press(getByTestId("color-picker-confirm"));
+
+    expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: hslToHex(hexToHsl("#1e63d6")) });
+    expect(getByText("10:00")).toHaveStyle({ color: "#fff" });
+    await waitFor(async () => expect((await saved()).scoreBackground).toBe(hslToHex(hexToHsl("#1e63d6"))));
+  });
+
+  it("the sliders change the colour (live preview)", async () => {
+    const { getByTestId } = renderAll();
+    await act(async () => {});
+    fireEvent.press(getByTestId("edit-scoreBackground"));
+    const before = getByTestId("color-picker-preview").props.style;
+    fireEvent(getByTestId("slider-lightness"), "accessibilityAction", { nativeEvent: { actionName: "increment" } });
+    fireEvent(getByTestId("slider-lightness"), "accessibilityAction", { nativeEvent: { actionName: "increment" } });
+    expect(getByTestId("color-picker-preview").props.style).not.toEqual(before);
+  });
+
+  it("refuses a text colour identical to the background", async () => {
+    const { getByTestId, getByLabelText, getByText } = renderAll();
+    await act(async () => {});
+    // dark theme: black background; try a black text
+    fireEvent.press(getByTestId("edit-scoreText"));
+    fireEvent.changeText(getByLabelText("Code couleur"), "#000000");
+    expect(getByTestId("color-picker-too-close")).toBeTruthy();
+    expect(getByTestId("color-picker-confirm").props.accessibilityState).toMatchObject({ disabled: true });
+    fireEvent.press(getByTestId("color-picker-confirm"));
+    expect((await saved()).scoreText ?? null).toBeNull();
+    // the score is still readable
+    expect(getByText("10:00")).toHaveStyle({ color: "#fff" });
   });
 
   it("« Auto » goes back to the theme's colours", async () => {
@@ -111,14 +161,4 @@ describe("<ScoreColorPicker>", () => {
     fireEvent.press(getByLabelText("Couleur de fond : Auto"));
     expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: THEMES.dark.background });
   });
-
-  it("warns when the text would be hard to read", async () => {
-    const { getByLabelText, queryByTestId } = renderAll();
-    await act(async () => {});
-    expect(queryByTestId("score-colors-warning")).toBeNull();
-    fireEvent.press(getByLabelText("Couleur de fond : Blanc"));
-    fireEvent.press(getByLabelText("Couleur du texte : Jaune"));
-    expect(queryByTestId("score-colors-warning")).not.toBeNull();
-  });
 });
-

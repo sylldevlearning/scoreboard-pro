@@ -140,20 +140,6 @@
     "light": "Light",
     "outdoor": "Sun"
   },
-  "colors": {
-    "red": "Red",
-    "blue": "Blue",
-    "green": "Green",
-    "yellow": "Yellow",
-    "white": "White",
-    "black": "Black",
-    "orange": "Orange",
-    "purple": "Purple",
-    "pink": "Pink",
-    "cyan": "Cyan",
-    "grey": "Grey",
-    "brown": "Brown"
-  },
   "onboarding": {
     "skip": "Skip",
     "next": "Next",
@@ -174,8 +160,11 @@
     "background": "Background colour",
     "text": "Text colour",
     "auto": "Auto",
-    "custom": "Custom",
     "preview": "Preview",
-    "lowContrast": "Low contrast: the score may be hard to read."
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "lightness": "Lightness",
+    "hex": "Colour code",
+    "tooClose": "Too close to the other colour: the text would be unreadable."
   }
 }
