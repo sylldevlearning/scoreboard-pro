@@ -62,7 +62,7 @@ export default function BasketScore() {
   }, [buzzer]);
 
   const {
-    timeLeft, isRunning: isQuarterRunning, start: startQuarterTimer, resume: resumeTimer,
+    timeLeft, isRunning: isQuarterRunning, start: startQuarterTimer, resume: resumeTimer, stop: pauseTimer,
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
@@ -139,8 +139,10 @@ export default function BasketScore() {
     <GameClock
       seconds={isQuarterRunning || timeLeft > 0 ? timeLeft : quarterDuration * 60}
       fontSize={clockFont}
-      // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
-      onStart={isTraining && !isQuarterRunning ? () => (timeLeft > 0 ? resumeTimer() : startQuarterTimer(quarterDuration)) : undefined}
+      running={isQuarterRunning}
+      paused={!isQuarterRunning && timeLeft > 0}
+      // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
+      onToggle={isTraining || timeLeft > 0 ? () => (isQuarterRunning ? pauseTimer() : timeLeft > 0 ? resumeTimer() : startQuarterTimer(quarterDuration)) : undefined}
     />
   ) : null;
 

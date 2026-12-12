@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { useEffect, useRef, type ReactNode } from "react";
+import { View, Text, TouchableOpacity, Animated, StyleSheet } from "react-native";
 import { formatClock } from "@/hooks/useScoreLayout";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
@@ -9,23 +9,52 @@ type Props = {
   seconds: number;
   /** Digits size, from useScoreLayout: bigger than the scores. */
   fontSize: number;
-  /** Shows ▶ before the digits; pressed to start / resume the clock. */
-  onStart?: () => void;
+  /** The clock is counting down. */
+  running?: boolean;
+  /** Stopped mid-period: the digits blink so the pause can't be missed. */
+  paused?: boolean;
+  /** Shows the ⏸ / ▶ button before the digits: pause, resume or start. */
+  onToggle?: () => void;
   /** Line above the digits (hockey: the period). */
   label?: ReactNode;
-  /** Row under the digits (hockey: start / pause / next period). */
+  /** Row under the digits (hockey: next period). */
   controls?: ReactNode;
   /** Label and controls in a column beside the digits instead of above / under (landscape). */
   horizontal?: boolean;
 };
+
+/** Paused clock: fades in and out, once per second. */
+export const PAUSE_BLINK_MS = 500;
 
 /**
  * The match clock, the biggest text on the screen: during a match players
  * look at the clock more than at the score. Tabular digits so it doesn't
  * jiggle every second; shrinks to fit rather than overflow.
  */
-export default function GameClock({ seconds, fontSize, onStart, label, controls, horizontal = false }: Props) {
+export default function GameClock({
+  seconds, fontSize, running = false, paused = false, onToggle, label, controls, horizontal = false,
+}: Props) {
   const styles = useThemedStyles(makeStyles);
+  const opacity = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (!paused) {
+      opacity.setValue(1);
+      return;
+    }
+    const blink = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 0.25, duration: PAUSE_BLINK_MS, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 1, duration: PAUSE_BLINK_MS, useNativeDriver: true }),
+      ]),
+    );
+    blink.start();
+    return () => {
+      blink.stop();
+      opacity.setValue(1);
+    };
+  }, [paused, opacity]);
+
   const side = label || controls ? (
     <View style={horizontal ? styles.side : styles.stacked}>
       {label}
@@ -33,27 +62,32 @@ export default function GameClock({ seconds, fontSize, onStart, label, controls,
     </View>
   ) : null;
 
+  const toggleLabel = running ? t("clock.pause") : paused ? t("clock.resume") : t("clock.start");
+
   return (
     <View style={[styles.block, horizontal && styles.blockHorizontal]} accessibilityRole="timer">
       {horizontal ? null : side}
       <View style={styles.row}>
-        {onStart && (
+        {onToggle && (
           <TouchableOpacity
-            onPress={onStart}
-            style={styles.start}
+            onPress={onToggle}
+            style={[styles.toggle, running && styles.toggleRunning]}
             accessibilityRole="button"
-            accessibilityLabel={t("clock.start")}
+            accessibilityLabel={toggleLabel}
+            testID="clock-toggle"
           >
-            <Text style={[styles.startText, { fontSize: Math.max(24, fontSize * 0.4) }]}>▶</Text>
+            <Text style={[styles.toggleText, { fontSize: Math.max(24, fontSize * 0.4) }]}>{running ? "⏸" : "▶"}</Text>
           </TouchableOpacity>
         )}
-        <Text
-          style={[styles.digits, { fontSize, lineHeight: fontSize * 1.15 }]}
+        <Animated.Text
+          style={[styles.digits, paused && styles.digitsPaused, { fontSize, lineHeight: fontSize * 1.15, opacity }]}
           numberOfLines={1}
           adjustsFontSizeToFit
+          accessibilityState={{ disabled: paused }}
+          testID="clock-digits"
         >
           {formatClock(seconds)}
-        </Text>
+        </Animated.Text>
       </View>
       {horizontal ? side : controls}
     </View>
@@ -62,12 +96,15 @@ export default function GameClock({ seconds, fontSize, onStart, label, controls,
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
-  block: { alignItems: "center", justifyContent: "center", alignSelf: "stretch" },
-  blockHorizontal: { flexDirection: "row", gap: 12 },
-  stacked: { alignItems: "center" },
-  side: { alignItems: "center", gap: 6 },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "center", maxWidth: "100%" },
-  start: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", marginRight: 8 },
-  startText: { color: "#2ecc71", fontWeight: "bold" },
-  digits: { color: c.scoreText, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
-});
+    block: { alignItems: "center", justifyContent: "center", alignSelf: "stretch" },
+    blockHorizontal: { flexDirection: "row", gap: 12 },
+    stacked: { alignItems: "center" },
+    side: { alignItems: "center", gap: 6 },
+    row: { flexDirection: "row", alignItems: "center", justifyContent: "center", maxWidth: "100%" },
+    toggle: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center", marginRight: 8, borderRadius: 24 },
+    toggleRunning: { opacity: 0.85 },
+    toggleText: { color: "#2ecc71", fontWeight: "bold" },
+    digits: { color: c.scoreText, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
+    // Paused: also struck by a thin underline, visible even mid-blink.
+    digitsPaused: { textDecorationLine: "underline" },
+  });

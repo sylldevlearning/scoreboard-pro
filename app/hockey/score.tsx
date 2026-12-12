@@ -164,27 +164,14 @@ export default function HockeyScore() {
     <GameClock
       seconds={isRunning || timeLeft > 0 ? timeLeft : periodDuration * 60}
       fontSize={clockFont}
+      running={isRunning}
+      paused={!isRunning && timeLeft > 0}
+      // ⏸ pauses; ▶ resumes a paused / restored clock, or starts the period.
+      onToggle={() => (isRunning ? stop() : timeLeft > 0 ? resume() : start(periodDuration))}
       horizontal={isLandscape}
       label={<Text style={styles.periodLabel}>{periodLabel(currentPeriod)}</Text>}
       controls={
       <View style={[styles.timerControls, isLandscape && styles.timerControlsColumn]}>
-        {!isRunning ? (
-          <TouchableOpacity
-            style={styles.timerBtn}
-            onPress={() => (timeLeft > 0 ? resume() : start(periodDuration))}
-          >
-            <Text style={styles.timerBtnText}>
-              {timeLeft > 0 ? t("hockey.resume") : t("hockey.start")}
-            </Text>
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity
-            style={[styles.timerBtn, styles.timerBtnPause]}
-            onPress={stop}
-          >
-            <Text style={styles.timerBtnText}>{t("hockey.pause")}</Text>
-          </TouchableOpacity>
-        )}
         {canGoNextPeriod && (
           <TouchableOpacity
             style={[styles.timerBtn, styles.timerBtnNext]}
@@ -339,7 +326,6 @@ const makeStyles = (c: Theme) =>
     minHeight: 44,
     justifyContent: "center",
   },
-  timerBtnPause: { backgroundColor: "#7a5a1a" },
   timerBtnNext: { backgroundColor: "#1a3a7a" },
   timerBtnText: { color: c.onAccent, fontSize: 13, fontWeight: "bold" },
   inputTitle: {

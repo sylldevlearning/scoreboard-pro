@@ -54,7 +54,9 @@
     "start": "Uhr starten",
     "timeoutBanner": "⏳ Auszeit: %{seconds}s",
     "timeoutButton": "AZ (%{count})",
-    "timeoutLabel": "Auszeit"
+    "timeoutLabel": "Auszeit",
+    "pause": "Uhr anhalten",
+    "resume": "Uhr fortsetzen"
   },
   "settings": {
     "matchMode": "Spielmodus: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Unterzahl",
     "period": "Drittel %{n}",
     "overtime": "Verlängerung",
-    "start": "▶ Start",
-    "resume": "▶ Fortsetzen",
-    "pause": "⏸ Pause",
     "nextPeriod": "Drittel %{n} ▶",
     "nextOvertime": "Verlängerung ▶"
   },

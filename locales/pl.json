@@ -54,7 +54,9 @@
     "start": "Uruchom zegar",
     "timeoutBanner": "⏳ Czas: %{seconds}s",
     "timeoutButton": "CZ (%{count})",
-    "timeoutLabel": "Czas dla drużyny"
+    "timeoutLabel": "Czas dla drużyny",
+    "pause": "Wstrzymaj zegar",
+    "resume": "Wznów zegar"
   },
   "settings": {
     "matchMode": "Tryb meczu: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Osłabienie",
     "period": "Tercja %{n}",
     "overtime": "Dogrywka",
-    "start": "▶ Start",
-    "resume": "▶ Wznów",
-    "pause": "⏸ Pauza",
     "nextPeriod": "Tercja %{n} ▶",
     "nextOvertime": "Dogrywka ▶"
   },

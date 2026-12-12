@@ -67,7 +67,7 @@ export default function RugbyScore() {
   }, [buzzer]);
 
   const {
-    timeLeft, isRunning: isHalfRunning, start: startHalfTimer, resume: resumeTimer,
+    timeLeft, isRunning: isHalfRunning, start: startHalfTimer, resume: resumeTimer, stop: pauseTimer,
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
   } = useGameTimer(playBuzz);
 
@@ -120,8 +120,10 @@ export default function RugbyScore() {
     <GameClock
       seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
       fontSize={clockFont}
-      // A restored clock (timeLeft > 0) goes on; otherwise a new period starts.
-      onStart={isTraining && !isHalfRunning ? () => (timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration)) : undefined}
+      running={isHalfRunning}
+      paused={!isHalfRunning && timeLeft > 0}
+      // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
+      onToggle={isTraining || timeLeft > 0 ? () => (isHalfRunning ? pauseTimer() : timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration)) : undefined}
     />
   ) : null;
 

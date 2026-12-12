@@ -54,7 +54,9 @@
     "start": "开始计时",
     "timeoutBanner": "⏳ 暂停：%{seconds}秒",
     "timeoutButton": "暂停 (%{count})",
-    "timeoutLabel": "暂停"
+    "timeoutLabel": "暂停",
+    "pause": "暂停计时",
+    "resume": "继续计时"
   },
   "settings": {
     "matchMode": "比赛模式：%{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ 以少打多",
     "period": "第%{n}局",
     "overtime": "加时赛",
-    "start": "▶ 开始",
-    "resume": "▶ 继续",
-    "pause": "⏸ 暂停",
     "nextPeriod": "第%{n}局 ▶",
     "nextOvertime": "加时赛 ▶"
   },

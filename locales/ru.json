@@ -54,7 +54,9 @@
     "start": "Запустить секундомер",
     "timeoutBanner": "⏳ Тайм-аут: %{seconds} с",
     "timeoutButton": "ТА (%{count})",
-    "timeoutLabel": "Тайм-аут"
+    "timeoutLabel": "Тайм-аут",
+    "pause": "Поставить таймер на паузу",
+    "resume": "Продолжить таймер"
   },
   "settings": {
     "matchMode": "Режим матча: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Меньшинство",
     "period": "Период %{n}",
     "overtime": "Овертайм",
-    "start": "▶ Старт",
-    "resume": "▶ Продолжить",
-    "pause": "⏸ Пауза",
     "nextPeriod": "Период %{n} ▶",
     "nextOvertime": "Овертайм ▶"
   },

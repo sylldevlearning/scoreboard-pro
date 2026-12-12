@@ -54,7 +54,9 @@
     "start": "Süreyi başlat",
     "timeoutBanner": "⏳ Mola: %{seconds} sn",
     "timeoutButton": "M (%{count})",
-    "timeoutLabel": "Mola"
+    "timeoutLabel": "Mola",
+    "pause": "Süreyi duraklat",
+    "resume": "Süreyi devam ettir"
   },
   "settings": {
     "matchMode": "Maç modu: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Eksik oyuncu",
     "period": "%{n}. periyot",
     "overtime": "Uzatma",
-    "start": "▶ Başlat",
-    "resume": "▶ Devam et",
-    "pause": "⏸ Duraklat",
     "nextPeriod": "%{n}. periyot ▶",
     "nextOvertime": "Uzatma ▶"
   },

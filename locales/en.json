@@ -54,7 +54,9 @@
     "start": "Start the clock",
     "timeoutBanner": "⏳ Timeout: %{seconds}s",
     "timeoutButton": "TO (%{count})",
-    "timeoutLabel": "Timeout"
+    "timeoutLabel": "Timeout",
+    "pause": "Pause the clock",
+    "resume": "Resume the clock"
   },
   "settings": {
     "matchMode": "Match clock: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Short-handed",
     "period": "Period %{n}",
     "overtime": "Overtime",
-    "start": "▶ Start",
-    "resume": "▶ Resume",
-    "pause": "⏸ Pause",
     "nextPeriod": "Period %{n} ▶",
     "nextOvertime": "Overtime ▶"
   },

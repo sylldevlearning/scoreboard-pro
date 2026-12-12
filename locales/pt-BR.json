@@ -54,7 +54,9 @@
     "start": "Iniciar o cronômetro",
     "timeoutBanner": "⏳ Tempo técnico: %{seconds}s",
     "timeoutButton": "TT (%{count})",
-    "timeoutLabel": "Tempo técnico"
+    "timeoutLabel": "Tempo técnico",
+    "pause": "Pausar o cronômetro",
+    "resume": "Retomar o cronômetro"
   },
   "settings": {
     "matchMode": "Modo partida: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Inferioridade",
     "period": "Período %{n}",
     "overtime": "Prorrogação",
-    "start": "▶ Iniciar",
-    "resume": "▶ Retomar",
-    "pause": "⏸ Pausar",
     "nextPeriod": "Período %{n} ▶",
     "nextOvertime": "Prorrogação ▶"
   },

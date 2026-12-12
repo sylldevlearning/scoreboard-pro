@@ -54,7 +54,9 @@
     "start": "タイマーを開始",
     "timeoutBanner": "⏳ タイムアウト：%{seconds}秒",
     "timeoutButton": "TO (%{count})",
-    "timeoutLabel": "タイムアウト"
+    "timeoutLabel": "タイムアウト",
+    "pause": "タイマーを一時停止",
+    "resume": "タイマーを再開"
   },
   "settings": {
     "matchMode": "試合モード：%{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ ショートハンド",
     "period": "第%{n}ピリオド",
     "overtime": "延長戦",
-    "start": "▶ 開始",
-    "resume": "▶ 再開",
-    "pause": "⏸ 一時停止",
     "nextPeriod": "第%{n}ピリオド ▶",
     "nextOvertime": "延長戦 ▶"
   },

@@ -1,4 +1,5 @@
 import { renderHook, act } from "@testing-library/react-native";
+import { AppState } from "react-native";
 import { useGameTimer, TIMER_TICK_MS } from "@/hooks/useGameTimer";
 
 describe("useGameTimer", () => {
@@ -194,5 +195,24 @@ describe("useGameTimer", () => {
     act(() => { jest.advanceTimersByTime(18000); });
     expect(result.current.timeLeft).toBe(0);
     expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("a paused clock stays paused through background / foreground", () => {
+    const { result } = renderHook(() => useGameTimer());
+    act(() => { result.current.start(10); });
+    act(() => { jest.advanceTimersByTime(30_000); });
+    act(() => { result.current.stop(); });
+    const paused = result.current.timeLeft;
+
+    // the app goes to the background for 5 minutes, then comes back
+    const handlers = (AppState.addEventListener as jest.Mock).mock.calls.map((c) => c[1]);
+    act(() => { handlers.forEach((h) => h("background")); });
+    act(() => { jest.advanceTimersByTime(300_000); });
+    act(() => { handlers.forEach((h) => h("active")); });
+
+    expect(result.current.isRunning).toBe(false);
+    expect(result.current.timeLeft).toBe(paused);
+    // and it is saved paused, at the same point
+    expect(result.current.getSnapshot()).toEqual({ durationMs: 600_000, elapsedMs: 30_000 });
   });
 });

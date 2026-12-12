@@ -54,7 +54,9 @@
     "start": "Avvia il cronometro",
     "timeoutBanner": "⏳ Time-out: %{seconds}s",
     "timeoutButton": "TO (%{count})",
-    "timeoutLabel": "Time-out"
+    "timeoutLabel": "Time-out",
+    "pause": "Metti in pausa il cronometro",
+    "resume": "Riprendi il cronometro"
   },
   "settings": {
     "matchMode": "Modalità partita: %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Inferiorità",
     "period": "Periodo %{n}",
     "overtime": "Supplementare",
-    "start": "▶ Avvia",
-    "resume": "▶ Riprendi",
-    "pause": "⏸ Pausa",
     "nextPeriod": "Periodo %{n} ▶",
     "nextOvertime": "Supplementare ▶"
   },

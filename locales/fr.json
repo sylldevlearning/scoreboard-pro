@@ -54,7 +54,9 @@
     "start": "Démarrer le chrono",
     "timeoutBanner": "⏳ Temps mort : %{seconds}s",
     "timeoutButton": "T (%{count})",
-    "timeoutLabel": "Temps mort"
+    "timeoutLabel": "Temps mort",
+    "pause": "Mettre le chrono en pause",
+    "resume": "Reprendre le chrono"
   },
   "settings": {
     "matchMode": "Mode match : %{value}",
@@ -98,9 +100,6 @@
     "shortHanded": "⬇ Infériorité",
     "period": "Période %{n}",
     "overtime": "Prolongation",
-    "start": "▶ Démarrer",
-    "resume": "▶ Reprendre",
-    "pause": "⏸ Pause",
     "nextPeriod": "Période %{n} ▶",
     "nextOvertime": "Prolongation ▶"
   },
