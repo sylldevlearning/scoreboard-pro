@@ -106,7 +106,9 @@ export default function RootLayout() {
         </ContentSizeContext.Provider>
       </View>
 
-      {canShowAds && BannerAd && BannerAdSize ? (
+      {/* The banner only sits on the home screen (sport selection): never
+          under the scores, where it was in the way during a match. */}
+      {canShowAds && BannerAd && BannerAdSize && pathname === "/" ? (
         <View style={styles.bannerContainer}>
           <BannerAd key={bannerSize} unitId={bannerUnitId} size={bannerSize} />
         </View>
