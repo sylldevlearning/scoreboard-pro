@@ -29,6 +29,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { getSetTarget, isMatchWon, isSetWon } from "@/utils/scoring/volleyball";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import TeamColorPicker from "@/components/TeamColorPicker";
+import { useTeamColors } from "@/hooks/useTeamColors";
 
 const volleyballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.volleyWarning"), emoji: "🟨", color: "#f1c40f" },
@@ -51,6 +53,7 @@ const TIMEOUT_MINUTES = 0.5;
 
 export default function VolleyballScore() {
   const styles = useThemedStyles(makeStyles);
+  const { colors: teamColors } = useTeamColors("volleyball");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -202,6 +205,7 @@ export default function VolleyballScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
+        <TeamColorPicker sport="volleyball" teamA={teamA} teamB={teamB} />
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.startScore")}</Text>
@@ -282,6 +286,7 @@ export default function VolleyballScore() {
           <TeamPanel
             key={team}
             side={team}
+            color={teamColors[team]}
             isLandscape={isLandscape}
             flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}

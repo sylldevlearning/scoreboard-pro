@@ -138,5 +138,18 @@
     "dark": "ダーク",
     "light": "ライト",
     "outdoor": "屋外"
+  },
+  "colors": {
+    "title": "チームカラー",
+    "red": "赤",
+    "blue": "青",
+    "green": "緑",
+    "yellow": "黄",
+    "white": "白",
+    "black": "黒",
+    "orange": "オレンジ",
+    "purple": "紫",
+    "pink": "ピンク",
+    "cyan": "シアン"
   }
 }

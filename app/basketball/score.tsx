@@ -23,6 +23,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import TeamColorPicker from "@/components/TeamColorPicker";
+import { useTeamColors } from "@/hooks/useTeamColors";
 
 type BasketballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
@@ -35,6 +37,7 @@ const TIMEOUT_MINUTES = 0.5;
 
 export default function BasketScore() {
   const styles = useThemedStyles(makeStyles);
+  const { colors: teamColors } = useTeamColors("basketball");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -149,6 +152,7 @@ export default function BasketScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
+        <TeamColorPicker sport="basketball" teamA={teamA} teamB={teamB} />
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.quarterDuration")}</Text>
@@ -200,6 +204,7 @@ export default function BasketScore() {
           <TeamPanel
             key={team}
             side={team}
+            color={teamColors[team]}
             isLandscape={isLandscape}
             flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}

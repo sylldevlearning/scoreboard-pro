@@ -29,6 +29,8 @@ import {
 } from "@/utils/scoring/tennis";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import TeamColorPicker from "@/components/TeamColorPicker";
+import { useTeamColors } from "@/hooks/useTeamColors";
 
 type TennisSave = {
   scoreA: TennisScore; scoreB: TennisScore;
@@ -42,6 +44,7 @@ type TennisSave = {
 
 export default function TennisScore() {
   const styles = useThemedStyles(makeStyles);
+  const { colors: teamColors } = useTeamColors("tennis");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -149,6 +152,7 @@ export default function TennisScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
+        <TeamColorPicker sport="tennis" teamA={teamA} teamB={teamB} />
         <TextInput placeholder={t("common.playerAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.playerBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.setsToWin")}</Text>
@@ -199,6 +203,7 @@ export default function TennisScore() {
       <View style={[styles.scoresWrapper, isLandscape && styles.scoresWrapperLandscape, isFlipped && flippedRow]}>
         <TeamPanel
           side="A"
+          color={teamColors.A}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
@@ -217,6 +222,7 @@ export default function TennisScore() {
         {isLandscape && history}
         <TeamPanel
           side="B"
+          color={teamColors.B}
           isLandscape={isLandscape}
           flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}

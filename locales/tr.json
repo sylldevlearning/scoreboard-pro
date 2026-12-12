@@ -138,5 +138,18 @@
     "dark": "Koyu",
     "light": "Açık",
     "outdoor": "Güneş"
+  },
+  "colors": {
+    "title": "Takım renkleri",
+    "red": "Kırmızı",
+    "blue": "Mavi",
+    "green": "Yeşil",
+    "yellow": "Sarı",
+    "white": "Beyaz",
+    "black": "Siyah",
+    "orange": "Turuncu",
+    "purple": "Mor",
+    "pink": "Pembe",
+    "cyan": "Camgöbeği"
   }
 }

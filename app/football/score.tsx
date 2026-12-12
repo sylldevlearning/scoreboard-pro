@@ -29,6 +29,8 @@ import { applyScoreDelta } from "@/utils/scoring/common";
 import { shouldAddAutoRed } from "@/utils/scoring/football";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import TeamColorPicker from "@/components/TeamColorPicker";
+import { useTeamColors } from "@/hooks/useTeamColors";
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -43,6 +45,7 @@ type FootballSave = {
 
 export default function FootballScore() {
   const styles = useThemedStyles(makeStyles);
+  const { colors: teamColors } = useTeamColors("football");
   const c = useTheme();
   // Keep the screen on for the whole match; released when leaving the screen.
   useKeepAwake();
@@ -134,6 +137,7 @@ export default function FootballScore() {
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
+        <TeamColorPicker sport="football" teamA={teamA} teamB={teamB} />
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>
@@ -163,6 +167,7 @@ export default function FootballScore() {
           <TeamPanel
             key={team}
             side={team}
+            color={teamColors[team]}
             isLandscape={isLandscape}
             flipped={isFlipped}
             title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{name}</Text>}

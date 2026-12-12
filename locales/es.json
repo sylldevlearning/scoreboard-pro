@@ -138,5 +138,18 @@
     "dark": "Oscuro",
     "light": "Claro",
     "outdoor": "Sol"
+  },
+  "colors": {
+    "title": "Colores de los equipos",
+    "red": "Rojo",
+    "blue": "Azul",
+    "green": "Verde",
+    "yellow": "Amarillo",
+    "white": "Blanco",
+    "black": "Negro",
+    "orange": "Naranja",
+    "purple": "Morado",
+    "pink": "Rosa",
+    "cyan": "Cian"
   }
 }

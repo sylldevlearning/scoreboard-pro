@@ -138,5 +138,18 @@
     "dark": "Dark",
     "light": "Light",
     "outdoor": "Sun"
+  },
+  "colors": {
+    "title": "Team colours",
+    "red": "Red",
+    "blue": "Blue",
+    "green": "Green",
+    "yellow": "Yellow",
+    "white": "White",
+    "black": "Black",
+    "orange": "Orange",
+    "purple": "Purple",
+    "pink": "Pink",
+    "cyan": "Cyan"
   }
 }

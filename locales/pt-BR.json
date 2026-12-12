@@ -138,5 +138,18 @@
     "dark": "Escuro",
     "light": "Claro",
     "outdoor": "Sol"
+  },
+  "colors": {
+    "title": "Cores dos times",
+    "red": "Vermelho",
+    "blue": "Azul",
+    "green": "Verde",
+    "yellow": "Amarelo",
+    "white": "Branco",
+    "black": "Preto",
+    "orange": "Laranja",
+    "purple": "Roxo",
+    "pink": "Rosa",
+    "cyan": "Ciano"
   }
 }

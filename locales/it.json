@@ -138,5 +138,18 @@
     "dark": "Scuro",
     "light": "Chiaro",
     "outdoor": "Sole"
+  },
+  "colors": {
+    "title": "Colori delle squadre",
+    "red": "Rosso",
+    "blue": "Blu",
+    "green": "Verde",
+    "yellow": "Giallo",
+    "white": "Bianco",
+    "black": "Nero",
+    "orange": "Arancione",
+    "purple": "Viola",
+    "pink": "Rosa",
+    "cyan": "Ciano"
   }
 }
