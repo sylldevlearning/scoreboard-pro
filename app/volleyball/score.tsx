@@ -29,6 +29,11 @@ import TeamPanel from "@/components/TeamPanel";
 import { getSetTarget, isMatchWon, isSetWon } from "@/utils/scoring/volleyball";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
+
+/** Hold a score this long to show it full screen (a tap still scores). */
+const ZOOM_LONG_PRESS_MS = 500;
 
 const volleyballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.volleyWarning"), emoji: "🟨", color: "#f1c40f" },
@@ -95,6 +100,8 @@ export default function VolleyballScore() {
   const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -199,6 +206,7 @@ export default function VolleyballScore() {
 
   return (
     <ScoreScreen>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -294,6 +302,9 @@ export default function VolleyballScore() {
             score={
               <TouchableOpacity
                 onPress={() => handleScoreChange(team, 1)}
+                onLongPress={zoom.open}
+                delayLongPress={ZOOM_LONG_PRESS_MS}
+                accessibilityHint={t("zoom.hint")}
                 style={!isLandscape && styles.scoreContainer}
               >
                 <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>

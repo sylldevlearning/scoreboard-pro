@@ -148,7 +148,7 @@
     "sportTitle": "Elige tu deporte",
     "sportText": "Toca un deporte en la pantalla de inicio para abrir su marcador.",
     "scoreTitle": "Toca para anotar",
-    "scoreText": "Toca el marcador de un equipo para sumar un punto. La goma lo quita.",
+    "scoreText": "Toca el marcador de un equipo para sumar un punto. La goma lo quita. Mantén pulsado un marcador para verlo a pantalla completa.",
     "customTitle": "Personalízalo",
     "customText": "En el menú ☰: tema (oscuro, claro, pleno sol), colores del marcador y nombres de los equipos.",
     "readyTitle": "Todo listo",
@@ -171,5 +171,9 @@
     "start": "Iniciar el tiempo añadido",
     "stop": "Detener el tiempo añadido",
     "reset": "Poner a cero el tiempo añadido"
+  },
+  "zoom": {
+    "hint": "Pulsación larga: ver el marcador a pantalla completa",
+    "close": "Toca para volver"
   }
 }

@@ -32,6 +32,11 @@ import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
+
+/** Hold a score this long to show it full screen (a tap still scores). */
+const ZOOM_LONG_PRESS_MS = 500;
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -85,6 +90,8 @@ export default function FootballScore() {
   const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
 
   const { cards, addCard, getCardCount, resetCards, restoreCards } = useCardManager();
 
@@ -152,6 +159,7 @@ export default function FootballScore() {
 
   return (
     <ScoreScreen>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -194,7 +202,7 @@ export default function FootballScore() {
               </TouchableOpacity>
             }
             score={
-              <TouchableOpacity onPress={() => handleScore(team, 1)}>
+              <TouchableOpacity onPress={() => handleScore(team, 1)} onLongPress={zoom.open} delayLongPress={ZOOM_LONG_PRESS_MS} accessibilityHint={t("zoom.hint")}>
                 <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>
               </TouchableOpacity>
             }

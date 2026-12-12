@@ -148,7 +148,7 @@
     "sportTitle": "Choisis ton sport",
     "sportText": "Touche un sport sur l'accueil pour ouvrir son tableau de score.",
     "scoreTitle": "Touche pour marquer",
-    "scoreText": "Touche le score d'une équipe pour ajouter un point. La gomme en retire un.",
+    "scoreText": "Touche le score d'une équipe pour ajouter un point. La gomme en retire un. Appui long sur un score pour l'afficher en plein écran.",
     "customTitle": "Personnalise",
     "customText": "Dans le menu ☰ : thème (sombre, clair, plein soleil), couleurs du score et noms des équipes.",
     "readyTitle": "Tu es prêt",
@@ -171,5 +171,9 @@
     "start": "Démarrer le temps additionnel",
     "stop": "Arrêter le temps additionnel",
     "reset": "Remettre le temps additionnel à zéro"
+  },
+  "zoom": {
+    "hint": "Appui long : afficher le score en plein écran",
+    "close": "Touchez pour revenir"
   }
 }

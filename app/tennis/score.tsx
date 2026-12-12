@@ -29,6 +29,11 @@ import {
 } from "@/utils/scoring/tennis";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
+
+/** Hold a score this long to show it full screen (a tap still scores). */
+const ZOOM_LONG_PRESS_MS = 500;
 
 type TennisSave = {
   scoreA: TennisScore; scoreB: TennisScore;
@@ -65,6 +70,8 @@ export default function TennisScore() {
   const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<TennisSave>("tennis");
 
   useEffect(() => {
@@ -146,6 +153,7 @@ export default function TennisScore() {
 
   return (
     <ScoreScreen style={styles.container}>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[String(scoreA), String(scoreB)]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
@@ -203,7 +211,7 @@ export default function TennisScore() {
           flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
           score={
-            <TouchableOpacity onPress={() => handlePoint("A")} style={!isLandscape && styles.scoreContainer}>
+            <TouchableOpacity onPress={() => handlePoint("A")} onLongPress={zoom.open} delayLongPress={ZOOM_LONG_PRESS_MS} accessibilityHint={t("zoom.hint")} style={!isLandscape && styles.scoreContainer}>
               <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreA}</Text>
             </TouchableOpacity>
           }
@@ -221,7 +229,7 @@ export default function TennisScore() {
           flipped={isFlipped}
           title={<Text style={[styles.teamName, isLandscape && styles.teamNameLandscape]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}
           score={
-            <TouchableOpacity onPress={() => handlePoint("B")} style={!isLandscape && styles.scoreContainer}>
+            <TouchableOpacity onPress={() => handlePoint("B")} onLongPress={zoom.open} delayLongPress={ZOOM_LONG_PRESS_MS} accessibilityHint={t("zoom.hint")} style={!isLandscape && styles.scoreContainer}>
               <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreB}</Text>
             </TouchableOpacity>
           }

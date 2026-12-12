@@ -30,6 +30,8 @@ import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
 
 const rugbyCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
@@ -84,6 +86,8 @@ export default function RugbyScore() {
   const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
 
   const { cards, addCard, resetCards, restoreCards, getPlayersOnField } = useCardManager(isHalfRunning);
 
@@ -148,6 +152,7 @@ export default function RugbyScore() {
 
   return (
     <ScoreScreen>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
       <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
@@ -201,7 +206,7 @@ export default function RugbyScore() {
                 <MaterialCommunityIcons name="eraser" size={28} color={c.scoreText} />
               </TouchableOpacity>
             }
-            score={<Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{score}</Text>}
+            score={<Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>{score}</Text>}
             actions={
               <>
                 {/* buttons in a row in portrait, a 2-column grid in landscape */}

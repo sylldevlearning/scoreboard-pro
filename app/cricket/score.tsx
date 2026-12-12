@@ -23,6 +23,8 @@ import { addWicket, correctWicket, getChaseResult, getFinalResult, nextBattingTe
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
 
 type CricketSave = {
   teamA: string; teamB: string;
@@ -59,6 +61,8 @@ export default function CricketScore() {
   const { isLandscape, scoreFont } = useScoreLayout();
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -159,6 +163,7 @@ export default function CricketScore() {
 
   return (
     <ScoreScreen style={[styles.container, isLandscape && styles.containerLandscape]}>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[`${runsA}/${wicketsA}`, `${runsB}/${wicketsB}`]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -231,9 +236,9 @@ export default function CricketScore() {
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamA}</Text>}
           score={
             isLandscape ? (
-              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit>{runsA}/{wicketsA}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>{runsA}/{wicketsA}</Text>
             ) : (
-              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit>🏏 {runsA}/{wicketsA} ({oversA})</Text>
+              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>🏏 {runsA}/{wicketsA} ({oversA})</Text>
             )
           }
           meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversA })}</Text>}
@@ -278,9 +283,9 @@ export default function CricketScore() {
           title={<Text style={styles.teamName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{teamB}</Text>}
           score={
             isLandscape ? (
-              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit>{runsB}/{wicketsB}</Text>
+              <Text style={[styles.score, { fontSize: scoreFont * 0.6 }]} numberOfLines={1} adjustsFontSizeToFit onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>{runsB}/{wicketsB}</Text>
             ) : (
-              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit>🏏 {runsB}/{wicketsB} ({oversB})</Text>
+              <Text style={styles.score} numberOfLines={1} adjustsFontSizeToFit onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>🏏 {runsB}/{wicketsB} ({oversB})</Text>
             )
           }
           meta={isLandscape && <Text style={styles.oversLabel}>{t("cricket.overs", { count: oversB })}</Text>}

@@ -148,7 +148,7 @@
     "sportTitle": "Choose your sport",
     "sportText": "Tap a sport on the home screen to open its scoreboard.",
     "scoreTitle": "Tap to score",
-    "scoreText": "Tap a team's score to add a point. The eraser takes one back.",
+    "scoreText": "Tap a team's score to add a point. The eraser takes one back. Long press a score to show it full screen.",
     "customTitle": "Make it yours",
     "customText": "In the ☰ menu: theme (dark, light, full sun), score colours and team names.",
     "readyTitle": "You're ready",
@@ -171,5 +171,9 @@
     "start": "Start counting added time",
     "stop": "Stop counting added time",
     "reset": "Reset added time"
+  },
+  "zoom": {
+    "hint": "Long press: show the score full screen",
+    "close": "Tap to go back"
   }
 }

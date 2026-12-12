@@ -148,7 +148,7 @@
     "sportTitle": "Scegli il tuo sport",
     "sportText": "Tocca uno sport nella schermata iniziale per aprire il tabellone.",
     "scoreTitle": "Tocca per segnare",
-    "scoreText": "Tocca il punteggio di una squadra per aggiungere un punto. La gomma lo toglie.",
+    "scoreText": "Tocca il punteggio di una squadra per aggiungere un punto. La gomma lo toglie. Tieni premuto un punteggio per vederlo a schermo intero.",
     "customTitle": "Personalizza",
     "customText": "Nel menu ☰: tema (scuro, chiaro, pieno sole), colori del punteggio e nomi delle squadre.",
     "readyTitle": "Sei pronto",
@@ -171,5 +171,9 @@
     "start": "Avvia il recupero",
     "stop": "Ferma il recupero",
     "reset": "Azzera il recupero"
+  },
+  "zoom": {
+    "hint": "Pressione lunga: punteggio a schermo intero",
+    "close": "Tocca per tornare"
   }
 }

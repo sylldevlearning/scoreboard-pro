@@ -41,6 +41,11 @@ import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
+
+/** Hold a score this long to show it full screen (a tap still scores). */
+const ZOOM_LONG_PRESS_MS = 500;
 
 type HockeySave = {
   scoreA: number;
@@ -73,6 +78,8 @@ export default function HockeyScore() {
   });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
   const {
     save,
     resume: resumeSave,
@@ -213,6 +220,7 @@ export default function HockeyScore() {
 
   return (
     <ScoreScreen style={styles.container}>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -276,7 +284,7 @@ export default function HockeyScore() {
             </TouchableOpacity>
           }
           score={
-            <TouchableOpacity onPress={() => handleScore("A", 1)}>
+            <TouchableOpacity onPress={() => handleScore("A", 1)} onLongPress={zoom.open} delayLongPress={ZOOM_LONG_PRESS_MS} accessibilityHint={t("zoom.hint")}>
               <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreA}</Text>
             </TouchableOpacity>
           }
@@ -302,7 +310,7 @@ export default function HockeyScore() {
             </TouchableOpacity>
           }
           score={
-            <TouchableOpacity onPress={() => handleScore("B", 1)}>
+            <TouchableOpacity onPress={() => handleScore("B", 1)} onLongPress={zoom.open} delayLongPress={ZOOM_LONG_PRESS_MS} accessibilityHint={t("zoom.hint")}>
               <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreB}</Text>
             </TouchableOpacity>
           }

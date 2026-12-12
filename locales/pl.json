@@ -148,7 +148,7 @@
     "sportTitle": "Wybierz sport",
     "sportText": "Dotknij sportu na ekranie głównym, aby otworzyć jego tablicę wyników.",
     "scoreTitle": "Dotknij, aby zdobyć punkt",
-    "scoreText": "Dotknij wyniku drużyny, aby dodać punkt. Gumka go cofa.",
+    "scoreText": "Dotknij wyniku drużyny, aby dodać punkt. Gumka go cofa. Przytrzymaj wynik, aby zobaczyć go na pełnym ekranie.",
     "customTitle": "Dostosuj",
     "customText": "W menu ☰: motyw (ciemny, jasny, słońce), kolory wyniku i nazwy drużyn.",
     "readyTitle": "Gotowe",
@@ -171,5 +171,9 @@
     "start": "Uruchom doliczony czas",
     "stop": "Zatrzymaj doliczony czas",
     "reset": "Wyzeruj doliczony czas"
+  },
+  "zoom": {
+    "hint": "Przytrzymaj: wynik na pełnym ekranie",
+    "close": "Dotknij, aby wrócić"
   }
 }

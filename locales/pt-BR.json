@@ -148,7 +148,7 @@
     "sportTitle": "Escolha seu esporte",
     "sportText": "Toque em um esporte na tela inicial para abrir o placar.",
     "scoreTitle": "Toque para marcar",
-    "scoreText": "Toque no placar de um time para somar um ponto. A borracha tira um.",
+    "scoreText": "Toque no placar de um time para somar um ponto. A borracha tira um. Toque longo no placar para vê-lo em tela cheia.",
     "customTitle": "Personalize",
     "customText": "No menu ☰: tema (escuro, claro, sol forte), cores do placar e nomes dos times.",
     "readyTitle": "Tudo pronto",
@@ -171,5 +171,9 @@
     "start": "Iniciar os acréscimos",
     "stop": "Parar os acréscimos",
     "reset": "Zerar os acréscimos"
+  },
+  "zoom": {
+    "hint": "Toque longo: ver o placar em tela cheia",
+    "close": "Toque para voltar"
   }
 }

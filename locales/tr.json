@@ -148,7 +148,7 @@
     "sportTitle": "Sporunu seç",
     "sportText": "Skor tabelasını açmak için ana ekranda bir spora dokun.",
     "scoreTitle": "Sayı için dokun",
-    "scoreText": "Bir sayı eklemek için takımın skoruna dokun. Silgi bir sayı geri alır.",
+    "scoreText": "Bir sayı eklemek için takımın skoruna dokun. Silgi bir sayı geri alır. Tam ekran için skora uzun bas.",
     "customTitle": "Kişiselleştir",
     "customText": "☰ menüsünde: tema (koyu, açık, güneş), skor renkleri ve takım adları.",
     "readyTitle": "Hazırsın",
@@ -171,5 +171,9 @@
     "start": "Uzatma süresini başlat",
     "stop": "Uzatma süresini durdur",
     "reset": "Uzatma süresini sıfırla"
+  },
+  "zoom": {
+    "hint": "Uzun bas: skoru tam ekran göster",
+    "close": "Geri dönmek için dokun"
   }
 }

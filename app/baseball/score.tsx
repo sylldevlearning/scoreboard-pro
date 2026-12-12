@@ -21,6 +21,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyInningScore, emptyInnings, parseInningsInput, totalRuns } from "@/utils/scoring/baseball";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
+import ScoreZoom from "@/components/ScoreZoom";
+import { useScoreZoom } from "@/hooks/useScoreZoom";
 
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
@@ -40,6 +42,8 @@ export default function BaseballScore() {
   // Phone turned 180° towards the players: swap the two table rows to keep
   // each team on the same physical edge of the phone.
   const isFlipped = useFlippedLayout(isLandscape);
+  // Long press on a score: both scores full screen for a few seconds.
+  const zoom = useScoreZoom();
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<BaseballSave>("baseball");
 
   useEffect(() => {
@@ -93,6 +97,7 @@ export default function BaseballScore() {
 
   return (
     <ScoreScreen>
+      <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[total(scoresA), total(scoresB)]} isLandscape={isLandscape} flipped={isFlipped} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -156,7 +161,7 @@ export default function BaseballScore() {
                   </TouchableOpacity>
                 </View>
               ))}
-              <Text style={[cell, styles.total]}>{total(scores)}</Text>
+              <Text style={[cell, styles.total]} onLongPress={zoom.open} accessibilityHint={t("zoom.hint")}>{total(scores)}</Text>
             </View>
           ))}
         </View>

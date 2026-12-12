@@ -148,7 +148,7 @@
     "sportTitle": "Wähle deine Sportart",
     "sportText": "Tippe auf dem Startbildschirm auf eine Sportart, um ihre Anzeigetafel zu öffnen.",
     "scoreTitle": "Tippen zum Punkten",
-    "scoreText": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Der Radierer nimmt ihn zurück.",
+    "scoreText": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Der Radierer nimmt ihn zurück. Lange auf einen Spielstand drücken: Vollbild.",
     "customTitle": "Mach sie zu deiner",
     "customText": "Im Menü ☰: Design (dunkel, hell, Sonne), Farben der Anzeige und Teamnamen.",
     "readyTitle": "Alles bereit",
@@ -171,5 +171,9 @@
     "start": "Nachspielzeit starten",
     "stop": "Nachspielzeit anhalten",
     "reset": "Nachspielzeit zurücksetzen"
+  },
+  "zoom": {
+    "hint": "Lange drücken: Spielstand im Vollbild",
+    "close": "Tippen zum Zurückkehren"
   }
 }
