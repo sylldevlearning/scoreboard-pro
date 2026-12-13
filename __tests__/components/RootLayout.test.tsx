@@ -1,5 +1,5 @@
 import React from "react";
-import { render, waitFor } from "@testing-library/react-native";
+import { render, waitFor, fireEvent } from "@testing-library/react-native";
 import RootLayout from "@/app/_layout";
 
 let mockPathname = "/";
@@ -49,15 +49,41 @@ describe("<RootLayout> orientation", () => {
 
   beforeEach(() => (ScreenOrientation.lockAsync as jest.Mock).mockClear());
 
-  it("score screens follow the phone by default", async () => {
+  it("score screens open locked in landscape (the sensor never switches to portrait)", async () => {
     mockPathname = "/football/score";
     render(<RootLayout />);
-    await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenCalledWith("ALL"));
+    await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenCalledWith("LANDSCAPE"));
+    expect(ScreenOrientation.lockAsync).not.toHaveBeenCalledWith("ALL");
+    expect(ScreenOrientation.unlockAsync).not.toHaveBeenCalled();
   });
 
   it("the home screen stays in portrait", async () => {
     mockPathname = "/";
     render(<RootLayout />);
     await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenCalledWith("PORTRAIT_UP"));
+  });
+});
+
+describe("<RootLayout> 🔄 button", () => {
+  const ScreenOrientation = require("expo-screen-orientation");
+
+  it("locks the score screen in portrait, then back in landscape", async () => {
+    mockPathname = "/basketball/score";
+    const RotateButton = require("@/components/RotateButton").default;
+    // Render the button inside the layout's provider through the Slot.
+    const router = require("expo-router");
+    const original = router.Slot;
+    router.Slot = () => <RotateButton />;
+    try {
+      (ScreenOrientation.lockAsync as jest.Mock).mockClear();
+      const { getByTestId } = render(<RootLayout />);
+      await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenLastCalledWith("LANDSCAPE"));
+      fireEvent.press(getByTestId("rotate-button"));
+      await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenLastCalledWith("PORTRAIT_UP"));
+      fireEvent.press(getByTestId("rotate-button"));
+      await waitFor(() => expect(ScreenOrientation.lockAsync).toHaveBeenLastCalledWith("LANDSCAPE"));
+    } finally {
+      router.Slot = original;
+    }
   });
 });

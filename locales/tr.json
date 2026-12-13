@@ -129,8 +129,8 @@
     "total": "Toplam"
   },
   "orientation": {
-    "lock": "Yönü kilitle",
-    "unlock": "Yön kilidini aç"
+    "toPortrait": "Dikey moda geç",
+    "toLandscape": "Yatay moda geç"
   },
   "theme": {
     "title": "Tema",
@@ -150,7 +150,7 @@
     "scoreTitle": "Sayı için dokun",
     "scoreText": "Bir sayı eklemek için takımın skoruna dokun. Silgi bir sayı geri alır. Tam ekran için skora uzun bas.",
     "customTitle": "Kişiselleştir",
-    "customText": "☰ menüsünde: tema (koyu, açık, güneş), skor renkleri ve takım adları.",
+    "customText": "☰ menüsünde: tema (koyu, açık, güneş), skor renkleri ve takım adları. 🔄 yatay ve dikey arasında geçiş yapar.",
     "readyTitle": "Hazırsın",
     "readyText": "Maçın otomatik olarak kaydedilir. İyi maçlar!",
     "replay": "Eğitimi tekrar izle"

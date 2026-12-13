@@ -129,8 +129,8 @@
     "total": "Total"
   },
   "orientation": {
-    "lock": "Travar a orientação",
-    "unlock": "Destravar a orientação"
+    "toPortrait": "Mudar para retrato",
+    "toLandscape": "Mudar para paisagem"
   },
   "theme": {
     "title": "Tema",
@@ -150,7 +150,7 @@
     "scoreTitle": "Toque para marcar",
     "scoreText": "Toque no placar de um time para somar um ponto. A borracha tira um. Toque longo no placar para vê-lo em tela cheia.",
     "customTitle": "Personalize",
-    "customText": "No menu ☰: tema (escuro, claro, sol forte), cores do placar e nomes dos times.",
+    "customText": "No menu ☰: tema (escuro, claro, sol forte), cores do placar e nomes dos times. 🔄 alterna entre paisagem e retrato.",
     "readyTitle": "Tudo pronto",
     "readyText": "Sua partida é salva automaticamente. Bom jogo!",
     "replay": "Ver o tutorial de novo"

@@ -129,8 +129,8 @@
     "total": "Total"
   },
   "orientation": {
-    "lock": "Bloquear la orientación",
-    "unlock": "Desbloquear la orientación"
+    "toPortrait": "Cambiar a vertical",
+    "toLandscape": "Cambiar a horizontal"
   },
   "theme": {
     "title": "Tema",
@@ -150,7 +150,7 @@
     "scoreTitle": "Toca para anotar",
     "scoreText": "Toca el marcador de un equipo para sumar un punto. La goma lo quita. Mantén pulsado un marcador para verlo a pantalla completa.",
     "customTitle": "Personalízalo",
-    "customText": "En el menú ☰: tema (oscuro, claro, pleno sol), colores del marcador y nombres de los equipos.",
+    "customText": "En el menú ☰: tema (oscuro, claro, pleno sol), colores del marcador y nombres de los equipos. 🔄 cambia entre horizontal y vertical.",
     "readyTitle": "Todo listo",
     "readyText": "Tu partido se guarda automáticamente. ¡Buen partido!",
     "replay": "Ver el tutorial de nuevo"

@@ -129,8 +129,8 @@
     "total": "Total"
   },
   "orientation": {
-    "lock": "Lock the orientation",
-    "unlock": "Unlock the orientation"
+    "toPortrait": "Switch to portrait",
+    "toLandscape": "Switch to landscape"
   },
   "theme": {
     "title": "Theme",
@@ -150,7 +150,7 @@
     "scoreTitle": "Tap to score",
     "scoreText": "Tap a team's score to add a point. The eraser takes one back. Long press a score to show it full screen.",
     "customTitle": "Make it yours",
-    "customText": "In the ☰ menu: theme (dark, light, full sun), score colours and team names.",
+    "customText": "In the ☰ menu: theme (dark, light, full sun), score colours and team names. 🔄 switches between landscape and portrait.",
     "readyTitle": "You're ready",
     "readyText": "Your match is saved automatically. Have a good game!",
     "replay": "Replay the tutorial"

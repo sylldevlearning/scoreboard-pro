@@ -129,8 +129,8 @@
     "total": "总计"
   },
   "orientation": {
-    "lock": "锁定屏幕方向",
-    "unlock": "解锁屏幕方向"
+    "toPortrait": "切换为竖屏",
+    "toLandscape": "切换为横屏"
   },
   "theme": {
     "title": "主题",
@@ -150,7 +150,7 @@
     "scoreTitle": "点击得分",
     "scoreText": "点击队伍的比分即可加一分，橡皮擦可撤回一分。长按比分可全屏显示。",
     "customTitle": "个性化",
-    "customText": "在 ☰ 菜单中：主题（深色、浅色、户外）、比分颜色和队名。",
+    "customText": "在 ☰ 菜单中：主题（深色、浅色、户外）、比分颜色和队名。🔄 可在横屏和竖屏之间切换。",
     "readyTitle": "准备就绪",
     "readyText": "比赛会自动保存。比赛愉快！",
     "replay": "重新观看教程"

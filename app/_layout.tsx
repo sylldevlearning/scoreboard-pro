@@ -68,7 +68,7 @@ export default function RootLayout() {
 function RootContent() {
   const styles = useThemedStyles(makeStyles);
   const theme = useTheme();
-  const { settings, update, loaded: settingsLoaded } = useAppSettings();
+  const { settings, update, loaded: settingsLoaded, scoreOrientation } = useAppSettings();
   const pathname = usePathname();
   const [canShowAds, setCanShowAds] = useState(false);
   const [contentSize, setContentSize] = useState<{ width: number; height: number } | null>(null);
@@ -93,11 +93,11 @@ function RootContent() {
   }, []);
 
   // Home: portrait. Score screens: follow the phone unless locked with the
-  // padlock button (see orientationLockFor). Applied once the saved choice is read.
+  // 🔄 button (see orientationLockFor).
   useEffect(() => {
     if (!settingsLoaded) return;
-    ScreenOrientation.lockAsync(orientationLockFor(pathname, settings.orientationLock)).catch(() => {});
-  }, [pathname, settings.orientationLock, settingsLoaded]);
+    ScreenOrientation.lockAsync(orientationLockFor(pathname, scoreOrientation)).catch(() => {});
+  }, [pathname, scoreOrientation, settingsLoaded]);
 
   return (
     <View style={styles.root}>

@@ -129,8 +129,8 @@
     "total": "Total"
   },
   "orientation": {
-    "lock": "Verrouiller l'orientation",
-    "unlock": "Déverrouiller l'orientation"
+    "toPortrait": "Passer en portrait",
+    "toLandscape": "Passer en paysage"
   },
   "theme": {
     "title": "Thème",
@@ -150,7 +150,7 @@
     "scoreTitle": "Touche pour marquer",
     "scoreText": "Touche le score d'une équipe pour ajouter un point. La gomme en retire un. Appui long sur un score pour l'afficher en plein écran.",
     "customTitle": "Personnalise",
-    "customText": "Dans le menu ☰ : thème (sombre, clair, plein soleil), couleurs du score et noms des équipes.",
+    "customText": "Dans le menu ☰ : thème (sombre, clair, plein soleil), couleurs du score et noms des équipes. 🔄 bascule entre paysage et portrait.",
     "readyTitle": "Tu es prêt",
     "readyText": "Ton match est sauvegardé automatiquement. Bon match !",
     "replay": "Revoir le tutoriel"

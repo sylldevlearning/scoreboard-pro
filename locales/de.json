@@ -129,8 +129,8 @@
     "total": "Gesamt"
   },
   "orientation": {
-    "lock": "Ausrichtung sperren",
-    "unlock": "Ausrichtung entsperren"
+    "toPortrait": "Ins Hochformat wechseln",
+    "toLandscape": "Ins Querformat wechseln"
   },
   "theme": {
     "title": "Design",
@@ -150,7 +150,7 @@
     "scoreTitle": "Tippen zum Punkten",
     "scoreText": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Der Radierer nimmt ihn zurück. Lange auf einen Spielstand drücken: Vollbild.",
     "customTitle": "Mach sie zu deiner",
-    "customText": "Im Menü ☰: Design (dunkel, hell, Sonne), Farben der Anzeige und Teamnamen.",
+    "customText": "Im Menü ☰: Design (dunkel, hell, Sonne), Farben der Anzeige und Teamnamen. 🔄 wechselt zwischen Quer- und Hochformat.",
     "readyTitle": "Alles bereit",
     "readyText": "Dein Spiel wird automatisch gespeichert. Viel Spaß!",
     "replay": "Tutorial erneut ansehen"

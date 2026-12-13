@@ -129,8 +129,8 @@
     "total": "Suma"
   },
   "orientation": {
-    "lock": "Zablokuj orientację",
-    "unlock": "Odblokuj orientację"
+    "toPortrait": "Przełącz na pionowy",
+    "toLandscape": "Przełącz na poziomy"
   },
   "theme": {
     "title": "Motyw",
@@ -150,7 +150,7 @@
     "scoreTitle": "Dotknij, aby zdobyć punkt",
     "scoreText": "Dotknij wyniku drużyny, aby dodać punkt. Gumka go cofa. Przytrzymaj wynik, aby zobaczyć go na pełnym ekranie.",
     "customTitle": "Dostosuj",
-    "customText": "W menu ☰: motyw (ciemny, jasny, słońce), kolory wyniku i nazwy drużyn.",
+    "customText": "W menu ☰: motyw (ciemny, jasny, słońce), kolory wyniku i nazwy drużyn. 🔄 przełącza między poziomym a pionowym.",
     "readyTitle": "Gotowe",
     "readyText": "Mecz zapisuje się automatycznie. Udanej gry!",
     "replay": "Obejrzyj samouczek ponownie"

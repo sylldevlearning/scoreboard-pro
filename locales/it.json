@@ -129,8 +129,8 @@
     "total": "Totale"
   },
   "orientation": {
-    "lock": "Blocca l'orientamento",
-    "unlock": "Sblocca l'orientamento"
+    "toPortrait": "Passa a verticale",
+    "toLandscape": "Passa a orizzontale"
   },
   "theme": {
     "title": "Tema",
@@ -150,7 +150,7 @@
     "scoreTitle": "Tocca per segnare",
     "scoreText": "Tocca il punteggio di una squadra per aggiungere un punto. La gomma lo toglie. Tieni premuto un punteggio per vederlo a schermo intero.",
     "customTitle": "Personalizza",
-    "customText": "Nel menu ☰: tema (scuro, chiaro, pieno sole), colori del punteggio e nomi delle squadre.",
+    "customText": "Nel menu ☰: tema (scuro, chiaro, pieno sole), colori del punteggio e nomi delle squadre. 🔄 passa da orizzontale a verticale.",
     "readyTitle": "Sei pronto",
     "readyText": "La partita viene salvata automaticamente. Buona partita!",
     "replay": "Rivedi il tutorial"
