@@ -64,8 +64,9 @@ describe("score colours in the theme", () => {
   });
 
   it("take the user's colours, whatever the theme", () => {
-    const th = withScoreColors(THEMES.light, "#1e63d6", "#ffd600");
-    expect(th.scoreBackground).toBe("#1e63d6");
+    // dark blue / yellow: 8:1, above the 4.5:1 minimum (WCAG AA)
+    const th = withScoreColors(THEMES.light, "#0d3b8c", "#ffd600");
+    expect(th.scoreBackground).toBe("#0d3b8c");
     expect(th.scoreText).toBe("#ffd600");
     expect(th.background).toBe(THEMES.light.background);
   });
@@ -85,7 +86,13 @@ describe("score colours in the theme", () => {
   });
 
   it("never fade the text in outdoor (no grey)", () => {
-    expect(withScoreColors(THEMES.outdoor, null, "#e53935").scoreMuted).toBe("#e53935");
+    expect(withScoreColors(THEMES.outdoor, null, "#b71c1c").scoreMuted).toBe("#b71c1c");
+  });
+
+  it("require WCAG AA contrast (4.5:1): a 3.6:1 pair gets a readable text instead", () => {
+    expect(MIN_SCORE_CONTRAST).toBe(4.5);
+    expect(contrastRatio("#1e63d6", "#ffd600")).toBeLessThan(4.5);
+    expect(withScoreColors(THEMES.dark, "#1e63d6", "#ffd600").scoreText).toBe(readableTextOn("#1e63d6"));
   });
 
   it("ignore broken saved colours", () => {
@@ -160,5 +167,55 @@ describe("<ScoreColorPicker>", () => {
     await waitFor(() => expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: "#e53935" }));
     fireEvent.press(getByLabelText("Couleur de fond : Auto"));
     expect(getByTestId("score-screen")).toHaveStyle({ backgroundColor: THEMES.dark.background });
+  });
+});
+
+describe("<ScoreColorPicker> preview, reset and contrast", () => {
+  beforeEach(() => AsyncStorage.clear());
+
+  const renderPicker = () =>
+    render(
+      <AppSettingsProvider>
+        <ScoreColorPicker />
+      </AppSettingsProvider>,
+    );
+
+  it("labels the preview, which shows a mini score with the team names", async () => {
+    const { getByText, getByTestId } = renderPicker();
+    await act(async () => {});
+    expect(getByText("Aperçu")).toBeTruthy();
+    const preview = getByTestId("score-colors-preview");
+    expect(preview).toHaveTextContent(/Équipe A\s*2 – 1\s*Équipe B/);
+    expect(preview).toHaveStyle({ backgroundColor: THEMES.dark.scoreBackground });
+  });
+
+  it("« Réinitialiser les couleurs » goes back to the active theme's colours", async () => {
+    const { getByTestId, getByLabelText, getByText } = renderPicker();
+    await act(async () => {});
+    expect(getByTestId("reset-score-colors")).toBeDisabled();
+
+    fireEvent.press(getByTestId("edit-scoreBackground"));
+    fireEvent.changeText(getByLabelText("Code couleur"), "#0d3b8c");
+    fireEvent.press(getByTestId("color-picker-confirm"));
+    expect(getByTestId("score-colors-preview")).toHaveStyle({ backgroundColor: hslToHex(hexToHsl("#0d3b8c")) });
+
+    fireEvent.press(getByText(/Réinitialiser les couleurs/));
+    expect(getByTestId("score-colors-preview")).toHaveStyle({ backgroundColor: THEMES.dark.scoreBackground });
+    await waitFor(async () => expect((await saved())).toMatchObject({ scoreBackground: null, scoreText: null }));
+  });
+
+  it("warns and refuses a background under 4.5:1 with the text (WCAG AA)", async () => {
+    const { getByTestId, getByLabelText, getByText } = renderPicker();
+    await act(async () => {});
+    fireEvent.press(getByTestId("edit-scoreBackground"));
+    // mid grey under white text: about 3.9:1, above the old limit (3), under AA
+    fireEvent.changeText(getByLabelText("Code couleur"), "#808080");
+    expect(getByTestId("color-picker-too-close")).toBeTruthy();
+    expect(getByText(/Contraste 3\.\d:1, minimum 4\.5:1/)).toBeTruthy();
+    expect(getByTestId("color-picker-confirm")).toBeDisabled();
+
+    fireEvent.changeText(getByLabelText("Code couleur"), "#595959"); // 7:1
+    expect(() => getByTestId("color-picker-too-close")).toThrow();
+    expect(getByTestId("color-picker-confirm")).not.toBeDisabled();
   });
 });

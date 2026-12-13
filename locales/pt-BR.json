@@ -164,7 +164,9 @@
     "saturation": "Saturação",
     "lightness": "Luminosidade",
     "hex": "Código da cor",
-    "tooClose": "Muito parecida com a outra cor: o texto ficaria ilegível."
+    "tooClose": "Contraste insuficiente com a outra cor: o texto ficaria difícil de ler.",
+    "reset": "Redefinir cores",
+    "contrast": "Contraste %{ratio}:1, mínimo %{min}:1"
   },
   "stoppage": {
     "label": "Acréscimos",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Toque longo: ver o placar em tela cheia",
     "close": "Toque para voltar"
+  },
+  "language": {
+    "title": "Idioma",
+    "auto": "Auto (idioma do celular)"
   }
 }

@@ -5,6 +5,7 @@ import ThemeSelector from "@/components/ThemeSelector";
 import ScoreColorPicker from "@/components/ScoreColorPicker";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
+import { useSafePadding } from "@/hooks/useSafePadding";
 
 type Props = {
   visible: boolean;
@@ -15,11 +16,12 @@ type Props = {
 
 function SettingsModal({ visible, onClose, onReset, children }: Props) {
   const styles = useThemedStyles(makeStyles);
+  const safePadding = useSafePadding();
   const router = useRouter();
 
   return (
     <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
-      <Pressable style={styles.overlay} onPress={onClose}>
+      <Pressable style={[styles.overlay, safePadding]} onPress={onClose}>
         <Pressable style={styles.box} onPress={(e) => e.stopPropagation()}>
           {/* Scrolls when the settings don't fit (landscape on a small phone). */}
           <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
@@ -64,7 +66,7 @@ const makeStyles = (c: Theme) =>
     borderRadius: 12,
     width: "80%",
     maxWidth: 560,
-    maxHeight: "92%",
+    maxHeight: "100%",
   },
   scroll: { flexGrow: 0 },
   scrollContent: { flexGrow: 0 },

@@ -41,7 +41,7 @@ export default function ScoreHeader({ icon, onMenu, center }: Props) {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", minHeight: HEADER_H, paddingHorizontal: 4 },
+  row: { flexDirection: "row", alignItems: "center", minHeight: HEADER_H },
   side: { width: HEADER_SIDE_W },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   buttons: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },

@@ -30,11 +30,12 @@ export function contrastRatio(a: string, b: string): number {
 }
 
 /**
- * Minimum contrast between the score background and text. Below it the
+ * Minimum contrast between the score background and text (WCAG AA, 4.5:1).
+ * Below it the
  * picker refuses the colour, and the theme replaces the text colour (see
  * readableTextOn): the score must never be invisible.
  */
-export const MIN_SCORE_CONTRAST = 3;
+export const MIN_SCORE_CONTRAST = 4.5;
 
 /** Black or white, whichever reads best on the background. */
 export function readableTextOn(background: string): string {

@@ -164,7 +164,9 @@
     "saturation": "Saturation",
     "lightness": "Lightness",
     "hex": "Colour code",
-    "tooClose": "Too close to the other colour: the text would be unreadable."
+    "tooClose": "Too close to the other color: the text would be hard to read.",
+    "reset": "Reset colors",
+    "contrast": "Contrast %{ratio}:1, minimum %{min}:1"
   },
   "stoppage": {
     "label": "Added time",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Long press: show the score full screen",
     "close": "Tap to go back"
+  },
+  "language": {
+    "title": "Language",
+    "auto": "Auto (phone language)"
   }
 }

@@ -164,7 +164,9 @@
     "saturation": "Saturazione",
     "lightness": "Luminosità",
     "hex": "Codice colore",
-    "tooClose": "Troppo simile all'altro colore: il testo sarebbe illeggibile."
+    "tooClose": "Contrasto insufficiente con l'altro colore: il testo sarebbe difficile da leggere.",
+    "reset": "Ripristina colori",
+    "contrast": "Contrasto %{ratio}:1, minimo %{min}:1"
   },
   "stoppage": {
     "label": "Recupero",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Pressione lunga: punteggio a schermo intero",
     "close": "Tocca per tornare"
+  },
+  "language": {
+    "title": "Lingua",
+    "auto": "Auto (lingua del telefono)"
   }
 }

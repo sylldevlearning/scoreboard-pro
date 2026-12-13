@@ -9,31 +9,34 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, type Href } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { deviceSportOrder, type SportKey } from "@/utils/sportOrder";
 import { usePrivacyOptions } from "@/hooks/usePrivacyOptions";
 import AppSettingsModal from "@/components/AppSettingsModal";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
 
-const sports = [
-  { key: "volleyball", image: require("../assets/sports/volleyball.jpg") },
-  { key: "hockey", image: require("../assets/sports/hockey.jpg") },
-  { key: "tennis", image: require("../assets/sports/tennis1.jpg") },
-  { key: "rugby", image: require("../assets/sports/rugby.jpg") },
-  { key: "football", image: require("../assets/sports/football.jpg") },
-  { key: "basketball", image: require("../assets/sports/basketball.jpg") },
-  { key: "cricket", image: require("../assets/sports/cricket.jpg") },
-  { key: "baseball", image: require("../assets/sports/baseball.jpg") },
-] as const;
+/** Card picture per sport; their order depends on the phone's country (deviceSportOrder). */
+const SPORT_IMAGES: Record<SportKey, number> = {
+  volleyball: require("../assets/sports/volleyball.jpg"),
+  hockey: require("../assets/sports/hockey.jpg"),
+  tennis: require("../assets/sports/tennis1.jpg"),
+  rugby: require("../assets/sports/rugby.jpg"),
+  football: require("../assets/sports/football.jpg"),
+  basketball: require("../assets/sports/basketball.jpg"),
+  cricket: require("../assets/sports/cricket.jpg"),
+  baseball: require("../assets/sports/baseball.jpg"),
+};
 
 export default function HomeScreen() {
   const styles = useThemedStyles(makeStyles);
   const router = useRouter();
   const privacy = usePrivacyOptions();
   const [showSettings, setShowSettings] = useState(false);
+  const sports = useMemo(() => deviceSportOrder().map((key) => ({ key, image: SPORT_IMAGES[key] })), []);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       {/* Fixed header */}
       <View style={styles.header}>
         <Text style={styles.title}>{t("home.title")}</Text>
@@ -54,6 +57,7 @@ export default function HomeScreen() {
           <TouchableOpacity
             key={sport.key}
             style={styles.card}
+            testID={`sport-${sport.key}`}
             onPress={() => router.push(`/${sport.key}/score` as Href)}
           >
             <Image source={sport.image} style={styles.image} />
@@ -95,7 +99,7 @@ const makeStyles = (c: Theme) =>
     borderBottomColor: c.border,
     zIndex: 100,
   },
-  gear: { position: "absolute", right: 8, top: 0, bottom: 0, minWidth: 48, justifyContent: "center", alignItems: "center" },
+  gear: { position: "absolute", right: 16, top: 0, bottom: 0, minWidth: 48, justifyContent: "center", alignItems: "center" },
   gearText: { fontSize: 26 },
   title: {
     fontSize: 30,

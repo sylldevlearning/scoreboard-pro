@@ -164,7 +164,9 @@
     "saturation": "Nasycenie",
     "lightness": "Jasność",
     "hex": "Kod koloru",
-    "tooClose": "Zbyt podobny do drugiego koloru: tekst byłby nieczytelny."
+    "tooClose": "Za mały kontrast z drugim kolorem: tekst byłby trudny do odczytania.",
+    "reset": "Przywróć kolory",
+    "contrast": "Kontrast %{ratio}:1, minimum %{min}:1"
   },
   "stoppage": {
     "label": "Doliczony czas",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Przytrzymaj: wynik na pełnym ekranie",
     "close": "Dotknij, aby wrócić"
+  },
+  "language": {
+    "title": "Język",
+    "auto": "Auto (język telefonu)"
   }
 }

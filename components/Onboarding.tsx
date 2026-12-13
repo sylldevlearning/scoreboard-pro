@@ -152,7 +152,7 @@ export default function Onboarding({ visible, onDone }: Props) {
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
     root: { flex: 1, backgroundColor: c.background },
-    top: { flexDirection: "row", justifyContent: "flex-end", paddingHorizontal: 12, paddingTop: 8 },
+    top: { flexDirection: "row", justifyContent: "flex-end", paddingHorizontal: 16, paddingTop: 16 },
     skip: { minHeight: 44, minWidth: 64, paddingHorizontal: 12, justifyContent: "center", alignItems: "center" },
     skipText: { color: c.muted, fontSize: 16, textDecorationLine: "underline" },
     pages: { flex: 1 },

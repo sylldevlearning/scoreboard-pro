@@ -69,9 +69,21 @@ const i18n = new I18n(translations);
 i18n.defaultLocale = FALLBACK_LANGUAGE;
 // A key missing in a language shows the English text rather than "[missing …]".
 i18n.enableFallback = true;
-// The language is read once at launch: changing it in the phone settings
-// restarts the app on Android, and the user reopens it on iOS.
+// The phone's language at launch; the settings can then choose another one
+// (setLanguage), applied at once.
 i18n.locale = detectLanguage();
+
+/** "auto" (the phone's language) or one of the translations. */
+export type LanguageChoice = "auto" | Language;
+
+export function isLanguageChoice(value: unknown): value is LanguageChoice {
+  return value === "auto" || (SUPPORTED_LANGUAGES as unknown[]).includes(value);
+}
+
+/** Switches the texts to `choice` (the phone's language for "auto"). */
+export function setLanguage(choice: LanguageChoice): void {
+  i18n.locale = choice === "auto" ? detectLanguage() : choice;
+}
 
 export const language = (): Language => i18n.locale as Language;
 

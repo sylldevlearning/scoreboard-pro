@@ -1,3 +1,4 @@
+import { SAFE_MARGIN, useSafeInsets } from "@/hooks/useSafePadding";
 import { createContext, useContext } from "react";
 import { useWindowDimensions } from "react-native";
 
@@ -127,7 +128,13 @@ export function useScoreLayout(options: ScoreLayoutOptions = {}): ScoreLayout {
     content && content.width > 0 && (content.width > content.height) === isLandscape
       ? content
       : window;
-  return computeScoreLayout(width, height, options);
+  // The score screens are padded by the safe area + SAFE_MARGIN (ScoreScreen).
+  const insets = useSafeInsets();
+  return computeScoreLayout(
+    Math.max(1, width - insets.left - insets.right - 2 * SAFE_MARGIN),
+    Math.max(1, height - insets.top - insets.bottom - 2 * SAFE_MARGIN),
+    options,
+  );
 }
 
 /** "45:00" — minutes and seconds of a countdown. */

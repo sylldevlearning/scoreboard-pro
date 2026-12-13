@@ -1,6 +1,7 @@
 import { Modal, Pressable, Text, View, StyleSheet, useWindowDimensions } from "react-native";
 import { useTheme } from "@/theme";
 import { t } from "@/i18n";
+import { useSafePadding } from "@/hooks/useSafePadding";
 
 type Props = {
   visible: boolean;
@@ -20,6 +21,7 @@ type Props = {
  */
 export default function ScoreZoom({ visible, onClose, scores, isLandscape, flipped = false }: Props) {
   const theme = useTheme();
+  const safePadding = useSafePadding();
   const { width, height } = useWindowDimensions();
   const [left, right] = flipped ? [scores[1], scores[0]] : scores;
   // Each score gets half of the long side; digits shrink to fit if needed.
@@ -38,7 +40,7 @@ export default function ScoreZoom({ visible, onClose, scores, isLandscape, flipp
       onRequestClose={onClose}
     >
       <Pressable
-        style={[styles.root, { backgroundColor: theme.scoreBackground }]}
+        style={[styles.root, safePadding, { backgroundColor: theme.scoreBackground }]}
         onPress={onClose}
         accessibilityRole="button"
         accessibilityLabel={`${scores[0]} – ${scores[1]}`}

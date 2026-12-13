@@ -164,7 +164,9 @@
     "saturation": "Doygunluk",
     "lightness": "Parlaklık",
     "hex": "Renk kodu",
-    "tooClose": "Diğer renge çok yakın: yazı okunamaz."
+    "tooClose": "Diğer renkle kontrast yetersiz: metin zor okunur.",
+    "reset": "Renkleri sıfırla",
+    "contrast": "Kontrast %{ratio}:1, en az %{min}:1"
   },
   "stoppage": {
     "label": "Uzatma süresi",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Uzun bas: skoru tam ekran göster",
     "close": "Geri dönmek için dokun"
+  },
+  "language": {
+    "title": "Dil",
+    "auto": "Otomatik (telefon dili)"
   }
 }

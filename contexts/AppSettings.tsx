@@ -3,6 +3,9 @@ import { useColorScheme } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { resolveTheme, withScoreColors, type Theme, type ThemeMode } from "@/theme";
 import { normalizeHexColor } from "@/theme/scoreColors";
+import { isLanguageChoice, setLanguage, type LanguageChoice } from "@/i18n";
+
+export type { LanguageChoice };
 
 /** App-wide preferences, saved on the phone. */
 export type AppSettings = {
@@ -13,16 +16,20 @@ export type AppSettings = {
   scoreText: string | null;
   /** The first-launch tutorial was seen (or skipped). */
   onboardingDone: boolean;
+  /** App language: "auto" = the phone's. */
+  language: LanguageChoice;
 };
 
 /** Orientation of the score screens, chosen with the 🔄 button (never the phone's sensor). */
 export type ScoreOrientation = "landscape" | "portrait";
 
+/** First launch (nothing saved): dark theme, the phone's language. */
 export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: "dark",
   scoreBackground: null,
   scoreText: null,
   onboardingDone: false,
+  language: "auto",
 };
 
 export const SETTINGS_STORAGE_KEY = "app_settings_v1";
@@ -55,6 +62,7 @@ export function parseSettings(raw: string | null): AppSettings {
     out.scoreBackground = normalizeHexColor(saved?.scoreBackground);
     out.scoreText = normalizeHexColor(saved?.scoreText);
     if (!["auto", "dark", "light", "outdoor"].includes(out.themeMode)) out.themeMode = DEFAULT_SETTINGS.themeMode;
+    if (!isLanguageChoice(out.language)) out.language = DEFAULT_SETTINGS.language;
     return out;
   } catch {
     return DEFAULT_SETTINGS;
@@ -87,6 +95,10 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }, []);
+
+  // Set during render, before the children render: every text switches in
+  // the same pass (the context value changes, so the screens re-render).
+  useMemo(() => setLanguage(settings.language), [settings.language]);
 
   const theme = useMemo(
     () => withScoreColors(resolveTheme(settings.themeMode, scheme), settings.scoreBackground, settings.scoreText),

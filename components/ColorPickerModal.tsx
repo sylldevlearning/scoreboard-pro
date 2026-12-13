@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Modal, View, Text, TextInput, Pressable, ScrollView, StyleSheet } from "react-native";
 import HslSlider from "@/components/HslSlider";
+import ScorePreview from "@/components/ScorePreview";
 import { useThemedStyles, type Theme } from "@/theme";
 import { MIN_SCORE_CONTRAST, contrastRatio, hexToHsl, hslToHex, normalizeHexColor, type Hsl } from "@/theme/scoreColors";
 import { t } from "@/i18n";
+import { useSafePadding } from "@/hooks/useSafePadding";
 
 type Props = {
   visible: boolean;
@@ -27,6 +29,7 @@ type Props = {
  */
 export default function ColorPickerModal({ visible, title, forText, initial, other, onCancel, onConfirm }: Props) {
   const styles = useThemedStyles(makeStyles);
+  const safePadding = useSafePadding();
   const [hsl, setHsl] = useState<Hsl>(() => hexToHsl(initial));
   const [code, setCode] = useState(initial);
 
@@ -40,7 +43,8 @@ export default function ColorPickerModal({ visible, title, forText, initial, oth
   const hex = hslToHex(hsl);
   const bg = forText ? other : hex;
   const fg = forText ? hex : other;
-  const tooClose = contrastRatio(bg, fg) < MIN_SCORE_CONTRAST;
+  const ratio = contrastRatio(bg, fg);
+  const tooClose = ratio < MIN_SCORE_CONTRAST;
 
   const change = (patch: Partial<Hsl>) => {
     const next = { ...hsl, ...patch };
@@ -60,15 +64,13 @@ export default function ColorPickerModal({ visible, title, forText, initial, oth
 
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={onCancel}>
-      <Pressable style={styles.overlay} onPress={onCancel}>
+      <Pressable style={[styles.overlay, safePadding]} onPress={onCancel}>
         <Pressable style={styles.box} onPress={(e) => e?.stopPropagation?.()}>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
             <Text style={styles.title}>{title}</Text>
 
-            <View style={[styles.preview, { backgroundColor: bg }]} testID="color-picker-preview">
-              <Text style={[styles.previewClock, { color: fg }]}>45:00</Text>
-              <Text style={[styles.previewScore, { color: fg }]}>12 – 8</Text>
-            </View>
+            <Text style={styles.previewLabel}>{t("scoreColors.preview")}</Text>
+            <ScorePreview background={bg} text={fg} testID="color-picker-preview" />
 
             <HslSlider label={t("scoreColors.hue")} value={hsl.h} max={360} step={10} track={hueTrack} onChange={(h) => change({ h })} testID="slider-hue" />
             <HslSlider label={t("scoreColors.saturation")} value={hsl.s} max={100} track={satTrack} onChange={(s) => change({ s })} testID="slider-saturation" />
@@ -89,9 +91,12 @@ export default function ColorPickerModal({ visible, title, forText, initial, oth
             </View>
 
             {tooClose && (
-              <Text style={styles.warning} testID="color-picker-too-close">
-                ⚠️ {t("scoreColors.tooClose")}
-              </Text>
+              <View style={styles.warningBox} testID="color-picker-too-close" accessibilityRole="alert">
+                <Text style={styles.warning}>⚠️ {t("scoreColors.tooClose")}</Text>
+                <Text style={styles.warningRatio}>
+                  {t("scoreColors.contrast", { ratio: ratio.toFixed(1), min: MIN_SCORE_CONTRAST })}
+                </Text>
+              </View>
             )}
 
             <View style={styles.buttons}>
@@ -119,18 +124,18 @@ export default function ColorPickerModal({ visible, title, forText, initial, oth
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
     overlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "center", alignItems: "center" },
-    box: { backgroundColor: c.surface, borderRadius: 12, width: "90%", maxWidth: 460, maxHeight: "92%" },
+    box: { backgroundColor: c.surface, borderRadius: 12, width: "90%", maxWidth: 460, maxHeight: "100%" },
     scroll: { flexGrow: 0 },
     content: { padding: 20, gap: 8 },
     title: { color: c.text, fontSize: 20, textAlign: "center", marginBottom: 4 },
-    preview: { borderRadius: 10, paddingVertical: 10, alignItems: "center", borderWidth: 1, borderColor: c.border },
-    previewClock: { fontSize: 32, fontWeight: "900", fontVariant: ["tabular-nums"] },
-    previewScore: { fontSize: 24, fontWeight: "bold", fontVariant: ["tabular-nums"] },
+    previewLabel: { color: c.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.5 },
     codeRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
     codeLabel: { color: c.muted, fontSize: 14 },
     codeInput: { minWidth: 110, minHeight: 40, paddingHorizontal: 10, borderRadius: 6, backgroundColor: c.input, color: c.text },
     swatch: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: c.border },
-    warning: { color: c.text, fontSize: 14, textAlign: "center" },
+    warningBox: { borderRadius: 8, borderWidth: 2, borderColor: "#e53935", backgroundColor: "#e5393522", padding: 10, gap: 2 },
+    warning: { color: c.text, fontSize: 14, textAlign: "center", fontWeight: "bold" },
+    warningRatio: { color: c.text, fontSize: 13, textAlign: "center" },
     buttons: { flexDirection: "row", gap: 12, marginTop: 8 },
     cancel: { flex: 1, minHeight: 48, borderRadius: 8, backgroundColor: c.control, alignItems: "center", justifyContent: "center" },
     cancelText: { color: c.text, fontSize: 16 },

@@ -2,6 +2,7 @@ import { memo } from "react";
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
+import { useSafePadding } from "@/hooks/useSafePadding";
 
 type Props = {
   visible: boolean;
@@ -11,9 +12,10 @@ type Props = {
 
 function ResumeModal({ visible, onResume, onDiscard }: Props) {
   const styles = useThemedStyles(makeStyles);
+  const safePadding = useSafePadding();
   return (
     <Modal statusBarTranslucent navigationBarTranslucent visible={visible} transparent animationType="fade">
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, safePadding]}>
         <View style={styles.box}>
           <Text style={styles.title}>{t("resume.title")}</Text>
           <Text style={styles.subtitle}>{t("resume.question")}</Text>

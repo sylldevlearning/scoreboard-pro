@@ -164,7 +164,9 @@
     "saturation": "Sättigung",
     "lightness": "Helligkeit",
     "hex": "Farbcode",
-    "tooClose": "Zu ähnlich wie die andere Farbe: Der Text wäre unlesbar."
+    "tooClose": "Zu wenig Kontrast zur anderen Farbe: Der Text wäre schwer lesbar.",
+    "reset": "Farben zurücksetzen",
+    "contrast": "Kontrast %{ratio}:1, mindestens %{min}:1"
   },
   "stoppage": {
     "label": "Nachspielzeit",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Lange drücken: Spielstand im Vollbild",
     "close": "Tippen zum Zurückkehren"
+  },
+  "language": {
+    "title": "Sprache",
+    "auto": "Auto (Telefonsprache)"
   }
 }

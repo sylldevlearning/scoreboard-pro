@@ -164,7 +164,9 @@
     "saturation": "Saturación",
     "lightness": "Luminosidad",
     "hex": "Código de color",
-    "tooClose": "Demasiado parecido al otro color: el texto sería ilegible."
+    "tooClose": "Contraste insuficiente con el otro color: el texto sería difícil de leer.",
+    "reset": "Restablecer colores",
+    "contrast": "Contraste %{ratio}:1, mínimo %{min}:1"
   },
   "stoppage": {
     "label": "Tiempo añadido",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "Pulsación larga: ver el marcador a pantalla completa",
     "close": "Toca para volver"
+  },
+  "language": {
+    "title": "Idioma",
+    "auto": "Auto (idioma del teléfono)"
   }
 }

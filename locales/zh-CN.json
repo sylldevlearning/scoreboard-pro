@@ -164,7 +164,9 @@
     "saturation": "饱和度",
     "lightness": "亮度",
     "hex": "颜色代码",
-    "tooClose": "与另一种颜色太接近：文字将无法看清。"
+    "tooClose": "与另一种颜色对比度不足：文字将难以阅读。",
+    "reset": "重置颜色",
+    "contrast": "对比度 %{ratio}:1，最低 %{min}:1"
   },
   "stoppage": {
     "label": "补时",
@@ -175,5 +177,9 @@
   "zoom": {
     "hint": "长按：全屏显示比分",
     "close": "点击返回"
+  },
+  "language": {
+    "title": "语言",
+    "auto": "自动（手机语言）"
   }
 }

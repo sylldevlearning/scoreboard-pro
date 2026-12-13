@@ -4,6 +4,7 @@ import * as ScreenOrientation from "expo-screen-orientation";
 import { View, StyleSheet, Platform, useWindowDimensions } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { ContentSizeContext } from "@/hooks/useScoreLayout";
+import { useSafeInsets } from "@/hooks/useSafePadding";
 import { AppSettingsProvider, useAppSettings } from "@/contexts/AppSettings";
 import { orientationLockFor } from "@/utils/orientation";
 import Onboarding from "@/components/Onboarding";
@@ -70,6 +71,7 @@ function RootContent() {
   const theme = useTheme();
   const { settings, update, loaded: settingsLoaded, scoreOrientation } = useAppSettings();
   const pathname = usePathname();
+  const insets = useSafeInsets();
   const [canShowAds, setCanShowAds] = useState(false);
   const [contentSize, setContentSize] = useState<{ width: number; height: number } | null>(null);
   const { width, height } = useWindowDimensions();
@@ -100,7 +102,9 @@ function RootContent() {
   }, [pathname, scoreOrientation, settingsLoaded]);
 
   return (
-    <View style={styles.root}>
+    // Home screen: the bottom inset (navigation bar) under the banner / list.
+    // The score screens keep their own safe area padding (ScoreScreen).
+    <View style={[styles.root, pathname === "/" && { paddingBottom: insets.bottom }]}>
       {/* Status bar icons readable on the theme (the score screens hide it). */}
       <StatusBar style={theme.statusBar} />
       <View
@@ -144,6 +148,5 @@ const makeStyles = (c: Theme) =>
   bannerContainer: {
     alignItems: "center",
     backgroundColor: c.background,
-    paddingBottom: Platform.OS === "ios" ? 20 : 0,
   },
 });
