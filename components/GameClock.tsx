@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, Animated, StyleSheet } from "react-native
 import { formatClock } from "@/hooks/useScoreLayout";
 import { t } from "@/i18n";
 import { useThemedStyles, type Theme } from "@/theme";
+import InfoTip from "@/components/InfoTip";
 
 type Props = {
   /** Seconds left. */
@@ -82,6 +83,11 @@ export default function GameClock({
             <Text style={[styles.toggleText, { fontSize: Math.max(24, fontSize * 0.4) }]}>{running ? "⏸" : "▶"}</Text>
           </TouchableOpacity>
         )}
+        {onToggle && (
+          <View style={styles.info}>
+            <InfoTip text={t("info.clock")} testID="info-clock" />
+          </View>
+        )}
         <Animated.Text
           style={[styles.digits, paused && styles.digitsPaused, { fontSize, lineHeight: fontSize * 1.15, opacity }]}
           numberOfLines={1}
@@ -108,6 +114,7 @@ const makeStyles = (c: Theme) =>
     row: { flexDirection: "row", alignItems: "center", justifyContent: "center", maxWidth: "100%" },
     toggle: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center", marginRight: 8, borderRadius: 24 },
     toggleRunning: { opacity: 0.85 },
+    info: { marginRight: 6, marginLeft: -4 },
     toggleText: { color: "#2ecc71", fontWeight: "bold" },
     digits: { color: c.scoreText, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
     // Paused: also struck by a thin underline, visible even mid-blink.

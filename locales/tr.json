@@ -181,5 +181,118 @@
   "language": {
     "title": "Dil",
     "auto": "Otomatik (telefon dili)"
+  },
+  "tutorial": {
+    "title": "%{sport}: nasıl kullanılır",
+    "next": "İleri",
+    "back": "Geri",
+    "skip": "Atla",
+    "done": "Başlayalım!",
+    "replay": "Eğitimi tekrar göster",
+    "step": "Adım %{n} / %{total}",
+    "steps": {
+      "score_football": {
+        "title": "Gol",
+        "text": "Bir takımın skoruna dokunarak gol ekle. Hata yaparsan − düğmesi geri alır."
+      },
+      "score_rugby": {
+        "title": "Sayı",
+        "text": "Try için +5, dönüştürme için +2, penaltı veya drop için +3. − düğmesi bir sayı çıkarır."
+      },
+      "score_basketball": {
+        "title": "Sayı",
+        "text": "2 sayı için skora dokun ya da +1 (serbest atış), +2 ve +3'ü kullan. − düğmesi bir sayı çıkarır."
+      },
+      "score_hockey": {
+        "title": "Gol",
+        "text": "Bir takımın skoruna dokunarak gol ekle. Hata yaparsan − düğmesi geri alır."
+      },
+      "score_tennis": {
+        "title": "Puan sayma",
+        "text": "Puanı kazanan oyuncunun skoruna dokun: 15, 30, 40, oyun. Silgi son puanını geri alır."
+      },
+      "score_volleyball": {
+        "title": "Sayı",
+        "text": "Bir takımın skoruna dokunarak sayı ekle. Hata yaparsan − düğmesi geri alır."
+      },
+      "score_cricket": {
+        "title": "Run, wicket, over",
+        "text": "+1, +4 ve +6 run ekler, Wicket oyun dışı kalan vurucuyu, Over oynanan overı sayar. Küçük run, wkt ve over düğmeleri hatayı düzeltir."
+      },
+      "score_baseball": {
+        "title": "Tablo",
+        "text": "Her devre için bir sütun: + ve − o devrede takıma sayı ekler veya çıkarır. Toplam kendiliğinden hesaplanır."
+      },
+      "clock": {
+        "title": "Süre",
+        "text": "▶ bölüm süresini başlatır, ⏸ duraklatır: durduğu sürece rakamlar yanıp söner. Geri sayar ve bitime 10 saniye kala titreşir."
+      },
+      "stoppage": {
+        "title": "Uzatma süresi",
+        "text": "⏱+ uzatma süresini ayrıca ölçer: başlatmak veya durdurmak için dokun, süre birikir. ↺ sıfırlar."
+      },
+      "halves": {
+        "title": "Sonraki bölüm",
+        "text": "Süre 0:00'a gelince ▶ sonraki bölümü başlatır. Süre ☰ menüsünden ayarlanır."
+      },
+      "cards_football": {
+        "title": "Kartlar",
+        "text": "Kart düğmesi takıma sarı veya kırmızı kart verir; kartlar adının altında görünür. Kırmızı kart onay ister."
+      },
+      "cards_rugby": {
+        "title": "Kartlar",
+        "text": "Sarı kart: 10 dakika oyun dışı, takım adının altında geri sayılır. Kırmızı kart: onaydan sonra kesin ihraç."
+      },
+      "timeouts_basketball": {
+        "title": "Molalar",
+        "text": "T (n) takım için mola alır; n kalan mola sayısıdır. Sayısı ☰ menüsünden ayarlanır."
+      },
+      "periods_hockey": {
+        "title": "Periyotlar",
+        "text": "Periyot bitince \"Periyot ▶\" düğmesi sonrakine, 3. periyottan sonra uzatmaya geçer."
+      },
+      "penalties_hockey": {
+        "title": "Cezalar",
+        "text": "🚨 Ceza: faulü seç, oyuncu belirtilen süre boyunca oyun dışı kalır. Sayısal üstünlük ve eksiklik gösterilir."
+      },
+      "sets_volleyball": {
+        "title": "Setler",
+        "text": "Set kazanılır kazanılmaz otomatik verilir ve set sayacı artar. Otomatik tie-break ☰ menüsünden ayarlanır."
+      },
+      "extras_volleyball": {
+        "title": "Molalar ve cezalar",
+        "text": "T (n) mola alır (n = kalan). Kart düğmesi uyarı, rakibe bir sayı veya ihraç verir."
+      },
+      "sets_tennis": {
+        "title": "Oyunlar ve setler",
+        "text": "Kazanılan oyunlar skorun altında, biten setler üstte görünür. Set ve oyun sayısı ile tie-break ☰ menüsünden ayarlanır."
+      },
+      "innings_cricket": {
+        "title": "Devreler",
+        "text": "Önce vuracak takımı seç, sonra \"Devre sonu\": diğer takım vuruşa geçer. 2. devreden sonra sonuç gösterilir."
+      },
+      "innings_baseball": {
+        "title": "Devreler",
+        "text": "Devre sayısı ☰ menüsünden ayarlanır. Tablo ekrana sığmazsa yana kayar."
+      },
+      "zoom": {
+        "title": "Skoru büyüt",
+        "text": "Bir skora uzun bas: iki skor 3 saniye boyunca tüm ekranı kaplar, uzaktan okunur. Geri dönmek için dokun."
+      },
+      "rotate": {
+        "title": "Döndürme ve menü",
+        "text": "🔄 yatay (takımlar yan yana) ile dikey (alt alta) arasında geçiş yapar. ☰ maç ayarlarını ve bu eğitimi açar."
+      }
+    }
+  },
+  "info": {
+    "label": "Açıklama",
+    "clock": "▶ süreyi başlatır, ⏸ duraklatır. Duraklatıldığında rakamlar yanıp söner. 0:00'a gelince ▶ sonraki bölümü başlatır.",
+    "stoppage": "Uzatma süresi: başlatmak veya durdurmak için ⏱+'ya dokun; her duruşta eklenir. ↺ sıfırlar.",
+    "period_hockey": "Geçerli periyot. Sonunda \"Periyot ▶\" düğmesi sonrakine, 3. periyottan sonra uzatmaya geçer.",
+    "sets_volleyball": "Her takımın kazandığı setler. Set kazanılır kazanılmaz otomatik olarak verilir.",
+    "games_tennis": "Geçerli sette kazanılan oyunlar. Biten setler ekranın üstünde görünür.",
+    "innings_cricket": "Devre sonu: diğer takım vuruşa geçer. 2. devreden sonra sonuç gösterilir.",
+    "innings_baseball": "Her devre için bir sütun: + ve − o devrede sayı ekler veya çıkarır. Devre sayısı ☰ menüsünden ayarlanır."
   }
 }

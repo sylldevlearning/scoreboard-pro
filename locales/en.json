@@ -181,5 +181,118 @@
   "language": {
     "title": "Language",
     "auto": "Auto (phone language)"
+  },
+  "tutorial": {
+    "title": "%{sport}: how it works",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "done": "Let's go!",
+    "replay": "Show the tutorial again",
+    "step": "Step %{n} of %{total}",
+    "steps": {
+      "score_football": {
+        "title": "Score a goal",
+        "text": "Tap a team's score to add a goal. The − button removes one if you made a mistake."
+      },
+      "score_rugby": {
+        "title": "Score points",
+        "text": "+5 for a try, +2 for a conversion, +3 for a penalty or drop goal. The − button removes a point."
+      },
+      "score_basketball": {
+        "title": "Score points",
+        "text": "Tap the score to add 2 points, or use +1 (free throw), +2 and +3. The − button removes a point."
+      },
+      "score_hockey": {
+        "title": "Score a goal",
+        "text": "Tap a team's score to add a goal. The − button removes one if you made a mistake."
+      },
+      "score_tennis": {
+        "title": "Count points",
+        "text": "Tap the score of the player who wins the point: 15, 30, 40, game. The eraser undoes their last point."
+      },
+      "score_volleyball": {
+        "title": "Score a point",
+        "text": "Tap a team's score to add a point. The − button removes one if you made a mistake."
+      },
+      "score_cricket": {
+        "title": "Runs, wickets, overs",
+        "text": "+1, +4 and +6 add runs, Wicket counts a batter out, Over counts an over bowled. The small run, wkt and over buttons fix a mistake."
+      },
+      "score_baseball": {
+        "title": "The scoreboard",
+        "text": "One column per inning: + and − add or remove runs for the team in that inning. The total adds up by itself."
+      },
+      "clock": {
+        "title": "The clock",
+        "text": "▶ starts the period clock, ⏸ pauses it: the digits blink while it is stopped. It counts down and vibrates 10 seconds before the end."
+      },
+      "stoppage": {
+        "title": "Added time",
+        "text": "⏱+ times added time separately: tap to start or stop it, and it adds up. ↺ resets it."
+      },
+      "halves": {
+        "title": "Next period",
+        "text": "When the clock reaches 0:00, ▶ starts the next period. Set its length in the ☰ menu."
+      },
+      "cards_football": {
+        "title": "Cards",
+        "text": "The card button gives the team a yellow or red card; they are shown under its name. A red card asks for confirmation."
+      },
+      "cards_rugby": {
+        "title": "Cards",
+        "text": "Yellow card: 10-minute sin bin, counted down under the team's name. Red card: sent off for good, after confirmation."
+      },
+      "timeouts_basketball": {
+        "title": "Timeouts",
+        "text": "T (n) calls a timeout for the team; n is how many it has left. Set the number in the ☰ menu."
+      },
+      "periods_hockey": {
+        "title": "Periods",
+        "text": "At the end of a period, the \"Period ▶\" button moves to the next one, then to overtime after the 3rd."
+      },
+      "penalties_hockey": {
+        "title": "Penalties",
+        "text": "🚨 Penalty: choose the infraction and the player is out for the time shown. Power play and short-handed are displayed."
+      },
+      "sets_volleyball": {
+        "title": "Sets",
+        "text": "A set is awarded automatically as soon as it is won, and the set count goes up. Set the automatic tie-break in ☰."
+      },
+      "extras_volleyball": {
+        "title": "Timeouts and sanctions",
+        "text": "T (n) calls a timeout (n = how many are left). The card button gives a warning, a point to the opponent or an expulsion."
+      },
+      "sets_tennis": {
+        "title": "Games and sets",
+        "text": "Games won are shown under the score, finished sets at the top. Set the number of sets, games and the tie-break in ☰."
+      },
+      "innings_cricket": {
+        "title": "Innings",
+        "text": "Choose which team bats first, then \"End of innings\": the other team bats. After the 2nd innings, the result is shown."
+      },
+      "innings_baseball": {
+        "title": "Innings",
+        "text": "Set the number of innings in the ☰ menu. The scoreboard scrolls sideways if it doesn't fit the screen."
+      },
+      "zoom": {
+        "title": "Zoom on the score",
+        "text": "Long press a score: both scores fill the screen for 3 seconds, readable from far away. Tap to go back."
+      },
+      "rotate": {
+        "title": "Rotation and menu",
+        "text": "🔄 switches between landscape (teams side by side) and portrait (one above the other). ☰ opens the match settings and this tutorial."
+      }
+    }
+  },
+  "info": {
+    "label": "Explanation",
+    "clock": "▶ starts the clock, ⏸ pauses it. While paused, the digits blink. When it reaches 0:00, ▶ starts the next period.",
+    "stoppage": "Added time: tap ⏱+ to start or stop it; it adds up at each stop. ↺ resets it.",
+    "period_hockey": "Current period. At the end, the \"Period ▶\" button moves to the next one, then to overtime after the 3rd.",
+    "sets_volleyball": "Sets won by each team. A set is awarded automatically as soon as it is won.",
+    "games_tennis": "Games won in the current set. Finished sets are shown at the top of the screen.",
+    "innings_cricket": "End of innings: the other team bats. After the 2nd innings, the result is shown.",
+    "innings_baseball": "One column per inning: + and − add or remove runs in that inning. Set the number of innings in ☰."
   }
 }

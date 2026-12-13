@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { formatStoppage } from "@/hooks/useStoppageTime";
 import { useThemedStyles, type Theme } from "@/theme";
 import { t } from "@/i18n";
+import InfoTip from "@/components/InfoTip";
 
 type Props = {
   seconds: number;
@@ -23,6 +24,7 @@ export default function StoppageTime({ seconds, running, onToggle, onReset, cloc
 
   return (
     <View style={styles.col}>
+      <View style={styles.line}>
       <TouchableOpacity
         onPress={onToggle}
         style={[styles.pill, running && styles.pillRunning]}
@@ -36,6 +38,8 @@ export default function StoppageTime({ seconds, running, onToggle, onReset, cloc
           {seconds > 0 || running ? formatStoppage(seconds) : "⏱+"}
         </Text>
       </TouchableOpacity>
+      <InfoTip text={t("info.stoppage")} testID="info-stoppage" />
+      </View>
       {!running && seconds > 0 && (
         <TouchableOpacity
           onPress={onReset}
@@ -54,6 +58,7 @@ export default function StoppageTime({ seconds, running, onToggle, onReset, cloc
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
     col: { alignItems: "center", justifyContent: "center", marginLeft: 8 },
+    line: { flexDirection: "row", alignItems: "center", gap: 2 },
     pill: {
       minHeight: 44,
       minWidth: 56,

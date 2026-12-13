@@ -31,6 +31,9 @@ import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import InfoTip from "@/components/InfoTip";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 /** Hold a score this long to show it full screen (a tap still scores). */
 const ZOOM_LONG_PRESS_MS = 500;
@@ -72,6 +75,8 @@ export default function TennisScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("tennis");
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<TennisSave>("tennis");
 
   useEffect(() => {
@@ -154,9 +159,10 @@ export default function TennisScore() {
   return (
     <ScoreScreen style={styles.container}>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[String(scoreA), String(scoreB)]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="tennis" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
-      <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
+      <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
         <TextInput placeholder={t("common.playerAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.playerBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.setsToWin")}</Text>
@@ -215,7 +221,7 @@ export default function TennisScore() {
               <Text style={[styles.score, { fontSize: scoreFont }]} numberOfLines={1} adjustsFontSizeToFit>{scoreA}</Text>
             </TouchableOpacity>
           }
-          meta={<Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text>}
+          meta={<View style={styles.infoRow}><Text style={[styles.sets, isLandscape && styles.setsLandscape]}>{t("tennis.games", { count: gamesA })}</Text><InfoTip text={t("info.games_tennis")} testID="info-games" /></View>}
           actions={
             <TouchableOpacity style={styles.eraseBtn} onPress={() => handleErase("A")}>
               <MaterialCommunityIcons name="eraser" size={22} color={c.scoreMuted} />
@@ -249,6 +255,7 @@ export default function TennisScore() {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
+    infoRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   container: { paddingHorizontal: 10, paddingBottom: 6, justifyContent: "space-between" },
   // Portrait: players stacked top / bottom. Landscape: side by side.
   scoresWrapper: {

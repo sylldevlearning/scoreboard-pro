@@ -181,5 +181,118 @@
   "language": {
     "title": "Lingua",
     "auto": "Auto (lingua del telefono)"
+  },
+  "tutorial": {
+    "title": "%{sport}: come funziona",
+    "next": "Avanti",
+    "back": "Indietro",
+    "skip": "Salta",
+    "done": "Iniziamo!",
+    "replay": "Rivedi il tutorial",
+    "step": "Passo %{n} di %{total}",
+    "steps": {
+      "score_football": {
+        "title": "Segnare un gol",
+        "text": "Tocca il punteggio di una squadra per aggiungere un gol. Il pulsante − lo toglie in caso di errore."
+      },
+      "score_rugby": {
+        "title": "Segnare punti",
+        "text": "+5 per una meta, +2 per una trasformazione, +3 per un calcio di punizione o un drop. Il pulsante − toglie un punto."
+      },
+      "score_basketball": {
+        "title": "Segnare punti",
+        "text": "Tocca il punteggio per aggiungere 2 punti, oppure usa +1 (tiro libero), +2 e +3. Il pulsante − toglie un punto."
+      },
+      "score_hockey": {
+        "title": "Segnare un gol",
+        "text": "Tocca il punteggio di una squadra per aggiungere un gol. Il pulsante − lo toglie in caso di errore."
+      },
+      "score_tennis": {
+        "title": "Contare i punti",
+        "text": "Tocca il punteggio del giocatore che vince il punto: 15, 30, 40, game. La gomma annulla il suo ultimo punto."
+      },
+      "score_volleyball": {
+        "title": "Segnare un punto",
+        "text": "Tocca il punteggio di una squadra per aggiungere un punto. Il pulsante − lo toglie in caso di errore."
+      },
+      "score_cricket": {
+        "title": "Run, wicket, over",
+        "text": "+1, +4 e +6 aggiungono run, Wicket conta un battitore eliminato, Over un over giocato. I pulsantini run, wkt e over correggono un errore."
+      },
+      "score_baseball": {
+        "title": "Il tabellone",
+        "text": "Una colonna per inning: + e − aggiungono o tolgono punti alla squadra in quell'inning. Il totale si calcola da solo."
+      },
+      "clock": {
+        "title": "Il cronometro",
+        "text": "▶ avvia il cronometro del periodo, ⏸ lo mette in pausa: le cifre lampeggiano finché è fermo. Fa il conto alla rovescia e vibra 10 secondi prima della fine."
+      },
+      "stoppage": {
+        "title": "Recupero",
+        "text": "⏱+ cronometra il recupero a parte: tocca per avviarlo o fermarlo, e si somma. ↺ lo azzera."
+      },
+      "halves": {
+        "title": "Periodo successivo",
+        "text": "Quando il cronometro arriva a 0:00, ▶ avvia il periodo successivo. La durata si imposta nel menu ☰."
+      },
+      "cards_football": {
+        "title": "Cartellini",
+        "text": "Il pulsante cartellino dà alla squadra un cartellino giallo o rosso; compaiono sotto il suo nome. Il rosso chiede conferma."
+      },
+      "cards_rugby": {
+        "title": "Cartellini",
+        "text": "Cartellino giallo: esclusione di 10 minuti, con conto alla rovescia sotto il nome della squadra. Cartellino rosso: espulsione definitiva, dopo conferma."
+      },
+      "timeouts_basketball": {
+        "title": "Timeout",
+        "text": "T (n) chiama un timeout per la squadra; n indica quanti ne restano. Il numero si imposta nel menu ☰."
+      },
+      "periods_hockey": {
+        "title": "Periodi",
+        "text": "Alla fine di un periodo, il pulsante «Periodo ▶» passa al successivo e, dopo il 3°, al supplementare."
+      },
+      "penalties_hockey": {
+        "title": "Penalità",
+        "text": "🚨 Penalità: scegli il fallo e il giocatore resta fuori per il tempo indicato. Superiorità e inferiorità numerica vengono mostrate."
+      },
+      "sets_volleyball": {
+        "title": "Set",
+        "text": "Il set viene assegnato automaticamente appena vinto e il contatore dei set avanza. Il tie-break automatico si imposta in ☰."
+      },
+      "extras_volleyball": {
+        "title": "Timeout e sanzioni",
+        "text": "T (n) chiama un timeout (n = quelli rimasti). Il pulsante cartellino dà un'ammonizione, un punto all'avversario o un'espulsione."
+      },
+      "sets_tennis": {
+        "title": "Game e set",
+        "text": "I game vinti compaiono sotto il punteggio, i set conclusi in alto. Numero di set, di game e tie-break si impostano in ☰."
+      },
+      "innings_cricket": {
+        "title": "Inning",
+        "text": "Scegli la squadra che batte per prima, poi «Fine inning»: l'altra squadra va in battuta. Dopo il 2° inning appare il risultato."
+      },
+      "innings_baseball": {
+        "title": "Inning",
+        "text": "Il numero di inning si imposta nel menu ☰. Il tabellone scorre di lato se non entra nello schermo."
+      },
+      "zoom": {
+        "title": "Zoom sul punteggio",
+        "text": "Pressione lunga su un punteggio: i due punteggi occupano tutto lo schermo per 3 secondi, leggibili da lontano. Tocca per tornare."
+      },
+      "rotate": {
+        "title": "Rotazione e menu",
+        "text": "🔄 passa da orizzontale (squadre affiancate) a verticale (una sopra l'altra). ☰ apre le impostazioni della partita e questo tutorial."
+      }
+    }
+  },
+  "info": {
+    "label": "Spiegazione",
+    "clock": "▶ avvia il cronometro, ⏸ lo mette in pausa. In pausa le cifre lampeggiano. A 0:00, ▶ avvia il periodo successivo.",
+    "stoppage": "Recupero: tocca ⏱+ per avviarlo o fermarlo; si somma a ogni interruzione. ↺ lo azzera.",
+    "period_hockey": "Periodo in corso. Alla fine, il pulsante «Periodo ▶» passa al successivo e, dopo il 3°, al supplementare.",
+    "sets_volleyball": "Set vinti da ciascuna squadra. Il set viene assegnato automaticamente appena vinto.",
+    "games_tennis": "Game vinti nel set in corso. I set conclusi compaiono in alto sullo schermo.",
+    "innings_cricket": "Fine inning: l'altra squadra va in battuta. Dopo il 2° inning appare il risultato.",
+    "innings_baseball": "Una colonna per inning: + e − aggiungono o tolgono punti in quell'inning. Il numero di inning si imposta in ☰."
   }
 }

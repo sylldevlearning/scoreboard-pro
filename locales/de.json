@@ -181,5 +181,118 @@
   "language": {
     "title": "Sprache",
     "auto": "Auto (Telefonsprache)"
+  },
+  "tutorial": {
+    "title": "%{sport}: so funktioniert's",
+    "next": "Weiter",
+    "back": "Zurück",
+    "skip": "Überspringen",
+    "done": "Los geht's!",
+    "replay": "Tutorial erneut ansehen",
+    "step": "Schritt %{n} von %{total}",
+    "steps": {
+      "score_football": {
+        "title": "Ein Tor zählen",
+        "text": "Tippe auf den Spielstand eines Teams, um ein Tor hinzuzufügen. Die Taste − nimmt es bei einem Fehler wieder weg."
+      },
+      "score_rugby": {
+        "title": "Punkte zählen",
+        "text": "+5 für einen Versuch, +2 für eine Erhöhung, +3 für einen Straftritt oder Dropgoal. Die Taste − zieht einen Punkt ab."
+      },
+      "score_basketball": {
+        "title": "Punkte zählen",
+        "text": "Tippe auf den Spielstand für 2 Punkte oder nutze +1 (Freiwurf), +2 und +3. Die Taste − zieht einen Punkt ab."
+      },
+      "score_hockey": {
+        "title": "Ein Tor zählen",
+        "text": "Tippe auf den Spielstand eines Teams, um ein Tor hinzuzufügen. Die Taste − nimmt es bei einem Fehler wieder weg."
+      },
+      "score_tennis": {
+        "title": "Punkte zählen",
+        "text": "Tippe auf den Spielstand des Spielers, der den Punkt gewinnt: 15, 30, 40, Spiel. Der Radierer macht seinen letzten Punkt rückgängig."
+      },
+      "score_volleyball": {
+        "title": "Einen Punkt zählen",
+        "text": "Tippe auf den Spielstand eines Teams, um einen Punkt hinzuzufügen. Die Taste − nimmt ihn bei einem Fehler wieder weg."
+      },
+      "score_cricket": {
+        "title": "Runs, Wickets, Overs",
+        "text": "+1, +4 und +6 zählen Runs, Wicket einen ausgeschiedenen Schlagmann, Over ein gespieltes Over. Die kleinen Tasten run, wkt und over korrigieren Fehler."
+      },
+      "score_baseball": {
+        "title": "Die Tabelle",
+        "text": "Eine Spalte pro Inning: + und − fügen dem Team in diesem Inning Punkte hinzu oder ziehen sie ab. Die Summe rechnet sich selbst."
+      },
+      "clock": {
+        "title": "Die Uhr",
+        "text": "▶ startet die Uhr des Abschnitts, ⏸ hält sie an: Die Ziffern blinken, solange sie steht. Sie zählt rückwärts und vibriert 10 Sekunden vor dem Ende."
+      },
+      "stoppage": {
+        "title": "Nachspielzeit",
+        "text": "⏱+ misst die Nachspielzeit separat: Tippen startet oder stoppt sie, und sie summiert sich. ↺ setzt sie zurück."
+      },
+      "halves": {
+        "title": "Nächster Abschnitt",
+        "text": "Wenn die Uhr 0:00 erreicht, startet ▶ den nächsten Abschnitt. Die Dauer stellst du im Menü ☰ ein."
+      },
+      "cards_football": {
+        "title": "Karten",
+        "text": "Die Kartentaste gibt dem Team eine gelbe oder rote Karte; sie erscheinen unter seinem Namen. Rot muss bestätigt werden."
+      },
+      "cards_rugby": {
+        "title": "Karten",
+        "text": "Gelbe Karte: 10 Minuten Zeitstrafe, heruntergezählt unter dem Teamnamen. Rote Karte: endgültiger Platzverweis, nach Bestätigung."
+      },
+      "timeouts_basketball": {
+        "title": "Auszeiten",
+        "text": "T (n) nimmt eine Auszeit für das Team; n zeigt, wie viele noch übrig sind. Die Anzahl stellst du im Menü ☰ ein."
+      },
+      "periods_hockey": {
+        "title": "Drittel",
+        "text": "Am Ende eines Drittels wechselt die Taste „Drittel ▶“ zum nächsten, nach dem 3. in die Verlängerung."
+      },
+      "penalties_hockey": {
+        "title": "Strafen",
+        "text": "🚨 Strafe: Wähle das Vergehen, der Spieler muss für die angezeigte Zeit raus. Über- und Unterzahl werden angezeigt."
+      },
+      "sets_volleyball": {
+        "title": "Sätze",
+        "text": "Ein Satz wird automatisch vergeben, sobald er gewonnen ist, und der Satzzähler steigt. Den automatischen Tie-Break stellst du in ☰ ein."
+      },
+      "extras_volleyball": {
+        "title": "Auszeiten und Strafen",
+        "text": "T (n) nimmt eine Auszeit (n = verbleibende). Die Kartentaste gibt eine Verwarnung, einen Punkt für den Gegner oder einen Ausschluss."
+      },
+      "sets_tennis": {
+        "title": "Spiele und Sätze",
+        "text": "Gewonnene Spiele stehen unter dem Spielstand, beendete Sätze oben. Anzahl der Sätze, Spiele und den Tie-Break stellst du in ☰ ein."
+      },
+      "innings_cricket": {
+        "title": "Innings",
+        "text": "Wähle das Team, das zuerst schlägt, dann „Ende des Innings“: Das andere Team schlägt. Nach dem 2. Innings erscheint das Ergebnis."
+      },
+      "innings_baseball": {
+        "title": "Innings",
+        "text": "Die Anzahl der Innings stellst du im Menü ☰ ein. Die Tabelle scrollt seitlich, wenn sie nicht auf den Bildschirm passt."
+      },
+      "zoom": {
+        "title": "Zoom auf den Spielstand",
+        "text": "Lange auf einen Spielstand drücken: Beide Spielstände füllen 3 Sekunden lang den Bildschirm, aus der Ferne lesbar. Tippen führt zurück."
+      },
+      "rotate": {
+        "title": "Drehen und Menü",
+        "text": "🔄 wechselt zwischen Querformat (Teams nebeneinander) und Hochformat (übereinander). ☰ öffnet die Spieleinstellungen und dieses Tutorial."
+      }
+    }
+  },
+  "info": {
+    "label": "Erklärung",
+    "clock": "▶ startet die Uhr, ⏸ hält sie an. Angehalten blinken die Ziffern. Bei 0:00 startet ▶ den nächsten Abschnitt.",
+    "stoppage": "Nachspielzeit: Tippe auf ⏱+, um sie zu starten oder anzuhalten; sie summiert sich bei jedem Halt. ↺ setzt sie zurück.",
+    "period_hockey": "Aktuelles Drittel. Am Ende wechselt die Taste „Drittel ▶“ zum nächsten, nach dem 3. in die Verlängerung.",
+    "sets_volleyball": "Gewonnene Sätze jedes Teams. Ein Satz wird automatisch vergeben, sobald er gewonnen ist.",
+    "games_tennis": "Gewonnene Spiele im laufenden Satz. Beendete Sätze stehen oben auf dem Bildschirm.",
+    "innings_cricket": "Ende des Innings: Das andere Team schlägt. Nach dem 2. Innings erscheint das Ergebnis.",
+    "innings_baseball": "Eine Spalte pro Inning: + und − fügen in diesem Inning Punkte hinzu oder ziehen sie ab. Die Anzahl der Innings stellst du in ☰ ein."
   }
 }

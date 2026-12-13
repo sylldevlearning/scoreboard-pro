@@ -43,6 +43,9 @@ import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import InfoTip from "@/components/InfoTip";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 /** Hold a score this long to show it full screen (a tap still scores). */
 const ZOOM_LONG_PRESS_MS = 500;
@@ -80,6 +83,8 @@ export default function HockeyScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("hockey");
   const {
     save,
     resume: resumeSave,
@@ -195,7 +200,7 @@ export default function HockeyScore() {
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts the period.
       onToggle={() => (isRunning ? stop() : timeLeft > 0 ? resume() : start(periodDuration))}
       horizontal={isLandscape}
-      label={<Text style={styles.periodLabel}>{periodLabel(currentPeriod)}</Text>}
+      label={<View style={styles.infoRow}><Text style={styles.periodLabel}>{periodLabel(currentPeriod)}</Text><InfoTip text={t("info.period_hockey")} testID="info-period" /></View>}
       controls={
       <View style={[styles.timerControls, isLandscape && styles.timerControlsColumn]}>
         {canGoNextPeriod && (
@@ -221,6 +226,7 @@ export default function HockeyScore() {
   return (
     <ScoreScreen style={styles.container}>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="hockey" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -228,6 +234,7 @@ export default function HockeyScore() {
       />
 
       <SettingsModal
+        onTutorial={tutorial.replay}
         visible={showModal}
         onClose={() => setShowModal(false)}
         onReset={resetScores}
@@ -323,6 +330,7 @@ export default function HockeyScore() {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
+    infoRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   container: { paddingHorizontal: 10, paddingBottom: 6 },
   // Portrait: teams stacked top / bottom. Landscape: side by side.
   teamsRow: {

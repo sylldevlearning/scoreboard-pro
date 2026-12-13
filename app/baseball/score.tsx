@@ -23,6 +23,9 @@ import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import InfoTip from "@/components/InfoTip";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 type BaseballSave = { teamA: string; teamB: string; scoresA: number[]; scoresB: number[] };
 
@@ -44,6 +47,8 @@ export default function BaseballScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("baseball");
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<BaseballSave>("baseball");
 
   useEffect(() => {
@@ -98,6 +103,7 @@ export default function BaseballScore() {
   return (
     <ScoreScreen>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[total(scoresA), total(scoresB)]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="baseball" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -105,7 +111,7 @@ export default function BaseballScore() {
       />
 
       {/* MODAL */}
-      <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={reset}>
+      <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={reset}>
         <TextInput
           placeholder={t("common.teamAName")}
           value={teamA}
@@ -131,6 +137,12 @@ export default function BaseballScore() {
       <ScoreHeader
         icon={<MaterialCommunityIcons name="baseball-bat" size={26} color={c.scoreText} />}
         onMenu={() => setShowModal(true)}
+        center={
+          <View style={styles.infoRow}>
+            <Text style={styles.inningsTitle}>{t("settings.innings")}</Text>
+            <InfoTip text={t("info.innings_baseball")} testID="info-innings" />
+          </View>
+        }
       />
 
       {/* Scrolls sideways when the innings don't fit the screen width. */}
@@ -172,6 +184,8 @@ export default function BaseballScore() {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
+    infoRow: { flexDirection: "row", alignItems: "center", gap: 4 },
+    inningsTitle: { color: c.scoreMuted, fontSize: 15 },
   table: { flexGrow: 0, marginTop: 16 },
   row: {
     flexDirection: "row",

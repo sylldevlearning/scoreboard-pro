@@ -25,6 +25,9 @@ import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import InfoTip from "@/components/InfoTip";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 type CricketSave = {
   teamA: string; teamB: string;
@@ -63,6 +66,8 @@ export default function CricketScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("cricket");
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -153,9 +158,12 @@ export default function CricketScore() {
     </Text>
   );
   const endInningButton = (
-    <TouchableOpacity onPress={endInning}>
-      <Text style={styles.btn}>{t("cricket.endInning")}</Text>
-    </TouchableOpacity>
+    <View style={styles.infoRow}>
+      <TouchableOpacity onPress={endInning}>
+        <Text style={styles.btn}>{t("cricket.endInning")}</Text>
+      </TouchableOpacity>
+      <InfoTip text={t("info.innings_cricket")} testID="info-innings" />
+    </View>
   );
 
   // Android back button: confirm before leaving a match in progress.
@@ -164,6 +172,7 @@ export default function CricketScore() {
   return (
     <ScoreScreen style={[styles.container, isLandscape && styles.containerLandscape]}>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[`${runsA}/${wicketsA}`, `${runsB}/${wicketsB}`]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="cricket" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal
         visible={hasSavedScore}
         onResume={handleResume}
@@ -176,7 +185,7 @@ export default function CricketScore() {
       />
 
       {/* MODAL paramètres */}
-      <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
+      <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={resetMatch}>
         <TextInput
           placeholder={t("common.teamAName")}
           value={teamA}
@@ -326,6 +335,7 @@ export default function CricketScore() {
 
 const makeStyles = (c: Theme) =>
   StyleSheet.create({
+    infoRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   container: {
     alignItems: "center",
     justifyContent: "space-around",

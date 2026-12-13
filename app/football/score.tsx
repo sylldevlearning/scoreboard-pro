@@ -34,6 +34,8 @@ import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 /** Hold a score this long to show it full screen (a tap still scores). */
 const ZOOM_LONG_PRESS_MS = 500;
@@ -92,6 +94,8 @@ export default function FootballScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("football");
 
   const { cards, addCard, getCardCount, resetCards, restoreCards } = useCardManager();
 
@@ -160,9 +164,10 @@ export default function FootballScore() {
   return (
     <ScoreScreen>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="football" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
-      <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
+      <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>

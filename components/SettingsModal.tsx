@@ -11,10 +11,12 @@ type Props = {
   visible: boolean;
   onClose: () => void;
   onReset: () => void;
+  /** Shows this sport's tutorial again. */
+  onTutorial?: () => void;
   children?: React.ReactNode;
 };
 
-function SettingsModal({ visible, onClose, onReset, children }: Props) {
+function SettingsModal({ visible, onClose, onReset, onTutorial, children }: Props) {
   const styles = useThemedStyles(makeStyles);
   const safePadding = useSafePadding();
   const router = useRouter();
@@ -28,6 +30,17 @@ function SettingsModal({ visible, onClose, onReset, children }: Props) {
             <Text style={styles.title}>{t("common.settings")}</Text>
 
             {children}
+
+            {onTutorial && (
+              <Pressable
+                style={styles.tutorial}
+                onPress={() => { onClose(); onTutorial(); }}
+                accessibilityRole="button"
+                testID="replay-sport-tutorial"
+              >
+                <Text style={styles.tutorialText}>🎓 {t("tutorial.replay")}</Text>
+              </Pressable>
+            )}
 
             <ThemeSelector />
             <ScoreColorPicker />
@@ -69,6 +82,8 @@ const makeStyles = (c: Theme) =>
     maxHeight: "100%",
   },
   scroll: { flexGrow: 0 },
+  tutorial: { minHeight: 44, justifyContent: "center", marginTop: 4 },
+  tutorialText: { color: c.text, fontSize: 15, textDecorationLine: "underline" },
   scrollContent: { flexGrow: 0 },
   title: {
     fontSize: 22,

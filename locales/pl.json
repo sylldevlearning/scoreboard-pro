@@ -181,5 +181,118 @@
   "language": {
     "title": "Język",
     "auto": "Auto (język telefonu)"
+  },
+  "tutorial": {
+    "title": "%{sport}: jak to działa",
+    "next": "Dalej",
+    "back": "Wstecz",
+    "skip": "Pomiń",
+    "done": "Zaczynamy!",
+    "replay": "Pokaż samouczek ponownie",
+    "step": "Krok %{n} z %{total}",
+    "steps": {
+      "score_football": {
+        "title": "Gol",
+        "text": "Dotknij wyniku drużyny, aby dodać gola. Przycisk − odejmuje go w razie pomyłki."
+      },
+      "score_rugby": {
+        "title": "Punkty",
+        "text": "+5 za przyłożenie, +2 za podwyższenie, +3 za karny lub drop. Przycisk − odejmuje punkt."
+      },
+      "score_basketball": {
+        "title": "Punkty",
+        "text": "Dotknij wyniku, aby dodać 2 punkty, albo użyj +1 (rzut wolny), +2 i +3. Przycisk − odejmuje punkt."
+      },
+      "score_hockey": {
+        "title": "Gol",
+        "text": "Dotknij wyniku drużyny, aby dodać gola. Przycisk − odejmuje go w razie pomyłki."
+      },
+      "score_tennis": {
+        "title": "Liczenie punktów",
+        "text": "Dotknij wyniku gracza, który wygrał punkt: 15, 30, 40, gem. Gumka cofa jego ostatni punkt."
+      },
+      "score_volleyball": {
+        "title": "Punkt",
+        "text": "Dotknij wyniku drużyny, aby dodać punkt. Przycisk − odejmuje go w razie pomyłki."
+      },
+      "score_cricket": {
+        "title": "Runy, wickety, overy",
+        "text": "+1, +4 i +6 dodają runy, Wicket liczy wyeliminowanego odbijającego, Over rozegranego overa. Małe przyciski run, wkt i over poprawiają błąd."
+      },
+      "score_baseball": {
+        "title": "Tabela",
+        "text": "Jedna kolumna na zmianę: + i − dodają lub odejmują punkty drużynie w tej zmianie. Suma liczy się sama."
+      },
+      "clock": {
+        "title": "Zegar",
+        "text": "▶ uruchamia zegar części gry, ⏸ go zatrzymuje: cyfry migają, dopóki stoi. Odlicza w dół i wibruje 10 sekund przed końcem."
+      },
+      "stoppage": {
+        "title": "Doliczony czas",
+        "text": "⏱+ mierzy osobno doliczony czas: dotknij, aby go uruchomić lub zatrzymać, a czas się sumuje. ↺ go zeruje."
+      },
+      "halves": {
+        "title": "Kolejna część gry",
+        "text": "Gdy zegar dojdzie do 0:00, ▶ rozpoczyna kolejną część gry. Czas trwania ustawisz w menu ☰."
+      },
+      "cards_football": {
+        "title": "Kartki",
+        "text": "Przycisk kartki daje drużynie żółtą lub czerwoną kartkę; widać je pod jej nazwą. Czerwona wymaga potwierdzenia."
+      },
+      "cards_rugby": {
+        "title": "Kartki",
+        "text": "Żółta kartka: wykluczenie na 10 minut, odliczane pod nazwą drużyny. Czerwona kartka: wykluczenie do końca meczu, po potwierdzeniu."
+      },
+      "timeouts_basketball": {
+        "title": "Czasy",
+        "text": "T (n) bierze czas dla drużyny; n to liczba pozostałych. Ich liczbę ustawisz w menu ☰."
+      },
+      "periods_hockey": {
+        "title": "Tercje",
+        "text": "Na koniec tercji przycisk „Tercja ▶” przechodzi do następnej, a po 3. do dogrywki."
+      },
+      "penalties_hockey": {
+        "title": "Kary",
+        "text": "🚨 Kara: wybierz przewinienie, a zawodnik zostaje wykluczony na podany czas. Przewaga i osłabienie są wyświetlane."
+      },
+      "sets_volleyball": {
+        "title": "Sety",
+        "text": "Set jest przyznawany automatycznie po jego wygraniu, a licznik setów rośnie. Automatyczny tie-break ustawisz w ☰."
+      },
+      "extras_volleyball": {
+        "title": "Czasy i kary",
+        "text": "T (n) bierze czas (n = pozostałe). Przycisk kartki daje upomnienie, punkt dla rywala lub wykluczenie."
+      },
+      "sets_tennis": {
+        "title": "Gemy i sety",
+        "text": "Wygrane gemy widać pod wynikiem, zakończone sety u góry. Liczbę setów, gemów i tie-break ustawisz w ☰."
+      },
+      "innings_cricket": {
+        "title": "Zmiany",
+        "text": "Wybierz drużynę, która odbija pierwsza, potem „Koniec zmiany”: druga drużyna odbija. Po 2. zmianie pojawia się wynik."
+      },
+      "innings_baseball": {
+        "title": "Zmiany",
+        "text": "Liczbę zmian ustawisz w menu ☰. Tabela przewija się w bok, jeśli nie mieści się na ekranie."
+      },
+      "zoom": {
+        "title": "Powiększenie wyniku",
+        "text": "Przytrzymaj wynik: oba wyniki wypełniają ekran na 3 sekundy, czytelne z daleka. Dotknij, aby wrócić."
+      },
+      "rotate": {
+        "title": "Obrót i menu",
+        "text": "🔄 przełącza między poziomym (drużyny obok siebie) a pionowym (jedna nad drugą). ☰ otwiera ustawienia meczu i ten samouczek."
+      }
+    }
+  },
+  "info": {
+    "label": "Wyjaśnienie",
+    "clock": "▶ uruchamia zegar, ⏸ go zatrzymuje. Podczas pauzy cyfry migają. Po dojściu do 0:00 ▶ rozpoczyna kolejną część gry.",
+    "stoppage": "Doliczony czas: dotknij ⏱+, aby go uruchomić lub zatrzymać; sumuje się przy każdym zatrzymaniu. ↺ go zeruje.",
+    "period_hockey": "Bieżąca tercja. Na koniec przycisk „Tercja ▶” przechodzi do następnej, a po 3. do dogrywki.",
+    "sets_volleyball": "Sety wygrane przez każdą drużynę. Set jest przyznawany automatycznie, gdy tylko zostanie wygrany.",
+    "games_tennis": "Gemy wygrane w bieżącym secie. Zakończone sety widać u góry ekranu.",
+    "innings_cricket": "Koniec zmiany: druga drużyna przechodzi do odbijania. Po 2. zmianie pojawia się wynik.",
+    "innings_baseball": "Jedna kolumna na zmianę: + i − dodają lub odejmują punkty w tej zmianie. Liczbę zmian ustawisz w ☰."
   }
 }

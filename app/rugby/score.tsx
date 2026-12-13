@@ -32,6 +32,8 @@ import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
+import SportTutorial from "@/components/SportTutorial";
+import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 const rugbyCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellowSinBin"), emoji: "🟨", color: "#f1c40f", penaltySeconds: 600 },
@@ -88,6 +90,8 @@ export default function RugbyScore() {
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
   const zoom = useScoreZoom();
+  // First time this sport is opened: its tutorial (again from the ☰ menu).
+  const tutorial = useSportTutorial("rugby");
 
   const { cards, addCard, resetCards, restoreCards, getPlayersOnField } = useCardManager(isHalfRunning);
 
@@ -153,9 +157,10 @@ export default function RugbyScore() {
   return (
     <ScoreScreen>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
+      <SportTutorial sport="rugby" visible={tutorial.visible} onClose={tutorial.close} />
       <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
 
-      <SettingsModal visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
+      <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />
         <TextInput placeholder={t("common.teamBName")} value={teamB} onChangeText={setTeamB} style={styles.input} />
         <Text style={styles.inputTitle}>{t("settings.halfDuration")}</Text>
