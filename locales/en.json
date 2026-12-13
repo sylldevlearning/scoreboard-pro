@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Rotation and menu",
         "text": "🔄 switches between landscape (teams side by side) and portrait (one above the other). ☰ opens the match settings and this tutorial."
+      },
+      "clock_football": {
+        "title": "The clock",
+        "text": "It counts like on TV: from 0:00 to 45:00 in the 1st half, then from 45:00 to 90:00. ▶ starts the half, ⏸ pauses it (the digits blink). It vibrates 10 seconds before 45:00 / 90:00 and stops there."
+      },
+      "stoppage_football": {
+        "title": "Added time",
+        "text": "⏱+ counts stoppages during the half. At 45:00 / 90:00 this time counts down by itself; a new stoppage can still be added to it. At 0:00: vibration and the clock blinks red, the half is over. ↺ resets it."
+      },
+      "clock_rugby": {
+        "title": "The clock",
+        "text": "It counts from 0:00 to 40:00 in the 1st half, then from 40:00 to 80:00. No added time: pause it (⏸) during stoppages, ▶ restarts it. It vibrates 10 seconds before the end of the half."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Sets won by each team. A set is awarded automatically as soon as it is won.",
     "games_tennis": "Games won in the current set. Finished sets are shown at the top of the screen.",
     "innings_cricket": "End of innings: the other team bats. After the 2nd innings, the result is shown.",
-    "innings_baseball": "One column per inning: + and − add or remove runs in that inning. Set the number of innings in ☰."
+    "innings_baseball": "One column per inning: + and − add or remove runs in that inning. Set the number of innings in ☰.",
+    "clock_football": "▶ starts the half, ⏸ pauses the clock (the digits blink). It counts from 0:00 to 45:00, then from 45:00 to 90:00, and stops at the end of each half.",
+    "stoppage_football": "Added time: tap ⏱+ to count stoppages; it adds up. At 45:00 / 90:00 it counts down by itself, and more can still be added. ↺ resets it.",
+    "clock_rugby": "▶ starts the half, ⏸ stops the clock during stoppages (the digits blink). It counts from 0:00 to 40:00, then from 40:00 to 80:00."
   }
 }

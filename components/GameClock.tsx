@@ -6,7 +6,7 @@ import { useThemedStyles, type Theme } from "@/theme";
 import InfoTip from "@/components/InfoTip";
 
 type Props = {
-  /** Seconds left. */
+  /** Seconds shown: left (countdown) or played (football, rugby: count-up). */
   seconds: number;
   /** Digits size, from useScoreLayout: bigger than the scores. */
   fontSize: number;
@@ -25,6 +25,10 @@ type Props = {
   /** Small item beside the digits (the added-time counter); under them when extraBelow. */
   extra?: ReactNode;
   extraBelow?: boolean;
+  /** End of the period (football): the digits turn red and blink. */
+  alert?: boolean;
+  /** Text of the ⓘ next to ⏸ / ▶ (the generic clock explanation by default). */
+  info?: string;
 };
 
 /** Paused clock: fades in and out, once per second. */
@@ -37,12 +41,13 @@ export const PAUSE_BLINK_MS = 500;
  */
 export default function GameClock({
   seconds, fontSize, running = false, paused = false, onToggle, label, controls, horizontal = false, extra, extraBelow = false,
+  alert = false, info,
 }: Props) {
   const styles = useThemedStyles(makeStyles);
   const opacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if (!paused) {
+    if (!paused && !alert) {
       opacity.setValue(1);
       return;
     }
@@ -57,7 +62,7 @@ export default function GameClock({
       blink.stop();
       opacity.setValue(1);
     };
-  }, [paused, opacity]);
+  }, [paused, alert, opacity]);
 
   const side = label || controls ? (
     <View style={horizontal ? styles.side : styles.stacked}>
@@ -85,14 +90,15 @@ export default function GameClock({
         )}
         {onToggle && (
           <View style={styles.info}>
-            <InfoTip text={t("info.clock")} testID="info-clock" />
+            <InfoTip text={info ?? t("info.clock")} testID="info-clock" />
           </View>
         )}
         <Animated.Text
-          style={[styles.digits, paused && styles.digitsPaused, { fontSize, lineHeight: fontSize * 1.15, opacity }]}
+          style={[styles.digits, paused && styles.digitsPaused, alert && styles.digitsAlert, { fontSize, lineHeight: fontSize * 1.15, opacity }]}
           numberOfLines={1}
           adjustsFontSizeToFit
           accessibilityState={{ disabled: paused }}
+          accessibilityLiveRegion={alert ? "assertive" : "none"}
           testID="clock-digits"
         >
           {formatClock(seconds)}
@@ -119,4 +125,5 @@ const makeStyles = (c: Theme) =>
     digits: { color: c.scoreText, fontWeight: "900", fontVariant: ["tabular-nums"], flexShrink: 1 },
     // Paused: also struck by a thin underline, visible even mid-blink.
     digitsPaused: { textDecorationLine: "underline" },
+    digitsAlert: { color: "#e53935" },
   });

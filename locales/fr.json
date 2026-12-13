@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Rotation et menu",
         "text": "🔄 bascule entre paysage (équipes côte à côte) et portrait (l'une sous l'autre). ☰ ouvre les réglages du match et ce tutoriel."
+      },
+      "clock_football": {
+        "title": "Le chrono",
+        "text": "Il compte comme à la télé : de 0:00 à 45:00 en 1re mi-temps, puis de 45:00 à 90:00. ▶ lance la mi-temps, ⏸ la met en pause (les chiffres clignotent). Il vibre 10 secondes avant 45:00 / 90:00 et s'y arrête."
+      },
+      "stoppage_football": {
+        "title": "Temps additionnel",
+        "text": "⏱+ compte les arrêts de jeu pendant la mi-temps. À 45:00 / 90:00, ce temps décompte tout seul ; un nouvel arrêt peut encore s'y ajouter. À 0:00 : vibration et chrono qui clignote en rouge, la mi-temps est finie. ↺ le remet à zéro."
+      },
+      "clock_rugby": {
+        "title": "Le chrono",
+        "text": "Il compte de 0:00 à 40:00 en 1re mi-temps, puis de 40:00 à 80:00. Pas de temps additionnel : mettez-le en pause (⏸) pendant les arrêts de jeu, ▶ le relance. Il vibre 10 secondes avant la fin de la mi-temps."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Sets gagnés par chaque équipe. Un set est attribué automatiquement dès qu'il est gagné.",
     "games_tennis": "Jeux gagnés dans le set en cours. Les sets terminés s'affichent en haut de l'écran.",
     "innings_cricket": "Fin de manche : l'autre équipe prend la batte. Après la 2e manche, le résultat s'affiche.",
-    "innings_baseball": "Une colonne par manche : + et − ajoutent ou retirent des points dans cette manche. Le nombre de manches se règle dans ☰."
+    "innings_baseball": "Une colonne par manche : + et − ajoutent ou retirent des points dans cette manche. Le nombre de manches se règle dans ☰.",
+    "clock_football": "▶ lance la mi-temps, ⏸ met le chrono en pause (les chiffres clignotent). Il compte de 0:00 à 45:00, puis de 45:00 à 90:00, et s'arrête à la fin de chaque mi-temps.",
+    "stoppage_football": "Temps additionnel : touchez ⏱+ pour compter les arrêts de jeu, il s'additionne. À 45:00 / 90:00, il décompte tout seul ; on peut encore en ajouter. ↺ le remet à zéro.",
+    "clock_rugby": "▶ lance la mi-temps, ⏸ arrête le chrono pendant les arrêts de jeu (les chiffres clignotent). Il compte de 0:00 à 40:00, puis de 40:00 à 80:00."
   }
 }

@@ -65,7 +65,7 @@ describe("useStoppageTime", () => {
     act(() => { result.current.toggle(); });
     act(() => { result.current.reset(); });
     expect(result.current.seconds).toBe(0);
-    expect(JSON.parse((await AsyncStorage.getItem(stoppageStorageKey("hockey")))!)).toEqual({ accumulatedMs: 0, startedAt: null });
+    expect(JSON.parse((await AsyncStorage.getItem(stoppageStorageKey("hockey")))!)).toEqual({ accumulatedMs: 0, startedAt: null, countdown: null });
   });
 
   it("ignores a broken save", async () => {

@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Rotação e menu",
         "text": "🔄 alterna entre paisagem (equipes lado a lado) e retrato (uma acima da outra). ☰ abre as configurações da partida e este tutorial."
+      },
+      "clock_football": {
+        "title": "O cronômetro",
+        "text": "Conta como na TV: de 0:00 a 45:00 no 1º tempo, depois de 45:00 a 90:00. ▶ inicia o tempo, ⏸ pausa (os dígitos piscam). Vibra 10 segundos antes de 45:00 / 90:00 e para ali."
+      },
+      "stoppage_football": {
+        "title": "Acréscimos",
+        "text": "⏱+ conta as paralisações durante o tempo. Em 45:00 / 90:00 esse tempo faz contagem regressiva sozinho; uma nova paralisação ainda pode ser somada. Em 0:00: vibração e o cronômetro pisca em vermelho, o tempo acabou. ↺ zera."
+      },
+      "clock_rugby": {
+        "title": "O cronômetro",
+        "text": "Conta de 0:00 a 40:00 no 1º tempo, depois de 40:00 a 80:00. Sem acréscimos: pause (⏸) durante as paralisações e ▶ retoma. Vibra 10 segundos antes do fim do tempo."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Sets vencidos por cada equipe. O set é atribuído automaticamente assim que é vencido.",
     "games_tennis": "Games vencidos no set atual. Os sets terminados aparecem no alto da tela.",
     "innings_cricket": "Fim do innings: a outra equipe passa a rebater. Depois do 2º innings, o resultado aparece.",
-    "innings_baseball": "Uma coluna por entrada: + e − somam ou tiram corridas nessa entrada. O número de entradas se ajusta em ☰."
+    "innings_baseball": "Uma coluna por entrada: + e − somam ou tiram corridas nessa entrada. O número de entradas se ajusta em ☰.",
+    "clock_football": "▶ inicia o tempo, ⏸ pausa o cronômetro (os dígitos piscam). Ele conta de 0:00 a 45:00, depois de 45:00 a 90:00, e para no fim de cada tempo.",
+    "stoppage_football": "Acréscimos: toque em ⏱+ para contar as paralisações; o tempo se soma. Em 45:00 / 90:00 ele faz contagem regressiva sozinho, e ainda dá para somar mais. ↺ zera.",
+    "clock_rugby": "▶ inicia o tempo, ⏸ para o cronômetro durante as paralisações (os dígitos piscam). Ele conta de 0:00 a 40:00, depois de 40:00 a 80:00."
   }
 }

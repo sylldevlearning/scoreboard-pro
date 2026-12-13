@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Rotación y menú",
         "text": "🔄 cambia entre horizontal (equipos uno al lado del otro) y vertical (uno encima del otro). ☰ abre los ajustes del partido y este tutorial."
+      },
+      "clock_football": {
+        "title": "El cronómetro",
+        "text": "Cuenta como en la tele: de 0:00 a 45:00 en la 1.ª parte y luego de 45:00 a 90:00. ▶ inicia la parte, ⏸ la pausa (los dígitos parpadean). Vibra 10 segundos antes de 45:00 / 90:00 y se detiene ahí."
+      },
+      "stoppage_football": {
+        "title": "Tiempo añadido",
+        "text": "⏱+ cuenta las interrupciones durante la parte. En 45:00 / 90:00 ese tiempo descuenta solo; aún se puede añadir otra interrupción. En 0:00: vibración y el cronómetro parpadea en rojo, la parte ha terminado. ↺ lo pone a cero."
+      },
+      "clock_rugby": {
+        "title": "El cronómetro",
+        "text": "Cuenta de 0:00 a 40:00 en la 1.ª parte y luego de 40:00 a 80:00. Sin tiempo añadido: páusalo (⏸) durante las interrupciones y ▶ lo reanuda. Vibra 10 segundos antes del final de la parte."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Sets ganados por cada equipo. El set se asigna automáticamente en cuanto se gana.",
     "games_tennis": "Juegos ganados en el set actual. Los sets terminados aparecen arriba de la pantalla.",
     "innings_cricket": "Fin de entrada: el otro equipo pasa a batear. Tras la 2.ª entrada se muestra el resultado.",
-    "innings_baseball": "Una columna por entrada: + y − suman o restan carreras en esa entrada. El número de entradas se ajusta en ☰."
+    "innings_baseball": "Una columna por entrada: + y − suman o restan carreras en esa entrada. El número de entradas se ajusta en ☰.",
+    "clock_football": "▶ inicia el tiempo, ⏸ pausa el cronómetro (los dígitos parpadean). Cuenta de 0:00 a 45:00 y luego de 45:00 a 90:00, y se detiene al final de cada tiempo.",
+    "stoppage_football": "Tiempo añadido: toca ⏱+ para contar las interrupciones; se acumula. En 45:00 / 90:00 descuenta solo y aún se puede añadir más. ↺ lo pone a cero.",
+    "clock_rugby": "▶ inicia el tiempo, ⏸ para el cronómetro durante las interrupciones (los dígitos parpadean). Cuenta de 0:00 a 40:00 y luego de 40:00 a 80:00."
   }
 }

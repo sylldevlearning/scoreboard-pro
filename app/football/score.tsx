@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useKeepAwake } from "expo-keep-awake";
 import {
   View,
@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
+  Vibration,
 } from "react-native";
 import { useAudioPlayer } from "expo-audio";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -32,6 +33,7 @@ import { useTheme, useThemedStyles, type Theme } from "@/theme";
 import StoppageTime from "@/components/StoppageTime";
 import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
+import { HALVES, countUpSeconds } from "@/utils/matchClock";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
 import SportTutorial from "@/components/SportTutorial";
@@ -39,6 +41,10 @@ import { useSportTutorial } from "@/hooks/useSportTutorial";
 
 /** Hold a score this long to show it full screen (a tap still scores). */
 const ZOOM_LONG_PRESS_MS = 500;
+
+/** End of the added time: vibration, and the clock blinks red this long. */
+export const PERIOD_END_ALERT_MS = 5000;
+const PERIOD_END_VIBRATION = [0, 500, 200, 500];
 
 const footballCards = (): CardTypeConfig[] => [
   { type: "yellow", label: t("cards.yellow"), emoji: "🟨", color: "#f1c40f" },
@@ -49,6 +55,8 @@ type FootballSave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
   // Optional: older saves only have the scores.
   timer?: TimerSnapshot; cards?: Card[];
+  /** Half under way (1 or 2), 0 before kick-off. */
+  period?: number;
 };
 
 export default function FootballScore() {
@@ -64,6 +72,12 @@ export default function FootballScore() {
   const [showModal, setShowModal] = useState(false);
   const [halfDuration, setHalfDuration] = useState(45);
   const [isTraining, setIsTraining] = useState(true);
+  // Half under way (1, 2); 0 before kick-off. The clock counts up across them.
+  const [period, setPeriod] = useState(0);
+  // End of the added time: the clock blinks red for a few seconds.
+  const [periodEndAlert, setPeriodEndAlert] = useState(false);
+  const alertTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(alertTimer.current), []);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
 
   const { save, resume: resumeSave, clear: clearSave, hasSavedScore, isLoaded } = usePersistedScore<FootballSave>("football");
@@ -77,18 +91,31 @@ export default function FootballScore() {
     }
   }, [buzzer]);
 
+  // End of the added time (or of the half when none was added): the period is over.
+  const onPeriodEnd = useCallback(() => {
+    Vibration.vibrate(PERIOD_END_VIBRATION);
+    playBuzz();
+    clearTimeout(alertTimer.current);
+    setPeriodEndAlert(true);
+    alertTimer.current = setTimeout(() => setPeriodEndAlert(false), PERIOD_END_ALERT_MS);
+  }, [playBuzz]);
+
+  // Added time: counted apart from the match clock, which it never changes.
+  const stoppage = useStoppageTime("football", { onCountdownEnd: onPeriodEnd });
+
+  // The half timer counts the half's time down; shown counting up (0 → 45 → 90).
+  // At 45:00 / 90:00 it stops and the added time counts down.
+  const startCountdown = stoppage.startCountdown;
   const {
     timeLeft, isRunning: isHalfRunning, start: startHalfTimer, resume: resumeTimer, stop: pauseTimer,
     reset: resetTimer, getSnapshot: getTimerSnapshot, restore: restoreTimer,
-  } = useGameTimer(playBuzz);
+  } = useGameTimer(startCountdown);
 
-  // Added time: counted apart from the match clock, which it never changes.
-  // One short vibration 10 s before the end of the period (clock running only).
+  // One short vibration 10 s before 45:00 / 90:00 (clock running only).
   useEndWarning(timeLeft, isHalfRunning);
-  const stoppage = useStoppageTime("football");
 
   // The clock is shown (and gets the biggest digits) unless the match clock is off.
-  const hasClock = isTraining || isHalfRunning || timeLeft > 0;
+  const hasClock = isTraining || isHalfRunning || timeLeft > 0 || period > 0;
   const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
@@ -103,8 +130,8 @@ export default function FootballScore() {
     if (!isLoaded) return;
     // timeLeft changes every second while the clock runs: the saved clock is
     // at most ~1 s behind, and the save is flushed when the app is backgrounded.
-    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(), cards });
-  }, [scoreA, scoreB, teamA, teamB, timeLeft, isHalfRunning, cards, isLoaded, save, getTimerSnapshot]);
+    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(), cards, period });
+  }, [scoreA, scoreB, teamA, teamB, timeLeft, isHalfRunning, cards, period, isLoaded, save, getTimerSnapshot]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
@@ -113,11 +140,15 @@ export default function FootballScore() {
     setTeamA(data.teamA); setTeamB(data.teamB);
     // Clock restored paused: ▶ goes on from there.
     if (data.timer) restoreTimer(data.timer);
+    // Older saves have no half number: a started clock was the 1st half.
+    setPeriod(data.period ?? (data.timer && data.timer.durationMs > 0 ? 1 : 0));
     if (data.cards) restoreCards(data.cards);
   }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
     stoppage.reset();
+    setPeriod(0);
+    setPeriodEndAlert(false);
     setScoreA(0);
     setScoreB(0);
     resetTimer();
@@ -138,11 +169,35 @@ export default function FootballScore() {
   }, []);
 
   // Android back button: confirm before leaving a match in progress.
-  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0);
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0 || period > 0);
+
+  // Length of the half under way (the one it started with), else the setting.
+  const halfSeconds = getTimerSnapshot().durationMs / 1000 || halfDuration * 60;
+  const halfOver = period > 0 && !isHalfRunning && timeLeft === 0;
+  const canStartHalf = isTraining && !stoppage.countingDown && (period === 0 || (halfOver && period < HALVES));
+  const startNextHalf = () => {
+    stoppage.reset();
+    setPeriodEndAlert(false);
+    setPeriod((p) => p + 1);
+    startHalfTimer(halfDuration);
+  };
+  // ⏸ / ▶: the added-time countdown at the end of a half, else the clock;
+  // ▶ also kicks off the next half once the previous one is over.
+  const onClockToggle = stoppage.countingDown
+    ? stoppage.toggleCountdown
+    : isHalfRunning
+      ? pauseTimer
+      : timeLeft > 0
+        ? resumeTimer
+        : canStartHalf
+          ? startNextHalf
+          : undefined;
 
   const clock = hasClock ? (
     <GameClock
-      seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
+      seconds={countUpSeconds(period, halfSeconds, timeLeft)}
+      alert={periodEndAlert}
+      info={t("info.clock_football")}
       fontSize={clockFont}
       extraBelow={!isLandscape}
       extra={
@@ -152,12 +207,13 @@ export default function FootballScore() {
           onToggle={stoppage.toggle}
           onReset={stoppage.reset}
           clockFont={clockFont}
+          countingDown={stoppage.countingDown}
+          info={t("info.stoppage_football")}
         />
       }
-      running={isHalfRunning}
-      paused={!isHalfRunning && timeLeft > 0}
-      // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
-      onToggle={isTraining || timeLeft > 0 ? () => (isHalfRunning ? pauseTimer() : timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration)) : undefined}
+      running={isHalfRunning || stoppage.countdownRunning}
+      paused={(!isHalfRunning && timeLeft > 0) || (stoppage.countingDown && !stoppage.countdownRunning)}
+      onToggle={onClockToggle}
     />
   ) : null;
 

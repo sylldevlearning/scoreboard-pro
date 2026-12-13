@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Drehen und Menü",
         "text": "🔄 wechselt zwischen Querformat (Teams nebeneinander) und Hochformat (übereinander). ☰ öffnet die Spieleinstellungen und dieses Tutorial."
+      },
+      "clock_football": {
+        "title": "Die Uhr",
+        "text": "Sie zählt wie im Fernsehen: von 0:00 bis 45:00 in der 1. Halbzeit, dann von 45:00 bis 90:00. ▶ startet die Halbzeit, ⏸ hält sie an (die Ziffern blinken). Sie vibriert 10 Sekunden vor 45:00 / 90:00 und stoppt dort."
+      },
+      "stoppage_football": {
+        "title": "Nachspielzeit",
+        "text": "⏱+ zählt die Unterbrechungen während der Halbzeit. Bei 45:00 / 90:00 zählt diese Zeit von selbst herunter; eine neue Unterbrechung kann noch hinzukommen. Bei 0:00: Vibration und die Uhr blinkt rot, die Halbzeit ist vorbei. ↺ setzt sie zurück."
+      },
+      "clock_rugby": {
+        "title": "Die Uhr",
+        "text": "Sie zählt von 0:00 bis 40:00 in der 1. Halbzeit, dann von 40:00 bis 80:00. Keine Nachspielzeit: Halte sie bei Unterbrechungen an (⏸), ▶ startet sie wieder. Sie vibriert 10 Sekunden vor dem Ende der Halbzeit."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Gewonnene Sätze jedes Teams. Ein Satz wird automatisch vergeben, sobald er gewonnen ist.",
     "games_tennis": "Gewonnene Spiele im laufenden Satz. Beendete Sätze stehen oben auf dem Bildschirm.",
     "innings_cricket": "Ende des Innings: Das andere Team schlägt. Nach dem 2. Innings erscheint das Ergebnis.",
-    "innings_baseball": "Eine Spalte pro Inning: + und − fügen in diesem Inning Punkte hinzu oder ziehen sie ab. Die Anzahl der Innings stellst du in ☰ ein."
+    "innings_baseball": "Eine Spalte pro Inning: + und − fügen in diesem Inning Punkte hinzu oder ziehen sie ab. Die Anzahl der Innings stellst du in ☰ ein.",
+    "clock_football": "▶ startet die Halbzeit, ⏸ hält die Uhr an (die Ziffern blinken). Sie zählt von 0:00 bis 45:00, dann von 45:00 bis 90:00, und stoppt am Ende jeder Halbzeit.",
+    "stoppage_football": "Nachspielzeit: Tippe auf ⏱+, um Unterbrechungen zu zählen; sie summieren sich. Bei 45:00 / 90:00 zählt sie von selbst herunter, und es kann noch mehr dazukommen. ↺ setzt sie zurück.",
+    "clock_rugby": "▶ startet die Halbzeit, ⏸ hält die Uhr bei Unterbrechungen an (die Ziffern blinken). Sie zählt von 0:00 bis 40:00, dann von 40:00 bis 80:00."
   }
 }

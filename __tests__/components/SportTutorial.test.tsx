@@ -24,8 +24,11 @@ describe("tutorial content", () => {
       const steps = SPORT_TUTORIALS[sport];
       expect(steps[0]).toBe(`score_${sport}`);
       expect(steps).toEqual(expect.arrayContaining(["zoom", "rotate"]));
-      const hasClock = steps.includes("clock") && steps.includes("stoppage");
+      const hasClock = steps.some((s) => s.startsWith("clock"));
       expect(hasClock).toBe(CLOCK_SPORTS.includes(sport));
+      // added time everywhere there is a clock, except rugby
+      const hasStoppage = steps.some((s) => s.startsWith("stoppage"));
+      expect(hasStoppage).toBe(CLOCK_SPORTS.includes(sport) && sport !== "rugby");
       expect(steps.length).toBeGreaterThan(3); // a sport-specific step too
     }
   });
@@ -125,10 +128,20 @@ describe("info tooltips", () => {
     const screen = render(<FootballScore />);
     await act(async () => {});
     fireEvent.press(screen.getByTestId("info-clock"));
-    expect(screen.getByTestId("info-clock-bubble")).toHaveTextContent(/⏸ le met en pause/);
+    expect(screen.getByTestId("info-clock-bubble")).toHaveTextContent(/de 0:00 à 45:00, puis de 45:00 à 90:00/);
     fireEvent.press(screen.getByTestId("info-clock-backdrop"));
     fireEvent.press(screen.getByTestId("info-stoppage"));
-    expect(screen.getByTestId("info-stoppage-bubble")).toHaveTextContent(/Temps additionnel/);
+    expect(screen.getByTestId("info-stoppage-bubble")).toHaveTextContent(/il décompte tout seul/);
+  });
+
+  it("rugby: no added time, so no ⏱+ nor its ⓘ", async () => {
+    const RugbyScore = require("@/app/rugby/score").default;
+    const screen = render(<RugbyScore />);
+    await act(async () => {});
+    expect(screen.queryByTestId("stoppage-toggle")).toBeNull();
+    expect(screen.queryByTestId("info-stoppage")).toBeNull();
+    fireEvent.press(screen.getByTestId("info-clock"));
+    expect(screen.getByTestId("info-clock-bubble")).toHaveTextContent(/arrête le chrono pendant les arrêts de jeu/);
   });
 
   it.each([

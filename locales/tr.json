@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Döndürme ve menü",
         "text": "🔄 yatay (takımlar yan yana) ile dikey (alt alta) arasında geçiş yapar. ☰ maç ayarlarını ve bu eğitimi açar."
+      },
+      "clock_football": {
+        "title": "Süre",
+        "text": "Televizyondaki gibi sayar: 1. devrede 0:00'dan 45:00'a, sonra 45:00'dan 90:00'a. ▶ devreyi başlatır, ⏸ duraklatır (rakamlar yanıp söner). 45:00 / 90:00'dan 10 saniye önce titreşir ve orada durur."
+      },
+      "stoppage_football": {
+        "title": "Uzatma süresi",
+        "text": "⏱+ devre boyunca oyun duraklamalarını sayar. 45:00 / 90:00'da bu süre kendiliğinden geri sayar; yeni bir duraklama yine eklenebilir. 0:00'da titreşim olur ve süre kırmızı yanıp söner: devre bitti. ↺ sıfırlar."
+      },
+      "clock_rugby": {
+        "title": "Süre",
+        "text": "1. devrede 0:00'dan 40:00'a, sonra 40:00'dan 80:00'e sayar. Uzatma süresi yok: oyun duraklamalarında süreyi duraklat (⏸), ▶ yeniden başlatır. Devre bitmeden 10 saniye önce titreşir."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Her takımın kazandığı setler. Set kazanılır kazanılmaz otomatik olarak verilir.",
     "games_tennis": "Geçerli sette kazanılan oyunlar. Biten setler ekranın üstünde görünür.",
     "innings_cricket": "Devre sonu: diğer takım vuruşa geçer. 2. devreden sonra sonuç gösterilir.",
-    "innings_baseball": "Her devre için bir sütun: + ve − o devrede sayı ekler veya çıkarır. Devre sayısı ☰ menüsünden ayarlanır."
+    "innings_baseball": "Her devre için bir sütun: + ve − o devrede sayı ekler veya çıkarır. Devre sayısı ☰ menüsünden ayarlanır.",
+    "clock_football": "▶ devreyi başlatır, ⏸ süreyi duraklatır (rakamlar yanıp söner). 0:00'dan 45:00'a, sonra 45:00'dan 90:00'a sayar ve her devrenin sonunda durur.",
+    "stoppage_football": "Uzatma süresi: oyun duraklamalarını saymak için ⏱+'ya dokun; süre birikir. 45:00 / 90:00'da kendiliğinden geri sayar, yine de ekleme yapılabilir. ↺ sıfırlar.",
+    "clock_rugby": "▶ devreyi başlatır, ⏸ oyun duraklamalarında süreyi durdurur (rakamlar yanıp söner). 0:00'dan 40:00'a, sonra 40:00'dan 80:00'e sayar."
   }
 }

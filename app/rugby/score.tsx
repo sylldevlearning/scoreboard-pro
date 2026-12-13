@@ -27,9 +27,8 @@ import TeamPanel from "@/components/TeamPanel";
 import { applyScoreDelta } from "@/utils/scoring/common";
 import { t } from "@/i18n";
 import { useTheme, useThemedStyles, type Theme } from "@/theme";
-import StoppageTime from "@/components/StoppageTime";
-import { useStoppageTime } from "@/hooks/useStoppageTime";
 import { useEndWarning } from "@/hooks/useEndWarning";
+import { HALVES, countUpSeconds } from "@/utils/matchClock";
 import ScoreZoom from "@/components/ScoreZoom";
 import { useScoreZoom } from "@/hooks/useScoreZoom";
 import SportTutorial from "@/components/SportTutorial";
@@ -44,6 +43,8 @@ type RugbySave = {
   scoreA: number; scoreB: number; teamA: string; teamB: string;
   // Optional: older saves only have the scores.
   timer?: TimerSnapshot; cards?: Card[];
+  /** Half under way (1 or 2), 0 before kick-off. */
+  period?: number;
 };
 
 export default function RugbyScore() {
@@ -58,6 +59,8 @@ export default function RugbyScore() {
   const [teamB, setTeamB] = useState(() => t("common.teamB"));
   const [showModal, setShowModal] = useState(false);
   const [halfDuration, setHalfDuration] = useState(40);
+  // Half under way (1, 2); 0 before kick-off. The clock counts up across them.
+  const [period, setPeriod] = useState(0);
   const [isTraining, setIsTraining] = useState(true);
   const [playersPerTeam, setPlayersPerTeam] = useState(15);
   const buzzer = useAudioPlayer(require("../../assets/buzzer.mp3"));
@@ -81,11 +84,10 @@ export default function RugbyScore() {
   // Added time: counted apart from the match clock, which it never changes.
   // One short vibration 10 s before the end of the period (clock running only).
   useEndWarning(timeLeft, isHalfRunning);
-  const stoppage = useStoppageTime("rugby");
 
   // The clock is shown (and gets the biggest digits) unless the match clock is off.
-  const hasClock = isTraining || isHalfRunning || timeLeft > 0;
-  const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock });
+  const hasClock = isTraining || isHalfRunning || timeLeft > 0 || period > 0;
+  const { isLandscape, scoreFont, clockFont } = useScoreLayout({ hasClock, hasStoppage: false });
   // Phone turned 180° towards the players: swap the teams to keep them on the same physical side.
   const isFlipped = useFlippedLayout(isLandscape);
   // Long press on a score: both scores full screen for a few seconds.
@@ -99,8 +101,8 @@ export default function RugbyScore() {
     if (!isLoaded) return;
     // timeLeft and the sin-bin timers change every second while the clock
     // runs: the save is at most ~1 s behind, and flushed when backgrounded.
-    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(), cards });
-  }, [scoreA, scoreB, teamA, teamB, timeLeft, isHalfRunning, cards, isLoaded, save, getTimerSnapshot]);
+    save({ scoreA, scoreB, teamA, teamB, timer: getTimerSnapshot(), cards, period });
+  }, [scoreA, scoreB, teamA, teamB, timeLeft, isHalfRunning, cards, period, isLoaded, save, getTimerSnapshot]);
 
   const handleResume = useCallback(() => {
     const data = resumeSave();
@@ -109,16 +111,18 @@ export default function RugbyScore() {
     setTeamA(data.teamA); setTeamB(data.teamB);
     // Clock restored paused (▶ goes on from there); the sin-bin timers go on with it.
     if (data.timer) restoreTimer(data.timer);
+    // Older saves have no half number: a started clock was the 1st half.
+    setPeriod(data.period ?? (data.timer && data.timer.durationMs > 0 ? 1 : 0));
     if (data.cards) restoreCards(data.cards);
   }, [resumeSave, restoreTimer, restoreCards]);
 
   const resetScores = useCallback(() => {
-    stoppage.reset();
+    setPeriod(0);
     setScoreA(0);
     setScoreB(0);
     resetTimer();
     resetCards();
-  }, [resetTimer, resetCards, stoppage.reset]);
+  }, [resetTimer, resetCards]);
 
   const handleAddCard = useCallback((team: "A" | "B", cardType: string) => {
     const cfg = RUGBY_CARDS.find((c) => c.type === cardType);
@@ -131,26 +135,29 @@ export default function RugbyScore() {
   }, []);
 
   // Android back button: confirm before leaving a match in progress.
-  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0);
+  useConfirmLeave(scoreA > 0 || scoreB > 0 || isHalfRunning || timeLeft > 0 || period > 0);
+
+  // Length of the half under way (the one it started with), else the setting.
+  const halfSeconds = getTimerSnapshot().durationMs / 1000 || halfDuration * 60;
+  const halfOver = period > 0 && !isHalfRunning && timeLeft === 0;
+  const canStartHalf = isTraining && (period === 0 || (halfOver && period < HALVES));
+  const startNextHalf = () => {
+    setPeriod((p) => p + 1);
+    startHalfTimer(halfDuration);
+  };
+  // No added time in rugby: the clock is paused (⏸) during stoppages.
+  // ▶ resumes it, or kicks off the next half once the previous one is over.
+  const onClockToggle = isHalfRunning ? pauseTimer : timeLeft > 0 ? resumeTimer : canStartHalf ? startNextHalf : undefined;
 
   const clock = hasClock ? (
     <GameClock
-      seconds={isHalfRunning || timeLeft > 0 ? timeLeft : halfDuration * 60}
+      seconds={countUpSeconds(period, halfSeconds, timeLeft)}
+      info={t("info.clock_rugby")}
       fontSize={clockFont}
-      extraBelow={!isLandscape}
-      extra={
-        <StoppageTime
-          seconds={stoppage.seconds}
-          running={stoppage.running}
-          onToggle={stoppage.toggle}
-          onReset={stoppage.reset}
-          clockFont={clockFont}
-        />
-      }
       running={isHalfRunning}
       paused={!isHalfRunning && timeLeft > 0}
       // ⏸ pauses; ▶ resumes a paused / restored clock, or starts a new period.
-      onToggle={isTraining || timeLeft > 0 ? () => (isHalfRunning ? pauseTimer() : timeLeft > 0 ? resumeTimer() : startHalfTimer(halfDuration)) : undefined}
+      onToggle={onClockToggle}
     />
   ) : null;
 
@@ -158,7 +165,7 @@ export default function RugbyScore() {
     <ScoreScreen>
       <ScoreZoom visible={zoom.visible} onClose={zoom.close} scores={[scoreA, scoreB]} isLandscape={isLandscape} flipped={isFlipped} />
       <SportTutorial sport="rugby" visible={tutorial.visible} onClose={tutorial.close} />
-      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={() => { clearSave(); stoppage.reset(); }} />
+      <ResumeModal visible={hasSavedScore} onResume={handleResume} onDiscard={clearSave} />
 
       <SettingsModal onTutorial={tutorial.replay} visible={showModal} onClose={() => setShowModal(false)} onReset={resetScores}>
         <TextInput placeholder={t("common.teamAName")} value={teamA} onChangeText={setTeamA} style={styles.input} />

@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Obrót i menu",
         "text": "🔄 przełącza między poziomym (drużyny obok siebie) a pionowym (jedna nad drugą). ☰ otwiera ustawienia meczu i ten samouczek."
+      },
+      "clock_football": {
+        "title": "Zegar",
+        "text": "Liczy jak w telewizji: od 0:00 do 45:00 w 1. połowie, potem od 45:00 do 90:00. ▶ rozpoczyna połowę, ⏸ ją zatrzymuje (cyfry migają). Wibruje 10 sekund przed 45:00 / 90:00 i tam staje."
+      },
+      "stoppage_football": {
+        "title": "Doliczony czas",
+        "text": "⏱+ liczy przerwy w grze podczas połowy. Przy 45:00 / 90:00 ten czas odlicza się sam w dół; nadal można doliczyć nową przerwę. Przy 0:00: wibracja i zegar miga na czerwono, połowa się skończyła. ↺ go zeruje."
+      },
+      "clock_rugby": {
+        "title": "Zegar",
+        "text": "Liczy od 0:00 do 40:00 w 1. połowie, potem od 40:00 do 80:00. Bez doliczonego czasu: zatrzymaj go (⏸) podczas przerw w grze, ▶ wznawia. Wibruje 10 sekund przed końcem połowy."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Sety wygrane przez każdą drużynę. Set jest przyznawany automatycznie, gdy tylko zostanie wygrany.",
     "games_tennis": "Gemy wygrane w bieżącym secie. Zakończone sety widać u góry ekranu.",
     "innings_cricket": "Koniec zmiany: druga drużyna przechodzi do odbijania. Po 2. zmianie pojawia się wynik.",
-    "innings_baseball": "Jedna kolumna na zmianę: + i − dodają lub odejmują punkty w tej zmianie. Liczbę zmian ustawisz w ☰."
+    "innings_baseball": "Jedna kolumna na zmianę: + i − dodają lub odejmują punkty w tej zmianie. Liczbę zmian ustawisz w ☰.",
+    "clock_football": "▶ rozpoczyna połowę, ⏸ zatrzymuje zegar (cyfry migają). Liczy od 0:00 do 45:00, potem od 45:00 do 90:00, i staje na koniec każdej połowy.",
+    "stoppage_football": "Doliczony czas: dotknij ⏱+, aby liczyć przerwy w grze; sumują się. Przy 45:00 / 90:00 odlicza sam w dół, a nadal można dodać więcej. ↺ go zeruje.",
+    "clock_rugby": "▶ rozpoczyna połowę, ⏸ zatrzymuje zegar podczas przerw w grze (cyfry migają). Liczy od 0:00 do 40:00, potem od 40:00 do 80:00."
   }
 }

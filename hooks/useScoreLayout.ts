@@ -54,6 +54,8 @@ export type ScoreLayoutOptions = {
   clockExtraH?: number;
   /** Landscape: the same items in a column beside the digits: its width and height, in dp. */
   clockSide?: { width: number; height: number };
+  /** The clock has the added-time counter beside / under it (default). Rugby: none. */
+  hasStoppage?: boolean;
 };
 
 export type ScoreLayout = {
@@ -80,7 +82,7 @@ export type ScoreLayout = {
 export function computeScoreLayout(
   width: number,
   height: number,
-  { hasClock = false, clockExtraH = 0, clockSide }: ScoreLayoutOptions = {},
+  { hasClock = false, clockExtraH = 0, clockSide, hasStoppage = true }: ScoreLayoutOptions = {},
 ): ScoreLayout {
   const isLandscape = width > height;
 
@@ -88,9 +90,11 @@ export function computeScoreLayout(
   let clockH = 0;
   if (hasClock) {
     const sideW = isLandscape ? clockSide?.width ?? 0 : 0;
-    const extraH = isLandscape ? (clockSide ? 0 : clockExtraH) : clockExtraH + STOPPAGE_H;
+    const stoppageW = hasStoppage ? STOPPAGE_W : 0;
+    const stoppageH = hasStoppage ? STOPPAGE_H : 0;
+    const extraH = isLandscape ? (clockSide ? 0 : clockExtraH) : clockExtraH + stoppageH;
     const maxByWidth = isLandscape
-      ? (width - 2 * HEADER_SIDE_W - sideW - STOPPAGE_W) / CLOCK_EM
+      ? (width - 2 * HEADER_SIDE_W - sideW - stoppageW) / CLOCK_EM
       : (width * 0.92) / CLOCK_EM;
     // The digits get a share of the height; the extra rows come on top of it,
     // but the whole block never takes more than CLOCK_MAX_SHARE of the screen.
@@ -137,7 +141,7 @@ export function useScoreLayout(options: ScoreLayoutOptions = {}): ScoreLayout {
   );
 }
 
-/** "45:00" — minutes and seconds of a countdown. */
+/** "45:00" — minutes and seconds (also past an hour: "90:00"). */
 export function formatClock(seconds: number): string {
   const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return `${Math.floor(s / 60).toString().padStart(2, "0")}:${(s % 60).toString().padStart(2, "0")}`;

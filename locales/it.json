@@ -282,6 +282,18 @@
       "rotate": {
         "title": "Rotazione e menu",
         "text": "🔄 passa da orizzontale (squadre affiancate) a verticale (una sopra l'altra). ☰ apre le impostazioni della partita e questo tutorial."
+      },
+      "clock_football": {
+        "title": "Il cronometro",
+        "text": "Conta come in TV: da 0:00 a 45:00 nel 1° tempo, poi da 45:00 a 90:00. ▶ avvia il tempo, ⏸ lo mette in pausa (le cifre lampeggiano). Vibra 10 secondi prima di 45:00 / 90:00 e lì si ferma."
+      },
+      "stoppage_football": {
+        "title": "Recupero",
+        "text": "⏱+ conta le interruzioni durante il tempo. A 45:00 / 90:00 questo tempo fa il conto alla rovescia da solo; si può ancora aggiungere una nuova interruzione. A 0:00: vibrazione e il cronometro lampeggia in rosso, il tempo è finito. ↺ lo azzera."
+      },
+      "clock_rugby": {
+        "title": "Il cronometro",
+        "text": "Conta da 0:00 a 40:00 nel 1° tempo, poi da 40:00 a 80:00. Niente recupero: mettilo in pausa (⏸) durante le interruzioni, ▶ lo fa ripartire. Vibra 10 secondi prima della fine del tempo."
       }
     }
   },
@@ -293,6 +305,9 @@
     "sets_volleyball": "Set vinti da ciascuna squadra. Il set viene assegnato automaticamente appena vinto.",
     "games_tennis": "Game vinti nel set in corso. I set conclusi compaiono in alto sullo schermo.",
     "innings_cricket": "Fine inning: l'altra squadra va in battuta. Dopo il 2° inning appare il risultato.",
-    "innings_baseball": "Una colonna per inning: + e − aggiungono o tolgono punti in quell'inning. Il numero di inning si imposta in ☰."
+    "innings_baseball": "Una colonna per inning: + e − aggiungono o tolgono punti in quell'inning. Il numero di inning si imposta in ☰.",
+    "clock_football": "▶ avvia il tempo, ⏸ mette in pausa il cronometro (le cifre lampeggiano). Conta da 0:00 a 45:00, poi da 45:00 a 90:00, e si ferma alla fine di ogni tempo.",
+    "stoppage_football": "Recupero: tocca ⏱+ per contare le interruzioni; si sommano. A 45:00 / 90:00 fa il conto alla rovescia da solo, e se ne può ancora aggiungere. ↺ lo azzera.",
+    "clock_rugby": "▶ avvia il tempo, ⏸ ferma il cronometro durante le interruzioni (le cifre lampeggiano). Conta da 0:00 a 40:00, poi da 40:00 a 80:00."
   }
 }
